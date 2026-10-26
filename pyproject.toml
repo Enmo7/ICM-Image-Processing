@@ -1,0 +1,18 @@
+# Makes `icm` importable from scripts/ and tests/ after `pip install -e .`
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icm-small-objects"
+version = "0.1.0"
+description = "Image coding for machines, evaluated on small and tiny objects"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pycocotools", "opencv-python", "pytest"]
+
+[project.optional-dependencies]
+detect = ["ultralytics"]
+codec = ["compressai"]
+
+[tool.setuptools]
+packages = ["icm"]
