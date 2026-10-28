@@ -26,15 +26,26 @@ def psnr(reference, decoded):
     return float("inf") if mse == 0 else 10.0 * np.log10(255.0 ** 2 / mse)
 
 
+def _torch():
+    """torch with a device chosen once: GPU if present (ms per frame), else a CPU with
+    few threads. Several codec scripts run side by side, and torch's default of one
+    thread per core made three of them fight over the CPU (x265 slowed 10x)."""
+    import torch                                   # imported here: tests need no torch
+    if not hasattr(_torch, "device"):
+        torch.set_num_threads(4)
+        _torch.device = "cuda" if torch.cuda.is_available() else "cpu"
+    return torch, _torch.device
+
+
 def ms_ssim(reference, decoded):
     """Multi-scale SSIM in [0, 1] between two uint8 BGR images; NaN if too small."""
-    import torch                                   # imported here: tests need no torch
     from pytorch_msssim import ms_ssim as _ms_ssim
     if reference.shape != decoded.shape:
         raise ValueError(f"shape mismatch {reference.shape} vs {decoded.shape}")
     if min(reference.shape[:2]) < MS_SSIM_MIN_SIDE:
         return float("nan")
+    torch, device = _torch()
     to_t = lambda a: torch.from_numpy(np.ascontiguousarray(a[:, :, ::-1])).permute(
-        2, 0, 1)[None].float()                     # BGR -> RGB, 1x3xHxW
+        2, 0, 1)[None].float().to(device)          # BGR -> RGB, 1x3xHxW
     with torch.no_grad():
         return float(_ms_ssim(to_t(reference), to_t(decoded), data_range=255))
