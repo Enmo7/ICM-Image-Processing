@@ -1,0 +1,14 @@
+x265 qp22: mean 1.4342 bpp
+x265 qp27: mean 0.9885 bpp
+x265 qp32: mean 0.6418 bpp
+x265 qp37: mean 0.3829 bpp
+x265 qp42: mean 0.2128 bpp
+x265 qp47: mean 0.1057 bpp
+x265 qp51: mean 0.0555 bpp
+x265_s50-lanczos-uplanczos qp22: mean 0.5707 bpp
+x265_s50-lanczos-uplanczos qp27: mean 0.4063 bpp
+x265_s50-lanczos-uplanczos qp32: mean 0.2681 bpp
+x265_s50-lanczos-uplanczos qp37: mean 0.1649 bpp
+x265_s50-lanczos-uplanczos qp42: mean 0.0925 bpp
+x265_s50-lanczos-uplanczos qp47: mean 0.0420 bpp
+x265_s50-lanczos-uplanczos qp51: mean 0.0201 bpp

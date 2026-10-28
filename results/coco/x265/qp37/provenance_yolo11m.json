@@ -1,0 +1,50 @@
+{
+ "date": "2026-10-28T17:09:33+00:00",
+ "command": [
+  "scripts/detect_all.py",
+  "--weights",
+  "F:/New Try Uniface/yolo11m.pt",
+  "--gt",
+  "data/coco/gt_val500.json",
+  "--tag",
+  "yolo11m",
+  "--data",
+  "data/coco",
+  "--results",
+  "results/coco",
+  "--device",
+  "0",
+  "--imgsz",
+  "640"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "git": {
+  "commit": "f858aec01f099b245640391fd145712d7af44e21",
+  "dirty": true
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": null
+ },
+ "settings": {
+  "detector": {
+   "weights": "F:/New Try Uniface/yolo11m.pt",
+   "imgsz": 640,
+   "conf": 0.05,
+   "iou": 0.7,
+   "max_det": 500,
+   "seed": 0,
+   "weights_sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95"
+  },
+  "gt": "data/coco/gt_val500.json",
+  "tag": "yolo11m"
+ },
+ "hashes": {}
+}

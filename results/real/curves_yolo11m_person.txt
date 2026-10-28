@@ -7,6 +7,20 @@ jpeg/q30               0.653      0.807       n/a       0.727      0.727      0.
 jpeg/q50               0.875      0.878       n/a       0.825      0.825      0.862      0.957
 jpeg/q70               1.161      0.918       n/a       0.881      0.881      0.904      0.972
 jpeg/q90               2.057      0.960       n/a       0.937      0.937      0.961      0.983
+jpeg_444/q05           0.334      0.013       n/a       0.014      0.014      0.011      0.020
+jpeg_444/q10           0.443      0.294       n/a       0.244      0.242      0.338      0.276
+jpeg_444/q20           0.621      0.708       n/a       0.655      0.654      0.682      0.813
+jpeg_444/q30           0.765      0.797       n/a       0.754      0.753      0.759      0.901
+jpeg_444/q50           1.001      0.881       n/a       0.824      0.824      0.869      0.955
+jpeg_444/q70           1.317      0.929       n/a       0.900      0.900      0.917      0.974
+jpeg_444/q90           2.367      0.983       n/a       0.974      0.974      0.981      0.993
+jpeg_s25-lanczos-uplanczos/q05 0.029      0.000       n/a       0.000      0.000      0.000      0.001
+jpeg_s25-lanczos-uplanczos/q10 0.040      0.009       n/a       0.001      0.001      0.006      0.027
+jpeg_s25-lanczos-uplanczos/q20 0.058      0.083       n/a       0.040      0.040      0.056      0.190
+jpeg_s25-lanczos-uplanczos/q30 0.074      0.142       n/a       0.049      0.048      0.116      0.302
+jpeg_s25-lanczos-uplanczos/q50 0.100      0.174       n/a       0.053      0.053      0.118      0.411
+jpeg_s25-lanczos-uplanczos/q70 0.134      0.280       n/a       0.136      0.136      0.198      0.585
+jpeg_s25-lanczos-uplanczos/q90 0.229      0.463       n/a       0.348      0.347      0.359      0.769
 jpeg_s50/q05           0.072      0.020       n/a       0.005      0.005      0.028      0.029
 jpeg_s50/q10           0.104      0.231       n/a       0.130      0.125      0.206      0.398
 jpeg_s50/q20           0.156      0.501       n/a       0.351      0.350      0.431      0.771
@@ -14,10 +28,87 @@ jpeg_s50/q30           0.199      0.618       n/a       0.507      0.506      0.
 jpeg_s50/q50           0.271      0.695       n/a       0.615      0.614      0.621      0.900
 jpeg_s50/q70           0.364      0.757       n/a       0.689      0.689      0.704      0.915
 jpeg_s50/q90           0.654      0.842       n/a       0.779      0.778      0.817      0.950
+jpeg_s50-lanczos-uplanczos/q05 0.076      0.008       n/a       0.000      0.000      0.003      0.013
+jpeg_s50-lanczos-uplanczos/q10 0.110      0.089       n/a       0.051      0.051      0.079      0.150
+jpeg_s50-lanczos-uplanczos/q20 0.167      0.347       n/a       0.209      0.209      0.236      0.684
+jpeg_s50-lanczos-uplanczos/q30 0.216      0.508       n/a       0.382      0.382      0.398      0.807
+jpeg_s50-lanczos-uplanczos/q50 0.297      0.615       n/a       0.540      0.539      0.504      0.878
+jpeg_s50-lanczos-uplanczos/q70 0.402      0.701       n/a       0.624      0.624      0.628      0.900
+jpeg_s50-lanczos-uplanczos/q90 0.719      0.797       n/a       0.724      0.723      0.756      0.938
+jpeg_s75-lanczos-uplanczos/q05 0.147      0.025       n/a       0.018      0.018      0.032      0.027
+jpeg_s75-lanczos-uplanczos/q10 0.212      0.352       n/a       0.250      0.249      0.311      0.544
+jpeg_s75-lanczos-uplanczos/q20 0.321      0.644       n/a       0.538      0.536      0.570      0.856
+jpeg_s75-lanczos-uplanczos/q30 0.414      0.717       n/a       0.602      0.602      0.662      0.916
+jpeg_s75-lanczos-uplanczos/q50 0.566      0.795       n/a       0.716      0.716      0.748      0.941
+jpeg_s75-lanczos-uplanczos/q70 0.767      0.853       n/a       0.806      0.806      0.820      0.948
+jpeg_s75-lanczos-uplanczos/q90 1.393      0.912       n/a       0.869      0.869      0.902      0.971
+x265/qp51              0.055      0.152       n/a       0.096      0.095      0.126      0.286
+x265/qp47              0.106      0.459       n/a       0.304      0.304      0.420      0.688
+x265/qp42              0.213      0.715       n/a       0.613      0.612      0.672      0.879
+x265/qp37              0.383      0.846       n/a       0.777      0.777      0.826      0.939
+x265/qp32              0.642      0.909       n/a       0.869      0.869      0.901      0.957
+x265/qp27              0.988      0.952       n/a       0.922      0.922      0.950      0.985
+x265/qp22              1.434      0.975       n/a       0.960      0.960      0.974      0.992
+x265_444/qp51          0.053      0.113       n/a       0.047      0.046      0.113      0.188
+x265_444/qp47          0.099      0.354       n/a       0.218      0.213      0.339      0.523
+x265_444/qp42          0.206      0.678       n/a       0.597      0.595      0.632      0.836
+x265_444/qp37          0.381      0.822       n/a       0.732      0.731      0.806      0.925
+x265_444/qp32          0.647      0.913       n/a       0.865      0.865      0.911      0.963
+x265_444/qp27          1.009      0.955       n/a       0.927      0.927      0.957      0.981
+x265_444/qp22          1.472      0.976       n/a       0.959      0.959      0.975      0.997
+x265_s50-lanczos-uplanczos/qp51 0.020      0.033       n/a       0.017      0.017      0.039      0.040
+x265_s50-lanczos-uplanczos/qp47 0.042      0.159       n/a       0.080      0.080      0.133      0.296
+x265_s50-lanczos-uplanczos/qp42 0.092      0.486       n/a       0.366      0.365      0.430      0.702
+x265_s50-lanczos-uplanczos/qp37 0.165      0.668       n/a       0.572      0.571      0.600      0.875
+x265_s50-lanczos-uplanczos/qp32 0.268      0.743       n/a       0.656      0.654      0.681      0.921
+x265_s50-lanczos-uplanczos/qp27 0.406      0.805       n/a       0.727      0.726      0.766      0.939
+x265_s50-lanczos-uplanczos/qp22 0.571      0.825       n/a       0.765      0.764      0.783      0.951
+BD-rate jpeg_444 vs jpeg on AP_all: +37.7% [+33.3, +41.7]  P(gain)=0.00  over 0.05-0.96; best jpeg 0.96, jpeg_444 0.98
+BD-rate jpeg_444 on AP_tiny: skipped, no such objects in gt
+BD-rate jpeg_444 vs jpeg on AP_small: +28.7% [+24.4, +33.5]  P(gain)=0.00  over 0.04-0.94; best jpeg 0.94, jpeg_444 0.97
+BD-rate jpeg_444 vs jpeg on AP_coco_small: +28.7% [+24.5, +33.5]  P(gain)=0.00  over 0.04-0.94; best jpeg 0.94, jpeg_444 0.97
+BD-rate jpeg_444 vs jpeg on AP_medium: +34.4% [+30.6, +37.9]  P(gain)=0.00  over 0.06-0.96; best jpeg 0.96, jpeg_444 0.98
+BD-rate jpeg_444 vs jpeg on AP_large: +54.0% [+45.7, +59.3]  P(gain)=0.00  over 0.05-0.98; best jpeg 0.98, jpeg_444 0.99
+BD-rate jpeg_s25-lanczos-uplanczos vs jpeg on AP_all: -57.3% [-62.1, -49.6]  P(gain)=1.00  over 0.05-0.46; best jpeg 0.96, jpeg_s25-lanczos-uplanczos 0.46
+BD-rate jpeg_s25-lanczos-uplanczos on AP_tiny: skipped, no such objects in gt
+BD-rate jpeg_s25-lanczos-uplanczos vs jpeg on AP_small: -45.9% [-53.3, -39.3]  P(gain)=1.00  over 0.04-0.35; best jpeg 0.94, jpeg_s25-lanczos-uplanczos 0.35
+BD-rate jpeg_s25-lanczos-uplanczos vs jpeg on AP_coco_small: -45.9% [-53.4, -39.4]  P(gain)=1.00  over 0.04-0.35; best jpeg 0.94, jpeg_s25-lanczos-uplanczos 0.35
+BD-rate jpeg_s25-lanczos-uplanczos vs jpeg on AP_medium: -49.8% [-56.9, -41.9]  P(gain)=1.00  over 0.06-0.36; best jpeg 0.96, jpeg_s25-lanczos-uplanczos 0.36
+BD-rate jpeg_s25-lanczos-uplanczos vs jpeg on AP_large: -67.4% [-71.4, -59.3]  P(gain)=1.00  over 0.05-0.77; best jpeg 0.98, jpeg_s25-lanczos-uplanczos 0.77
 BD-rate jpeg_s50 vs jpeg on AP_all: -54.1% [-56.6, -51.1]  P(gain)=1.00  over 0.05-0.84; best jpeg 0.96, jpeg_s50 0.84
 BD-rate jpeg_s50 on AP_tiny: skipped, no such objects in gt
 BD-rate jpeg_s50 vs jpeg on AP_small: -51.2% [-54.9, -47.2]  P(gain)=1.00  over 0.04-0.78; best jpeg 0.94, jpeg_s50 0.78
 BD-rate jpeg_s50 vs jpeg on AP_coco_small: -51.1% [-54.7, -47.1]  P(gain)=1.00  over 0.04-0.78; best jpeg 0.94, jpeg_s50 0.78
 BD-rate jpeg_s50 vs jpeg on AP_medium: -49.2% [-52.4, -45.2]  P(gain)=1.00  over 0.06-0.82; best jpeg 0.96, jpeg_s50 0.82
 BD-rate jpeg_s50 vs jpeg on AP_large: -62.1% [-63.4, -60.9]  P(gain)=1.00  over 0.05-0.95; best jpeg 0.98, jpeg_s50 0.95
+BD-rate jpeg_s50-lanczos-uplanczos vs jpeg on AP_all: -38.1% [-43.5, -32.4]  P(gain)=1.00  over 0.05-0.80; best jpeg 0.96, jpeg_s50-lanczos-uplanczos 0.80
+BD-rate jpeg_s50-lanczos-uplanczos on AP_tiny: skipped, no such objects in gt
+BD-rate jpeg_s50-lanczos-uplanczos vs jpeg on AP_small: -35.2% [-41.3, -28.7]  P(gain)=1.00  over 0.04-0.72; best jpeg 0.94, jpeg_s50-lanczos-uplanczos 0.72
+BD-rate jpeg_s50-lanczos-uplanczos vs jpeg on AP_coco_small: -35.2% [-41.4, -28.7]  P(gain)=1.00  over 0.04-0.72; best jpeg 0.94, jpeg_s50-lanczos-uplanczos 0.72
+BD-rate jpeg_s50-lanczos-uplanczos vs jpeg on AP_medium: -26.9% [-33.9, -20.2]  P(gain)=1.00  over 0.06-0.76; best jpeg 0.96, jpeg_s50-lanczos-uplanczos 0.76
+BD-rate jpeg_s50-lanczos-uplanczos vs jpeg on AP_large: -51.9% [-54.5, -49.4]  P(gain)=1.00  over 0.05-0.94; best jpeg 0.98, jpeg_s50-lanczos-uplanczos 0.94
+BD-rate jpeg_s75-lanczos-uplanczos vs jpeg on AP_all: -24.2% [-26.6, -21.5]  P(gain)=1.00  over 0.05-0.91; best jpeg 0.96, jpeg_s75-lanczos-uplanczos 0.91
+BD-rate jpeg_s75-lanczos-uplanczos on AP_tiny: skipped, no such objects in gt
+BD-rate jpeg_s75-lanczos-uplanczos vs jpeg on AP_small: -22.1% [-27.2, -17.6]  P(gain)=1.00  over 0.04-0.87; best jpeg 0.94, jpeg_s75-lanczos-uplanczos 0.87
+BD-rate jpeg_s75-lanczos-uplanczos vs jpeg on AP_coco_small: -22.1% [-27.1, -17.7]  P(gain)=1.00  over 0.04-0.87; best jpeg 0.94, jpeg_s75-lanczos-uplanczos 0.87
+BD-rate jpeg_s75-lanczos-uplanczos vs jpeg on AP_medium: -18.4% [-21.3, -15.1]  P(gain)=1.00  over 0.06-0.90; best jpeg 0.96, jpeg_s75-lanczos-uplanczos 0.90
+BD-rate jpeg_s75-lanczos-uplanczos vs jpeg on AP_large: -33.1% [-35.2, -31.2]  P(gain)=1.00  over 0.05-0.97; best jpeg 0.98, jpeg_s75-lanczos-uplanczos 0.97
+BD-rate x265 vs jpeg on AP_all: -64.3% [-66.1, -61.9]  P(gain)=1.00  over 0.15-0.96; best jpeg 0.96, x265 0.97
+BD-rate x265 on AP_tiny: skipped, no such objects in gt
+BD-rate x265 vs jpeg on AP_small: -60.3% [-64.1, -56.8]  P(gain)=1.00  over 0.10-0.94; best jpeg 0.94, x265 0.96
+BD-rate x265 vs jpeg on AP_coco_small: -60.3% [-64.0, -56.7]  P(gain)=1.00  over 0.10-0.94; best jpeg 0.94, x265 0.96
+BD-rate x265 vs jpeg on AP_medium: -62.7% [-64.9, -60.5]  P(gain)=1.00  over 0.13-0.96; best jpeg 0.96, x265 0.97
+BD-rate x265 vs jpeg on AP_large: -70.8% [-74.2, -66.9]  P(gain)=1.00  over 0.29-0.98; best jpeg 0.98, x265 0.99
+BD-rate x265_444 vs jpeg on AP_all: -61.1% [-62.8, -58.9]  P(gain)=1.00  over 0.11-0.96; best jpeg 0.96, x265_444 0.98
+BD-rate x265_444 on AP_tiny: skipped, no such objects in gt
+BD-rate x265_444 vs jpeg on AP_small: -58.0% [-60.3, -55.2]  P(gain)=1.00  over 0.05-0.94; best jpeg 0.94, x265_444 0.96
+BD-rate x265_444 vs jpeg on AP_coco_small: -57.8% [-60.3, -54.8]  P(gain)=1.00  over 0.05-0.94; best jpeg 0.94, x265_444 0.96
+BD-rate x265_444 vs jpeg on AP_medium: -60.0% [-62.1, -57.3]  P(gain)=1.00  over 0.11-0.96; best jpeg 0.96, x265_444 0.98
+BD-rate x265_444 vs jpeg on AP_large: -65.6% [-68.4, -62.3]  P(gain)=1.00  over 0.19-0.98; best jpeg 0.98, x265_444 1.00
+BD-rate x265_s50-lanczos-uplanczos vs jpeg on AP_all: -73.8% [-76.2, -71.1]  P(gain)=1.00  over 0.05-0.83; best jpeg 0.96, x265_s50-lanczos-uplanczos 0.83
+BD-rate x265_s50-lanczos-uplanczos on AP_tiny: skipped, no such objects in gt
+BD-rate x265_s50-lanczos-uplanczos vs jpeg on AP_small: -70.0% [-72.6, -67.1]  P(gain)=1.00  over 0.04-0.76; best jpeg 0.94, x265_s50-lanczos-uplanczos 0.76
+BD-rate x265_s50-lanczos-uplanczos vs jpeg on AP_coco_small: -70.0% [-72.6, -67.1]  P(gain)=1.00  over 0.04-0.76; best jpeg 0.94, x265_s50-lanczos-uplanczos 0.76
+BD-rate x265_s50-lanczos-uplanczos vs jpeg on AP_medium: -70.3% [-73.4, -66.7]  P(gain)=1.00  over 0.06-0.78; best jpeg 0.96, x265_s50-lanczos-uplanczos 0.78
+BD-rate x265_s50-lanczos-uplanczos vs jpeg on AP_large: -80.1% [-82.6, -77.2]  P(gain)=1.00  over 0.05-0.95; best jpeg 0.98, x265_s50-lanczos-uplanczos 0.95
 -> results\real\summary_yolo11m_person.json

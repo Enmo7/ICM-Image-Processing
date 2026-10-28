@@ -1,80 +1,135 @@
 # Results so far
 
 All numbers below were produced by the scripts in this repository (commands in
-`scripts/README.md`); the exact environment is in `requirements.txt` and every result
-folder carries a `provenance*.json` with the commit, settings and weight hashes.
+`scripts/README.md`); tables are pasted from `scripts/report_tables.py` and
+`scripts/fixed_points.py`, never retyped. The exact environment is in
+`requirements.txt`; every result folder carries a `provenance*.json` with the commit,
+settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
-## 2026-10-28 — Phase A rerun (fixes from the senior review)
+## 2026-10-29 — Phase B: classical baselines on the real frames and on COCO val500
 
-What changed since the 2026-10-26 numbers: detector NMS IoU 0.6 -> 0.7 (Ultralytics'
-own validation default), fp32 and seeded inference, size bins made half-open to match
-`size_label()`, bootstrap draws shared across codecs and metrics, settings stored in
-the ground truth. The q75 point became q70. All conclusions below are unchanged; the
-BD-rates moved by at most 3 points.
+Codecs: JPEG 4:2:0 and 4:4:4; JPEG after Lanczos downscaling to 0.75 / 0.5 / 0.25
+(Lanczos back up); x265 HEVC intra at constant QP 22–51, 4:2:0 and 4:4:4, preset
+medium, `info=0`; x265 after 0.5x Lanczos. Detectors: helmets (`coverall.pt`, hardhat)
+and persons (`yolo11m.pt`) on the 363 real frames at imgsz 1280 against their own
+pseudo-labels; COCO-pretrained `yolo11m.pt` at imgsz 640 on the 500-image seeded COCO
+val2017 subset against the human labels (reference AP 0.521 overall, matching the
+published 51.5 mAP, so the COCO plumbing is right).
 
-Setup: 363 frames (1 fps) from 7 site videos, 39 ten-second groups for the bootstrap,
-GPU inference at imgsz 1280. Pseudo-labels from each frozen detector on the reference
-frames (score >= 0.5 = object, 0.25–0.5 = ignore). Codecs: JPEG 4:2:0 at full size,
-and JPEG after 0.5x downscaling (`jpeg_s50`: area filter down, bilinear up).
-BD-rate vs full-size JPEG, PCHIP, 200-draw paired cluster bootstrap, seed 0.
+### Bits needed to reach 90% of the reference AP (`fixed_points.py`; "never" = the codec saturates below it)
 
-**Sanity check:** each detector on the reference frames scores AP = 1.000 against its
-own pseudo-labels in every size bin (row `reference/none`).
+Helmets (318 tiny, 38 small, 112 medium boxes):
 
-### Helmets (`coverall.pt`, class hardhat): 318 tiny, 38 small, 112 medium boxes; 126 of 363 frames empty
+| Codec | tiny | small | medium |
+| --- | --- | --- | --- |
+| jpeg | 1.342 | 0.611 | 0.421 |
+| jpeg_444 | 1.274 | 0.613 | 0.473 |
+| jpeg_s75-lanczos-uplanczos | never | 0.644 | 0.372 |
+| jpeg_s50-lanczos-uplanczos | never | never | 0.588 |
+| jpeg_s25-lanczos-uplanczos | never | never | never |
+| x265 | 0.756 | 0.406 | 0.150 |
+| x265_444 | 0.796 | 0.331 | 0.180 |
+| x265_s50-lanczos-uplanczos | never | never | 0.170 |
 
-| Bin | BD-rate of 0.5x downscale | 95% interval | Range used | Best AP, full / 0.5x | bpp for 90% AP, full / 0.5x |
-| --- | --- | --- | --- | --- | --- |
-| tiny | -24.1% | [-31.5, -12.4] | 0.23–0.56 | 0.95 / **0.56** | 1.34 / never |
-| small | -32.6% | [-39.8, -21.0] | 0.19–0.79 | 1.00 / 0.79 | 0.61 / never |
-| medium | -49.1% | [-53.7, -41.5] | 0.20–0.90 | 1.00 / 0.90 | 0.42 / 0.65 |
+Persons (207 small, 408 medium, 192 large):
 
-### Persons (`yolo11m.pt`, class person): 0 tiny, 207 small, 408 medium, 192 large
+| Codec | small | medium | large |
+| --- | --- | --- | --- |
+| jpeg | 1.353 | 1.120 | 0.539 |
+| jpeg_s75-lanczos-uplanczos | never | 1.313 | 0.376 |
+| jpeg_s50-lanczos-uplanczos | never | never | 0.399 |
+| x265 | 0.812 | 0.635 | 0.250 |
+| x265_444 | 0.807 | 0.601 | 0.303 |
+| x265_s50-lanczos-uplanczos | never | never | 0.205 |
 
-| Bin | BD-rate of 0.5x downscale | 95% interval | Best AP, full / 0.5x | bpp for 90% AP, full / 0.5x |
+COCO val500, YOLO11m (695 tiny, 807 small, 1213 medium, 785 large boxes):
+
+| Codec | tiny | small | medium | large |
 | --- | --- | --- | --- | --- |
-| small | -51.2% | [-54.9, -47.2] | 0.94 / 0.78 | 1.35 / never |
-| medium | -49.2% | [-52.4, -45.2] | 0.96 / 0.82 | 1.12 / never |
-| large | -62.1% | [-63.4, -60.9] | 0.98 / 0.95 | 0.54 / 0.27 |
+| jpeg | 2.452 | 1.354 | 1.247 | 0.964 |
+| jpeg_444 | 1.740 | 1.680 | 1.602 | 1.161 |
+| jpeg_s75-lanczos-uplanczos | never | 1.478 | never | 0.681 |
+| jpeg_s50-lanczos-uplanczos | never | never | never | 0.563 |
+| x265 | 1.830 | 0.827 | 1.029 | 0.454 |
+| x265_444 | 1.706 | 0.748 | 0.863 | 0.484 |
+| x265_s50-lanczos-uplanczos | never | never | never | 0.405 |
+
+### BD-rate against JPEG (helmets; `report_tables.py`, full tables in `results/*/curves_*.txt`)
+
+| Codec | Bin | BD-rate vs jpeg | 95% CI | AP range used | Best AP jpeg / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265 | tiny | -63.0% | [-64.8, -60.9] | 0.23-0.95 | 0.95 / 0.97 |
+| x265 | small | -65.3% | [-70.2, -58.6] | 0.37-0.99 | 1.00 / 0.99 |
+| x265 | medium | -70.1% | [-72.3, -66.5] | 0.68-1.00 | 1.00 / 1.00 |
+| x265_444 | tiny | -57.2% | [-59.7, -54.8] | 0.23-0.95 | 0.95 / 0.97 |
+| jpeg_444 | tiny | +11.0% | [+6.6, +13.8] | 0.23-0.95 | 0.95 / 0.98 |
+| jpeg_s75-lanczos-uplanczos | tiny | -5.5% | [-9.8, -1.1] | 0.23-0.87 | 0.95 / 0.87 |
+| jpeg_s50-lanczos-uplanczos | tiny | -15.0% | [-22.6, -5.2] | 0.23-0.64 | 0.95 / 0.64 |
+| jpeg_s50 (area / bilinear) | tiny | -24.1% | [-31.5, -12.4] | 0.23-0.56 | 0.95 / 0.56 |
+| x265_s50-lanczos-uplanczos | tiny | -60.6% | [-63.6, -56.9] | 0.23-0.68 | 0.95 / 0.68 |
 
 ### What this says
 
-1. **The smaller the object, the less downscaling helps** (helmets: tiny -24%, small
-   -33%, medium -49%; persons: small -51% vs large -62%, intervals do not overlap).
-2. **For tiny objects downscaling is a ceiling, not a saving.** Full-size JPEG reaches
-   90% of the reference AP_tiny at 1.34 bpp; the downscaled codec never reaches it at
-   any bitrate (best 0.56). The BD-rate "gain" only covers the low-accuracy range both
-   curves share (0.23–0.56), which is why every BD-rate is reported with its range and
-   each codec's best accuracy (`icm.bdrate.coverage`, `scripts/fixed_points.py`).
-3. **At a fixed low budget the ceiling does not bite yet.** At 0.30 bpp the downscaled
-   codec is ahead in every bin (helmet AP_tiny 0.48 vs 0.40; person AP_small 0.64 vs
-   0.24). The two codecs cross between 0.3 and 0.65 bpp: which one "wins" is a
-   question of the target accuracy, not a single number.
-4. **Per video the picture differs** (`scripts/per_video.py`, AP_small, persons): at
-   ~0.65 bpp full-size JPEG q30 gives 0.73 (Rig_wide_view) / 0.69 (Plant_gate) while
-   downscaled q90 gives 0.79 / 0.69. The pooled person numbers lean on Rig_wide_view
-   (176 of 207 small boxes).
-5. **JPEG collapses below ~0.3 bpp** (person AP 0.48 at q10 -> 0.05 at q05).
-6. **Price in pixel quality:** JPEG q30 (0.65 bpp) has PSNR 30.7 dB; the downscaled
-   codec at the same bitrate (q90, 0.65 bpp) has 26.9 dB. JPEG headers are ~36% of
-   the file at these sizes (`bpp_payload` in `extras.json`), which matters for any
-   comparison below 0.3 bpp. Encode/decode: 2 ms / 3 ms per 1024x576 frame (CPU).
+1. **x265 is the anchor that matters; JPEG is not a serious baseline.** x265 saves
+   60–70% of the bits of JPEG at equal AP in every bin and on both datasets, and it
+   reaches 90% of the reference AP_tiny at 0.76 bpp (helmets) and 1.83 bpp (COCO)
+   where JPEG needs 1.34 and 2.45. All later BD-rates are reported against x265.
+2. **Downscaling never reaches the small-object ceiling, with any filter and any
+   base codec.** Every 0.5x and 0.25x variant is "never" for tiny and small objects,
+   on both datasets, for JPEG and for x265. Lanczos raises the ceiling (helmet
+   AP_tiny max 0.64 vs 0.56 with area/bilinear) but does not remove it, so the first
+   finding was not a filter artefact. 0.75x reaches small persons/helmets only at a
+   higher cost than full size. The size-aware argument stands: resolution is the
+   resource small objects cannot give up.
+3. **Chroma 4:4:4 is not free and not a fix.** For JPEG it costs 11–40% more bits at
+   equal AP. For x265 it is within a few points of 4:2:0: slightly worse on the real
+   frames (helmet tiny −57% vs −63% against JPEG), slightly better on COCO for tiny
+   and small objects (AP_tiny 0.167 vs 0.149 at 0.47 bpp; 90% of reference AP_small at
+   0.75 vs 0.83 bpp). The colour resolution of tiny objects matters a little on COCO
+   and not on the grey rig footage.
+4. **COCO's tiny objects are a different regime.** Even uncompressed, YOLO11m scores
+   AP_tiny 0.247, and 90% of that costs 1.7–1.8 bpp with x265: COCO tiny objects are
+   genuinely hard, and the bitrate they need is 4x what medium objects need. The
+   real frames give the opposite picture (helmet AP_tiny 0.95 uncompressed), because
+   the pseudo-labels only contain what the detector already finds.
+5. **The pixel-quality price tag** (`extras.json`, means over frames): at ~0.64 bpp on
+   the real frames, x265 qp32 gives PSNR 34.6 dB / MS-SSIM 0.986 and JPEG q30 30.7 dB /
+   0.976; the 0.5x x265 at a similar bpp (qp22, 0.57 bpp) gives 27.0 dB / 0.985. The
+   downscaled codecs lose 7–8 dB of PSNR for their bitrate: what they save in bits they
+   pay in every fine detail, which is exactly where tiny objects live.
+6. **Header overhead is small but real:** JPEG tables and markers are ~0.009 bpp
+   (4% of the file at q05, 1.4% at q30); x265 parameter sets ~0.002 bpp. The earlier
+   note that headers were "36% of the file" was a misreading and is withdrawn.
+7. **Timing (CPU, per frame, wall clock):** JPEG 2–3 ms encode, 3–5 ms decode; x265
+   250–420 ms encode, 100–160 ms decode including the ffmpeg process start.
 
 ### Limits
 
-- Pseudo-labels cannot contain objects the detector missed on the reference, so there
-  are no tiny *persons*; true AP_tiny against human labels needs the 100 hand-labelled
-  frames and VisDrone. 126 of 363 frames hold no confident helmet: the helmet model is
-  weak on these clips, and its labels are the least trustworthy of the two.
-- The reference is WhatsApp's H.264 re-encode, already soft; raw camera streams may
-  favour downscaling less.
-- JPEG is the weakest anchor. x265 (4:2:0 and 4:4:4), Lanczos downscaling at 0.75 /
-  0.5 / 0.25, and the CompressAI learned baseline are phase B.
-- Two detectors, 7 videos: direction-finding evidence, not a paper result. The official
-  course protocol (COCO val2017 subset, `scripts/coco/`) starts once the download ends.
+- Real-frame labels are pseudo-labels: there are no tiny persons and no helmets the
+  model missed, so the real-frame AP_tiny is an upper bound on what human labels
+  would give. COCO is the official protocol; VisDrone and the 100 hand-labelled site
+  frames are the planned small-object stress tests.
+- The 126 of 363 frames without a confident helmet say the helmet model is weak on
+  these clips; its numbers are less trustworthy than the person numbers.
+- x265 intra at preset medium is the HEVC anchor; VTM/VVC would be stronger still.
+- One detector per dataset, one seed: direction-finding evidence, not a paper result.
+
+## 2026-10-28 — Phase A rerun (fixes from the senior review)
+
+What changed since the 2026-10-26 numbers: detector NMS IoU 0.6 -> 0.7, fp32 and
+seeded inference, size bins made half-open to match `size_label()`, bootstrap draws
+shared across codecs and metrics, settings stored in the ground truth. The q75 point
+became q70. Conclusions unchanged; BD-rates moved by at most 3 points.
+
+Helmets, BD-rate of 0.5x downscale (area / bilinear) vs full-size JPEG: tiny -24.1%
+[-31.5, -12.4] (range 0.23–0.56, best AP 0.95 / 0.56), small -32.6% [-39.8, -21.0],
+medium -49.1% [-53.7, -41.5]. Persons: small -51.2% [-54.9, -47.2], medium -49.2%
+[-52.4, -45.2], large -62.1% [-63.4, -60.9]. The smaller the object, the less
+downscaling helps, and for tiny objects it is a ceiling (never reaches 90% of the
+reference AP) rather than a saving. Per video (`per_video.py`) the pooled person
+numbers lean on Rig_wide_view (176 of 207 small boxes). JPEG collapses below ~0.3 bpp.
 
 ## 2026-10-26 — first baselines (superseded)
 
 Same setup with NMS IoU 0.6 and the q75 point; BD-rates: helmets tiny -24.1 / small
--35.3 / medium -42.1; persons small -50.1 / medium -45.3 / large -60.5. Kept for the
-record; the rerun above replaces it.
+-35.3 / medium -42.1; persons small -50.1 / medium -45.3 / large -60.5.

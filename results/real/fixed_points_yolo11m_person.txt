@@ -3,9 +3,23 @@ target = 90% of reference AP: all 0.900, small 0.900, medium 0.900, large 0.900
 bpp@90%
 codec                            all    tiny   small  medium   large
 jpeg                           1.005   never   1.353   1.120   0.539
+jpeg_444                       1.097   never   1.320   1.168   0.761
+jpeg_s25-lanczos-uplanczos     never   never   never   never   never
 jpeg_s50                       never   never   never   never   0.270
+jpeg_s50-lanczos-uplanczos     never   never   never   never   0.399
+jpeg_s75-lanczos-uplanczos     1.135   never   never   1.313   0.376
+x265                           0.588   never   0.812   0.635   0.250
+x265_444                       0.585   never   0.807   0.601   0.303
+x265_s50-lanczos-uplanczos     never   never   never   never   0.205
 
 AP@0.30 bpp
 codec                            all    tiny   small  medium   large
 jpeg                           0.334       -   0.242   0.339   0.435
+jpeg_444                           -       -       -       -       -
+jpeg_s25-lanczos-uplanczos         -       -       -       -       -
 jpeg_s50                       0.718       -   0.644   0.651   0.906
+jpeg_s50-lanczos-uplanczos     0.619       -   0.543   0.508   0.880
+jpeg_s75-lanczos-uplanczos     0.610       -   0.505   0.536   0.825
+x265                           0.799       -   0.718   0.770   0.921
+x265_444                       0.773       -   0.685   0.746   0.898
+x265_s50-lanczos-uplanczos     0.761       -   0.676   0.704   0.926

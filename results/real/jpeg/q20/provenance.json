@@ -1,5 +1,5 @@
 {
- "date": "2026-10-28T12:35:38+00:00",
+ "date": "2026-10-28T14:04:34+00:00",
  "command": [
   "scripts/codecs/jpeg.py",
   "--manifest",
@@ -18,7 +18,7 @@
  "python": "3.13.15",
  "platform": "Windows-11-10.0.26200-SP0",
  "git": {
-  "commit": "75acab117fc2f81aad8d74dfebe026d5cc3ea64a",
+  "commit": "f858aec01f099b245640391fd145712d7af44e21",
   "dirty": true
  },
  "packages": {

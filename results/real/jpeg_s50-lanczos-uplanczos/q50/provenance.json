@@ -1,0 +1,60 @@
+{
+ "date": "2026-10-28T14:22:28+00:00",
+ "command": [
+  "scripts/codecs/jpeg.py",
+  "--manifest",
+  "data/real/manifest.json",
+  "--results",
+  "results/real",
+  "--qualities",
+  "5",
+  "10",
+  "20",
+  "30",
+  "50",
+  "70",
+  "90",
+  "--scale",
+  "0.5",
+  "--down",
+  "lanczos",
+  "--up",
+  "lanczos"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "git": {
+  "commit": "f858aec01f099b245640391fd145712d7af44e21",
+  "dirty": true
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": null
+ },
+ "settings": {
+  "codec": "jpeg_s50-lanczos-uplanczos",
+  "quality": 50,
+  "manifest": "data/real/manifest.json",
+  "results": "results/real",
+  "qualities": [
+   5,
+   10,
+   20,
+   30,
+   50,
+   70,
+   90
+  ],
+  "scale": 0.5,
+  "down": "lanczos",
+  "up": "lanczos",
+  "chroma": "420"
+ },
+ "hashes": {}
+}
