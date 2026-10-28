@@ -1,0 +1,4002 @@
+[
+ {
+  "id": 1353,
+  "file": "val2017/000000001353.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 1353,
+  "split": "train"
+ },
+ {
+  "id": 2153,
+  "file": "val2017/000000002153.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 2153,
+  "split": "test"
+ },
+ {
+  "id": 2587,
+  "file": "val2017/000000002587.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 2587,
+  "split": "train"
+ },
+ {
+  "id": 3501,
+  "file": "val2017/000000003501.jpg",
+  "width": 612,
+  "height": 612,
+  "group": 3501,
+  "split": "train"
+ },
+ {
+  "id": 3553,
+  "file": "val2017/000000003553.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 3553,
+  "split": "test"
+ },
+ {
+  "id": 5001,
+  "file": "val2017/000000005001.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 5001,
+  "split": "val"
+ },
+ {
+  "id": 6954,
+  "file": "val2017/000000006954.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 6954,
+  "split": "val"
+ },
+ {
+  "id": 7511,
+  "file": "val2017/000000007511.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 7511,
+  "split": "val"
+ },
+ {
+  "id": 7574,
+  "file": "val2017/000000007574.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 7574,
+  "split": "train"
+ },
+ {
+  "id": 7784,
+  "file": "val2017/000000007784.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 7784,
+  "split": "train"
+ },
+ {
+  "id": 9914,
+  "file": "val2017/000000009914.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 9914,
+  "split": "train"
+ },
+ {
+  "id": 12639,
+  "file": "val2017/000000012639.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 12639,
+  "split": "test"
+ },
+ {
+  "id": 12670,
+  "file": "val2017/000000012670.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 12670,
+  "split": "train"
+ },
+ {
+  "id": 13291,
+  "file": "val2017/000000013291.jpg",
+  "width": 500,
+  "height": 335,
+  "group": 13291,
+  "split": "train"
+ },
+ {
+  "id": 13729,
+  "file": "val2017/000000013729.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 13729,
+  "split": "train"
+ },
+ {
+  "id": 15517,
+  "file": "val2017/000000015517.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 15517,
+  "split": "train"
+ },
+ {
+  "id": 17714,
+  "file": "val2017/000000017714.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 17714,
+  "split": "test"
+ },
+ {
+  "id": 17959,
+  "file": "val2017/000000017959.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 17959,
+  "split": "train"
+ },
+ {
+  "id": 18575,
+  "file": "val2017/000000018575.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 18575,
+  "split": "train"
+ },
+ {
+  "id": 19221,
+  "file": "val2017/000000019221.jpg",
+  "width": 640,
+  "height": 478,
+  "group": 19221,
+  "split": "val"
+ },
+ {
+  "id": 20107,
+  "file": "val2017/000000020107.jpg",
+  "width": 333,
+  "height": 500,
+  "group": 20107,
+  "split": "val"
+ },
+ {
+  "id": 20247,
+  "file": "val2017/000000020247.jpg",
+  "width": 640,
+  "height": 457,
+  "group": 20247,
+  "split": "val"
+ },
+ {
+  "id": 21503,
+  "file": "val2017/000000021503.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 21503,
+  "split": "train"
+ },
+ {
+  "id": 22589,
+  "file": "val2017/000000022589.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 22589,
+  "split": "val"
+ },
+ {
+  "id": 23034,
+  "file": "val2017/000000023034.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 23034,
+  "split": "val"
+ },
+ {
+  "id": 23230,
+  "file": "val2017/000000023230.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 23230,
+  "split": "train"
+ },
+ {
+  "id": 23899,
+  "file": "val2017/000000023899.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 23899,
+  "split": "train"
+ },
+ {
+  "id": 25057,
+  "file": "val2017/000000025057.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 25057,
+  "split": "test"
+ },
+ {
+  "id": 28809,
+  "file": "val2017/000000028809.jpg",
+  "width": 498,
+  "height": 500,
+  "group": 28809,
+  "split": "val"
+ },
+ {
+  "id": 30504,
+  "file": "val2017/000000030504.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 30504,
+  "split": "train"
+ },
+ {
+  "id": 31118,
+  "file": "val2017/000000031118.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 31118,
+  "split": "val"
+ },
+ {
+  "id": 31296,
+  "file": "val2017/000000031296.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 31296,
+  "split": "val"
+ },
+ {
+  "id": 33005,
+  "file": "val2017/000000033005.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 33005,
+  "split": "train"
+ },
+ {
+  "id": 33114,
+  "file": "val2017/000000033114.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 33114,
+  "split": "train"
+ },
+ {
+  "id": 33707,
+  "file": "val2017/000000033707.jpg",
+  "width": 612,
+  "height": 612,
+  "group": 33707,
+  "split": "test"
+ },
+ {
+  "id": 34873,
+  "file": "val2017/000000034873.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 34873,
+  "split": "val"
+ },
+ {
+  "id": 35963,
+  "file": "val2017/000000035963.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 35963,
+  "split": "train"
+ },
+ {
+  "id": 36861,
+  "file": "val2017/000000036861.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 36861,
+  "split": "test"
+ },
+ {
+  "id": 38048,
+  "file": "val2017/000000038048.jpg",
+  "width": 299,
+  "height": 500,
+  "group": 38048,
+  "split": "train"
+ },
+ {
+  "id": 39405,
+  "file": "val2017/000000039405.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 39405,
+  "split": "val"
+ },
+ {
+  "id": 39785,
+  "file": "val2017/000000039785.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 39785,
+  "split": "train"
+ },
+ {
+  "id": 39914,
+  "file": "val2017/000000039914.jpg",
+  "width": 487,
+  "height": 640,
+  "group": 39914,
+  "split": "train"
+ },
+ {
+  "id": 39951,
+  "file": "val2017/000000039951.jpg",
+  "width": 640,
+  "height": 445,
+  "group": 39951,
+  "split": "train"
+ },
+ {
+  "id": 39956,
+  "file": "val2017/000000039956.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 39956,
+  "split": "test"
+ },
+ {
+  "id": 42102,
+  "file": "val2017/000000042102.jpg",
+  "width": 246,
+  "height": 640,
+  "group": 42102,
+  "split": "val"
+ },
+ {
+  "id": 43314,
+  "file": "val2017/000000043314.jpg",
+  "width": 500,
+  "height": 376,
+  "group": 43314,
+  "split": "train"
+ },
+ {
+  "id": 44195,
+  "file": "val2017/000000044195.jpg",
+  "width": 361,
+  "height": 500,
+  "group": 44195,
+  "split": "train"
+ },
+ {
+  "id": 45596,
+  "file": "val2017/000000045596.jpg",
+  "width": 408,
+  "height": 640,
+  "group": 45596,
+  "split": "train"
+ },
+ {
+  "id": 47740,
+  "file": "val2017/000000047740.jpg",
+  "width": 640,
+  "height": 359,
+  "group": 47740,
+  "split": "test"
+ },
+ {
+  "id": 49060,
+  "file": "val2017/000000049060.jpg",
+  "width": 640,
+  "height": 411,
+  "group": 49060,
+  "split": "train"
+ },
+ {
+  "id": 49091,
+  "file": "val2017/000000049091.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 49091,
+  "split": "val"
+ },
+ {
+  "id": 49259,
+  "file": "val2017/000000049259.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 49259,
+  "split": "test"
+ },
+ {
+  "id": 49759,
+  "file": "val2017/000000049759.jpg",
+  "width": 640,
+  "height": 457,
+  "group": 49759,
+  "split": "train"
+ },
+ {
+  "id": 51961,
+  "file": "val2017/000000051961.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 51961,
+  "split": "test"
+ },
+ {
+  "id": 55072,
+  "file": "val2017/000000055072.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 55072,
+  "split": "train"
+ },
+ {
+  "id": 55167,
+  "file": "val2017/000000055167.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 55167,
+  "split": "train"
+ },
+ {
+  "id": 58029,
+  "file": "val2017/000000058029.jpg",
+  "width": 640,
+  "height": 478,
+  "group": 58029,
+  "split": "train"
+ },
+ {
+  "id": 60347,
+  "file": "val2017/000000060347.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 60347,
+  "split": "train"
+ },
+ {
+  "id": 60932,
+  "file": "val2017/000000060932.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 60932,
+  "split": "test"
+ },
+ {
+  "id": 61584,
+  "file": "val2017/000000061584.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 61584,
+  "split": "test"
+ },
+ {
+  "id": 63552,
+  "file": "val2017/000000063552.jpg",
+  "width": 640,
+  "height": 586,
+  "group": 63552,
+  "split": "train"
+ },
+ {
+  "id": 63740,
+  "file": "val2017/000000063740.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 63740,
+  "split": "train"
+ },
+ {
+  "id": 64499,
+  "file": "val2017/000000064499.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 64499,
+  "split": "train"
+ },
+ {
+  "id": 67315,
+  "file": "val2017/000000067315.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 67315,
+  "split": "train"
+ },
+ {
+  "id": 67896,
+  "file": "val2017/000000067896.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 67896,
+  "split": "train"
+ },
+ {
+  "id": 69356,
+  "file": "val2017/000000069356.jpg",
+  "width": 640,
+  "height": 505,
+  "group": 69356,
+  "split": "train"
+ },
+ {
+  "id": 70739,
+  "file": "val2017/000000070739.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 70739,
+  "split": "train"
+ },
+ {
+  "id": 71451,
+  "file": "val2017/000000071451.jpg",
+  "width": 383,
+  "height": 640,
+  "group": 71451,
+  "split": "train"
+ },
+ {
+  "id": 73153,
+  "file": "val2017/000000073153.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 73153,
+  "split": "train"
+ },
+ {
+  "id": 75393,
+  "file": "val2017/000000075393.jpg",
+  "width": 640,
+  "height": 435,
+  "group": 75393,
+  "split": "train"
+ },
+ {
+  "id": 78032,
+  "file": "val2017/000000078032.jpg",
+  "width": 640,
+  "height": 383,
+  "group": 78032,
+  "split": "test"
+ },
+ {
+  "id": 78843,
+  "file": "val2017/000000078843.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 78843,
+  "split": "test"
+ },
+ {
+  "id": 79014,
+  "file": "val2017/000000079014.jpg",
+  "width": 291,
+  "height": 455,
+  "group": 79014,
+  "split": "train"
+ },
+ {
+  "id": 80413,
+  "file": "val2017/000000080413.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 80413,
+  "split": "train"
+ },
+ {
+  "id": 81061,
+  "file": "val2017/000000081061.jpg",
+  "width": 640,
+  "height": 442,
+  "group": 81061,
+  "split": "train"
+ },
+ {
+  "id": 81738,
+  "file": "val2017/000000081738.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 81738,
+  "split": "train"
+ },
+ {
+  "id": 81988,
+  "file": "val2017/000000081988.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 81988,
+  "split": "val"
+ },
+ {
+  "id": 82688,
+  "file": "val2017/000000082688.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 82688,
+  "split": "train"
+ },
+ {
+  "id": 82812,
+  "file": "val2017/000000082812.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 82812,
+  "split": "train"
+ },
+ {
+  "id": 92091,
+  "file": "val2017/000000092091.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 92091,
+  "split": "train"
+ },
+ {
+  "id": 92839,
+  "file": "val2017/000000092839.jpg",
+  "width": 640,
+  "height": 517,
+  "group": 92839,
+  "split": "test"
+ },
+ {
+  "id": 92939,
+  "file": "val2017/000000092939.jpg",
+  "width": 424,
+  "height": 640,
+  "group": 92939,
+  "split": "train"
+ },
+ {
+  "id": 94871,
+  "file": "val2017/000000094871.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 94871,
+  "split": "train"
+ },
+ {
+  "id": 95155,
+  "file": "val2017/000000095155.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 95155,
+  "split": "train"
+ },
+ {
+  "id": 101068,
+  "file": "val2017/000000101068.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 101068,
+  "split": "test"
+ },
+ {
+  "id": 101762,
+  "file": "val2017/000000101762.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 101762,
+  "split": "train"
+ },
+ {
+  "id": 102644,
+  "file": "val2017/000000102644.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 102644,
+  "split": "train"
+ },
+ {
+  "id": 104612,
+  "file": "val2017/000000104612.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 104612,
+  "split": "train"
+ },
+ {
+  "id": 107226,
+  "file": "val2017/000000107226.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 107226,
+  "split": "train"
+ },
+ {
+  "id": 107339,
+  "file": "val2017/000000107339.jpg",
+  "width": 240,
+  "height": 180,
+  "group": 107339,
+  "split": "train"
+ },
+ {
+  "id": 108440,
+  "file": "val2017/000000108440.jpg",
+  "width": 640,
+  "height": 434,
+  "group": 108440,
+  "split": "val"
+ },
+ {
+  "id": 108503,
+  "file": "val2017/000000108503.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 108503,
+  "split": "val"
+ },
+ {
+  "id": 109441,
+  "file": "val2017/000000109441.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 109441,
+  "split": "val"
+ },
+ {
+  "id": 111951,
+  "file": "val2017/000000111951.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 111951,
+  "split": "val"
+ },
+ {
+  "id": 113354,
+  "file": "val2017/000000113354.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 113354,
+  "split": "train"
+ },
+ {
+  "id": 117197,
+  "file": "val2017/000000117197.jpg",
+  "width": 640,
+  "height": 466,
+  "group": 117197,
+  "split": "train"
+ },
+ {
+  "id": 118921,
+  "file": "val2017/000000118921.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 118921,
+  "split": "test"
+ },
+ {
+  "id": 124277,
+  "file": "val2017/000000124277.jpg",
+  "width": 640,
+  "height": 481,
+  "group": 124277,
+  "split": "train"
+ },
+ {
+  "id": 124798,
+  "file": "val2017/000000124798.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 124798,
+  "split": "val"
+ },
+ {
+  "id": 127092,
+  "file": "val2017/000000127092.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 127092,
+  "split": "val"
+ },
+ {
+  "id": 127494,
+  "file": "val2017/000000127494.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 127494,
+  "split": "train"
+ },
+ {
+  "id": 127530,
+  "file": "val2017/000000127530.jpg",
+  "width": 640,
+  "height": 440,
+  "group": 127530,
+  "split": "train"
+ },
+ {
+  "id": 128051,
+  "file": "val2017/000000128051.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 128051,
+  "split": "test"
+ },
+ {
+  "id": 129135,
+  "file": "val2017/000000129135.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 129135,
+  "split": "val"
+ },
+ {
+  "id": 130566,
+  "file": "val2017/000000130566.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 130566,
+  "split": "train"
+ },
+ {
+  "id": 130699,
+  "file": "val2017/000000130699.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 130699,
+  "split": "val"
+ },
+ {
+  "id": 131938,
+  "file": "val2017/000000131938.jpg",
+  "width": 463,
+  "height": 640,
+  "group": 131938,
+  "split": "train"
+ },
+ {
+  "id": 134034,
+  "file": "val2017/000000134034.jpg",
+  "width": 475,
+  "height": 500,
+  "group": 134034,
+  "split": "test"
+ },
+ {
+  "id": 134886,
+  "file": "val2017/000000134886.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 134886,
+  "split": "val"
+ },
+ {
+  "id": 137106,
+  "file": "val2017/000000137106.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 137106,
+  "split": "train"
+ },
+ {
+  "id": 137727,
+  "file": "val2017/000000137727.jpg",
+  "width": 640,
+  "height": 359,
+  "group": 137727,
+  "split": "train"
+ },
+ {
+  "id": 141597,
+  "file": "val2017/000000141597.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 141597,
+  "split": "train"
+ },
+ {
+  "id": 142971,
+  "file": "val2017/000000142971.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 142971,
+  "split": "train"
+ },
+ {
+  "id": 143572,
+  "file": "val2017/000000143572.jpg",
+  "width": 640,
+  "height": 424,
+  "group": 143572,
+  "split": "val"
+ },
+ {
+  "id": 145591,
+  "file": "val2017/000000145591.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 145591,
+  "split": "train"
+ },
+ {
+  "id": 147205,
+  "file": "val2017/000000147205.jpg",
+  "width": 640,
+  "height": 437,
+  "group": 147205,
+  "split": "train"
+ },
+ {
+  "id": 148508,
+  "file": "val2017/000000148508.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 148508,
+  "split": "train"
+ },
+ {
+  "id": 149770,
+  "file": "val2017/000000149770.jpg",
+  "width": 200,
+  "height": 145,
+  "group": 149770,
+  "split": "val"
+ },
+ {
+  "id": 150726,
+  "file": "val2017/000000150726.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 150726,
+  "split": "train"
+ },
+ {
+  "id": 152686,
+  "file": "val2017/000000152686.jpg",
+  "width": 640,
+  "height": 400,
+  "group": 152686,
+  "split": "train"
+ },
+ {
+  "id": 153217,
+  "file": "val2017/000000153217.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 153217,
+  "split": "test"
+ },
+ {
+  "id": 153669,
+  "file": "val2017/000000153669.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 153669,
+  "split": "val"
+ },
+ {
+  "id": 154425,
+  "file": "val2017/000000154425.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 154425,
+  "split": "test"
+ },
+ {
+  "id": 154431,
+  "file": "val2017/000000154431.jpg",
+  "width": 640,
+  "height": 444,
+  "group": 154431,
+  "split": "train"
+ },
+ {
+  "id": 154705,
+  "file": "val2017/000000154705.jpg",
+  "width": 640,
+  "height": 464,
+  "group": 154705,
+  "split": "test"
+ },
+ {
+  "id": 154718,
+  "file": "val2017/000000154718.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 154718,
+  "split": "train"
+ },
+ {
+  "id": 155051,
+  "file": "val2017/000000155051.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 155051,
+  "split": "train"
+ },
+ {
+  "id": 156071,
+  "file": "val2017/000000156071.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 156071,
+  "split": "train"
+ },
+ {
+  "id": 157046,
+  "file": "val2017/000000157046.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 157046,
+  "split": "train"
+ },
+ {
+  "id": 159684,
+  "file": "val2017/000000159684.jpg",
+  "width": 640,
+  "height": 388,
+  "group": 159684,
+  "split": "val"
+ },
+ {
+  "id": 161008,
+  "file": "val2017/000000161008.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 161008,
+  "split": "train"
+ },
+ {
+  "id": 161128,
+  "file": "val2017/000000161128.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 161128,
+  "split": "train"
+ },
+ {
+  "id": 161642,
+  "file": "val2017/000000161642.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 161642,
+  "split": "test"
+ },
+ {
+  "id": 161925,
+  "file": "val2017/000000161925.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 161925,
+  "split": "train"
+ },
+ {
+  "id": 162130,
+  "file": "val2017/000000162130.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 162130,
+  "split": "train"
+ },
+ {
+  "id": 165500,
+  "file": "val2017/000000165500.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 165500,
+  "split": "val"
+ },
+ {
+  "id": 168974,
+  "file": "val2017/000000168974.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 168974,
+  "split": "val"
+ },
+ {
+  "id": 170545,
+  "file": "val2017/000000170545.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 170545,
+  "split": "val"
+ },
+ {
+  "id": 171298,
+  "file": "val2017/000000171298.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 171298,
+  "split": "test"
+ },
+ {
+  "id": 172935,
+  "file": "val2017/000000172935.jpg",
+  "width": 488,
+  "height": 364,
+  "group": 172935,
+  "split": "test"
+ },
+ {
+  "id": 173044,
+  "file": "val2017/000000173044.jpg",
+  "width": 359,
+  "height": 640,
+  "group": 173044,
+  "split": "train"
+ },
+ {
+  "id": 173830,
+  "file": "val2017/000000173830.jpg",
+  "width": 593,
+  "height": 640,
+  "group": 173830,
+  "split": "train"
+ },
+ {
+  "id": 175387,
+  "file": "val2017/000000175387.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 175387,
+  "split": "train"
+ },
+ {
+  "id": 177065,
+  "file": "val2017/000000177065.jpg",
+  "width": 640,
+  "height": 564,
+  "group": 177065,
+  "split": "train"
+ },
+ {
+  "id": 177714,
+  "file": "val2017/000000177714.jpg",
+  "width": 640,
+  "height": 409,
+  "group": 177714,
+  "split": "val"
+ },
+ {
+  "id": 179174,
+  "file": "val2017/000000179174.jpg",
+  "width": 428,
+  "height": 640,
+  "group": 179174,
+  "split": "train"
+ },
+ {
+  "id": 179214,
+  "file": "val2017/000000179214.jpg",
+  "width": 428,
+  "height": 640,
+  "group": 179214,
+  "split": "train"
+ },
+ {
+  "id": 179265,
+  "file": "val2017/000000179265.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 179265,
+  "split": "train"
+ },
+ {
+  "id": 180751,
+  "file": "val2017/000000180751.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 180751,
+  "split": "train"
+ },
+ {
+  "id": 180798,
+  "file": "val2017/000000180798.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 180798,
+  "split": "train"
+ },
+ {
+  "id": 181796,
+  "file": "val2017/000000181796.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 181796,
+  "split": "val"
+ },
+ {
+  "id": 186624,
+  "file": "val2017/000000186624.jpg",
+  "width": 640,
+  "height": 553,
+  "group": 186624,
+  "split": "train"
+ },
+ {
+  "id": 186938,
+  "file": "val2017/000000186938.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 186938,
+  "split": "test"
+ },
+ {
+  "id": 187249,
+  "file": "val2017/000000187249.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 187249,
+  "split": "train"
+ },
+ {
+  "id": 190236,
+  "file": "val2017/000000190236.jpg",
+  "width": 640,
+  "height": 393,
+  "group": 190236,
+  "split": "test"
+ },
+ {
+  "id": 192716,
+  "file": "val2017/000000192716.jpg",
+  "width": 518,
+  "height": 640,
+  "group": 192716,
+  "split": "train"
+ },
+ {
+  "id": 192964,
+  "file": "val2017/000000192964.jpg",
+  "width": 428,
+  "height": 640,
+  "group": 192964,
+  "split": "test"
+ },
+ {
+  "id": 195754,
+  "file": "val2017/000000195754.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 195754,
+  "split": "train"
+ },
+ {
+  "id": 196759,
+  "file": "val2017/000000196759.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 196759,
+  "split": "test"
+ },
+ {
+  "id": 197528,
+  "file": "val2017/000000197528.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 197528,
+  "split": "val"
+ },
+ {
+  "id": 198510,
+  "file": "val2017/000000198510.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 198510,
+  "split": "val"
+ },
+ {
+  "id": 199681,
+  "file": "val2017/000000199681.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 199681,
+  "split": "train"
+ },
+ {
+  "id": 200667,
+  "file": "val2017/000000200667.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 200667,
+  "split": "train"
+ },
+ {
+  "id": 202001,
+  "file": "val2017/000000202001.jpg",
+  "width": 500,
+  "height": 461,
+  "group": 202001,
+  "split": "val"
+ },
+ {
+  "id": 203294,
+  "file": "val2017/000000203294.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 203294,
+  "split": "train"
+ },
+ {
+  "id": 203580,
+  "file": "val2017/000000203580.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 203580,
+  "split": "test"
+ },
+ {
+  "id": 205105,
+  "file": "val2017/000000205105.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 205105,
+  "split": "train"
+ },
+ {
+  "id": 206218,
+  "file": "val2017/000000206218.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 206218,
+  "split": "train"
+ },
+ {
+  "id": 206838,
+  "file": "val2017/000000206838.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 206838,
+  "split": "train"
+ },
+ {
+  "id": 210502,
+  "file": "val2017/000000210502.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 210502,
+  "split": "train"
+ },
+ {
+  "id": 210915,
+  "file": "val2017/000000210915.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 210915,
+  "split": "val"
+ },
+ {
+  "id": 212226,
+  "file": "val2017/000000212226.jpg",
+  "width": 500,
+  "height": 335,
+  "group": 212226,
+  "split": "train"
+ },
+ {
+  "id": 214703,
+  "file": "val2017/000000214703.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 214703,
+  "split": "val"
+ },
+ {
+  "id": 218424,
+  "file": "val2017/000000218424.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 218424,
+  "split": "train"
+ },
+ {
+  "id": 219271,
+  "file": "val2017/000000219271.jpg",
+  "width": 350,
+  "height": 500,
+  "group": 219271,
+  "split": "test"
+ },
+ {
+  "id": 220732,
+  "file": "val2017/000000220732.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 220732,
+  "split": "val"
+ },
+ {
+  "id": 221502,
+  "file": "val2017/000000221502.jpg",
+  "width": 640,
+  "height": 320,
+  "group": 221502,
+  "split": "test"
+ },
+ {
+  "id": 222317,
+  "file": "val2017/000000222317.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 222317,
+  "split": "test"
+ },
+ {
+  "id": 222991,
+  "file": "val2017/000000222991.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 222991,
+  "split": "val"
+ },
+ {
+  "id": 223130,
+  "file": "val2017/000000223130.jpg",
+  "width": 425,
+  "height": 640,
+  "group": 223130,
+  "split": "train"
+ },
+ {
+  "id": 224200,
+  "file": "val2017/000000224200.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 224200,
+  "split": "test"
+ },
+ {
+  "id": 224222,
+  "file": "val2017/000000224222.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 224222,
+  "split": "train"
+ },
+ {
+  "id": 226058,
+  "file": "val2017/000000226058.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 226058,
+  "split": "train"
+ },
+ {
+  "id": 226171,
+  "file": "val2017/000000226171.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 226171,
+  "split": "test"
+ },
+ {
+  "id": 226802,
+  "file": "val2017/000000226802.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 226802,
+  "split": "train"
+ },
+ {
+  "id": 227482,
+  "file": "val2017/000000227482.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 227482,
+  "split": "train"
+ },
+ {
+  "id": 229221,
+  "file": "val2017/000000229221.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 229221,
+  "split": "train"
+ },
+ {
+  "id": 230450,
+  "file": "val2017/000000230450.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 230450,
+  "split": "train"
+ },
+ {
+  "id": 233727,
+  "file": "val2017/000000233727.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 233727,
+  "split": "train"
+ },
+ {
+  "id": 234413,
+  "file": "val2017/000000234413.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 234413,
+  "split": "train"
+ },
+ {
+  "id": 237071,
+  "file": "val2017/000000237071.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 237071,
+  "split": "train"
+ },
+ {
+  "id": 237864,
+  "file": "val2017/000000237864.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 237864,
+  "split": "train"
+ },
+ {
+  "id": 237984,
+  "file": "val2017/000000237984.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 237984,
+  "split": "train"
+ },
+ {
+  "id": 239347,
+  "file": "val2017/000000239347.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 239347,
+  "split": "val"
+ },
+ {
+  "id": 240767,
+  "file": "val2017/000000240767.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 240767,
+  "split": "test"
+ },
+ {
+  "id": 246308,
+  "file": "val2017/000000246308.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 246308,
+  "split": "train"
+ },
+ {
+  "id": 248400,
+  "file": "val2017/000000248400.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 248400,
+  "split": "train"
+ },
+ {
+  "id": 249550,
+  "file": "val2017/000000249550.jpg",
+  "width": 415,
+  "height": 625,
+  "group": 249550,
+  "split": "train"
+ },
+ {
+  "id": 251572,
+  "file": "val2017/000000251572.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 251572,
+  "split": "train"
+ },
+ {
+  "id": 252294,
+  "file": "val2017/000000252294.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 252294,
+  "split": "train"
+ },
+ {
+  "id": 253433,
+  "file": "val2017/000000253433.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 253433,
+  "split": "train"
+ },
+ {
+  "id": 254368,
+  "file": "val2017/000000254368.jpg",
+  "width": 392,
+  "height": 640,
+  "group": 254368,
+  "split": "train"
+ },
+ {
+  "id": 256775,
+  "file": "val2017/000000256775.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 256775,
+  "split": "val"
+ },
+ {
+  "id": 261061,
+  "file": "val2017/000000261061.jpg",
+  "width": 500,
+  "height": 334,
+  "group": 261061,
+  "split": "train"
+ },
+ {
+  "id": 262587,
+  "file": "val2017/000000262587.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 262587,
+  "split": "train"
+ },
+ {
+  "id": 263679,
+  "file": "val2017/000000263679.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 263679,
+  "split": "test"
+ },
+ {
+  "id": 265816,
+  "file": "val2017/000000265816.jpg",
+  "width": 640,
+  "height": 406,
+  "group": 265816,
+  "split": "train"
+ },
+ {
+  "id": 266409,
+  "file": "val2017/000000266409.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 266409,
+  "split": "test"
+ },
+ {
+  "id": 267933,
+  "file": "val2017/000000267933.jpg",
+  "width": 500,
+  "height": 328,
+  "group": 267933,
+  "split": "train"
+ },
+ {
+  "id": 268729,
+  "file": "val2017/000000268729.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 268729,
+  "split": "test"
+ },
+ {
+  "id": 269196,
+  "file": "val2017/000000269196.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 269196,
+  "split": "train"
+ },
+ {
+  "id": 269942,
+  "file": "val2017/000000269942.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 269942,
+  "split": "val"
+ },
+ {
+  "id": 271402,
+  "file": "val2017/000000271402.jpg",
+  "width": 424,
+  "height": 640,
+  "group": 271402,
+  "split": "train"
+ },
+ {
+  "id": 271728,
+  "file": "val2017/000000271728.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 271728,
+  "split": "train"
+ },
+ {
+  "id": 273420,
+  "file": "val2017/000000273420.jpg",
+  "width": 500,
+  "height": 400,
+  "group": 273420,
+  "split": "train"
+ },
+ {
+  "id": 273760,
+  "file": "val2017/000000273760.jpg",
+  "width": 467,
+  "height": 640,
+  "group": 273760,
+  "split": "train"
+ },
+ {
+  "id": 274219,
+  "file": "val2017/000000274219.jpg",
+  "width": 464,
+  "height": 640,
+  "group": 274219,
+  "split": "val"
+ },
+ {
+  "id": 274460,
+  "file": "val2017/000000274460.jpg",
+  "width": 640,
+  "height": 454,
+  "group": 274460,
+  "split": "test"
+ },
+ {
+  "id": 276804,
+  "file": "val2017/000000276804.jpg",
+  "width": 512,
+  "height": 640,
+  "group": 276804,
+  "split": "val"
+ },
+ {
+  "id": 278705,
+  "file": "val2017/000000278705.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 278705,
+  "split": "val"
+ },
+ {
+  "id": 281693,
+  "file": "val2017/000000281693.jpg",
+  "width": 640,
+  "height": 481,
+  "group": 281693,
+  "split": "train"
+ },
+ {
+  "id": 281754,
+  "file": "val2017/000000281754.jpg",
+  "width": 419,
+  "height": 640,
+  "group": 281754,
+  "split": "test"
+ },
+ {
+  "id": 282912,
+  "file": "val2017/000000282912.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 282912,
+  "split": "val"
+ },
+ {
+  "id": 285047,
+  "file": "val2017/000000285047.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 285047,
+  "split": "train"
+ },
+ {
+  "id": 285788,
+  "file": "val2017/000000285788.jpg",
+  "width": 640,
+  "height": 481,
+  "group": 285788,
+  "split": "train"
+ },
+ {
+  "id": 286182,
+  "file": "val2017/000000286182.jpg",
+  "width": 478,
+  "height": 640,
+  "group": 286182,
+  "split": "train"
+ },
+ {
+  "id": 286523,
+  "file": "val2017/000000286523.jpg",
+  "width": 640,
+  "height": 514,
+  "group": 286523,
+  "split": "train"
+ },
+ {
+  "id": 286849,
+  "file": "val2017/000000286849.jpg",
+  "width": 333,
+  "height": 500,
+  "group": 286849,
+  "split": "train"
+ },
+ {
+  "id": 286907,
+  "file": "val2017/000000286907.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 286907,
+  "split": "val"
+ },
+ {
+  "id": 286908,
+  "file": "val2017/000000286908.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 286908,
+  "split": "train"
+ },
+ {
+  "id": 290179,
+  "file": "val2017/000000290179.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 290179,
+  "split": "train"
+ },
+ {
+  "id": 291619,
+  "file": "val2017/000000291619.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 291619,
+  "split": "val"
+ },
+ {
+  "id": 292225,
+  "file": "val2017/000000292225.jpg",
+  "width": 320,
+  "height": 240,
+  "group": 292225,
+  "split": "train"
+ },
+ {
+  "id": 293044,
+  "file": "val2017/000000293044.jpg",
+  "width": 288,
+  "height": 160,
+  "group": 293044,
+  "split": "val"
+ },
+ {
+  "id": 294855,
+  "file": "val2017/000000294855.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 294855,
+  "split": "test"
+ },
+ {
+  "id": 295138,
+  "file": "val2017/000000295138.jpg",
+  "width": 640,
+  "height": 423,
+  "group": 295138,
+  "split": "val"
+ },
+ {
+  "id": 296231,
+  "file": "val2017/000000296231.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 296231,
+  "split": "train"
+ },
+ {
+  "id": 296284,
+  "file": "val2017/000000296284.jpg",
+  "width": 270,
+  "height": 360,
+  "group": 296284,
+  "split": "test"
+ },
+ {
+  "id": 298697,
+  "file": "val2017/000000298697.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 298697,
+  "split": "train"
+ },
+ {
+  "id": 300233,
+  "file": "val2017/000000300233.jpg",
+  "width": 640,
+  "height": 489,
+  "group": 300233,
+  "split": "train"
+ },
+ {
+  "id": 302165,
+  "file": "val2017/000000302165.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 302165,
+  "split": "test"
+ },
+ {
+  "id": 304291,
+  "file": "val2017/000000304291.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 304291,
+  "split": "train"
+ },
+ {
+  "id": 304560,
+  "file": "val2017/000000304560.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 304560,
+  "split": "train"
+ },
+ {
+  "id": 304984,
+  "file": "val2017/000000304984.jpg",
+  "width": 385,
+  "height": 289,
+  "group": 304984,
+  "split": "train"
+ },
+ {
+  "id": 305309,
+  "file": "val2017/000000305309.jpg",
+  "width": 640,
+  "height": 406,
+  "group": 305309,
+  "split": "train"
+ },
+ {
+  "id": 305343,
+  "file": "val2017/000000305343.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 305343,
+  "split": "train"
+ },
+ {
+  "id": 308165,
+  "file": "val2017/000000308165.jpg",
+  "width": 425,
+  "height": 640,
+  "group": 308165,
+  "split": "train"
+ },
+ {
+  "id": 308545,
+  "file": "val2017/000000308545.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 308545,
+  "split": "train"
+ },
+ {
+  "id": 308753,
+  "file": "val2017/000000308753.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 308753,
+  "split": "test"
+ },
+ {
+  "id": 310072,
+  "file": "val2017/000000310072.jpg",
+  "width": 640,
+  "height": 383,
+  "group": 310072,
+  "split": "train"
+ },
+ {
+  "id": 314177,
+  "file": "val2017/000000314177.jpg",
+  "width": 481,
+  "height": 640,
+  "group": 314177,
+  "split": "train"
+ },
+ {
+  "id": 314541,
+  "file": "val2017/000000314541.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 314541,
+  "split": "val"
+ },
+ {
+  "id": 315187,
+  "file": "val2017/000000315187.jpg",
+  "width": 640,
+  "height": 448,
+  "group": 315187,
+  "split": "val"
+ },
+ {
+  "id": 315257,
+  "file": "val2017/000000315257.jpg",
+  "width": 640,
+  "height": 514,
+  "group": 315257,
+  "split": "train"
+ },
+ {
+  "id": 315492,
+  "file": "val2017/000000315492.jpg",
+  "width": 612,
+  "height": 612,
+  "group": 315492,
+  "split": "train"
+ },
+ {
+  "id": 318455,
+  "file": "val2017/000000318455.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 318455,
+  "split": "val"
+ },
+ {
+  "id": 322429,
+  "file": "val2017/000000322429.jpg",
+  "width": 472,
+  "height": 640,
+  "group": 322429,
+  "split": "test"
+ },
+ {
+  "id": 323151,
+  "file": "val2017/000000323151.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 323151,
+  "split": "train"
+ },
+ {
+  "id": 323496,
+  "file": "val2017/000000323496.jpg",
+  "width": 500,
+  "height": 398,
+  "group": 323496,
+  "split": "train"
+ },
+ {
+  "id": 323828,
+  "file": "val2017/000000323828.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 323828,
+  "split": "test"
+ },
+ {
+  "id": 325347,
+  "file": "val2017/000000325347.jpg",
+  "width": 640,
+  "height": 359,
+  "group": 325347,
+  "split": "train"
+ },
+ {
+  "id": 326082,
+  "file": "val2017/000000326082.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 326082,
+  "split": "train"
+ },
+ {
+  "id": 326542,
+  "file": "val2017/000000326542.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 326542,
+  "split": "test"
+ },
+ {
+  "id": 328238,
+  "file": "val2017/000000328238.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 328238,
+  "split": "train"
+ },
+ {
+  "id": 328683,
+  "file": "val2017/000000328683.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 328683,
+  "split": "train"
+ },
+ {
+  "id": 329080,
+  "file": "val2017/000000329080.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 329080,
+  "split": "train"
+ },
+ {
+  "id": 329219,
+  "file": "val2017/000000329219.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 329219,
+  "split": "val"
+ },
+ {
+  "id": 330396,
+  "file": "val2017/000000330396.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 330396,
+  "split": "train"
+ },
+ {
+  "id": 331604,
+  "file": "val2017/000000331604.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 331604,
+  "split": "train"
+ },
+ {
+  "id": 332318,
+  "file": "val2017/000000332318.jpg",
+  "width": 640,
+  "height": 429,
+  "group": 332318,
+  "split": "test"
+ },
+ {
+  "id": 333745,
+  "file": "val2017/000000333745.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 333745,
+  "split": "test"
+ },
+ {
+  "id": 334399,
+  "file": "val2017/000000334399.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 334399,
+  "split": "train"
+ },
+ {
+  "id": 334521,
+  "file": "val2017/000000334521.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 334521,
+  "split": "test"
+ },
+ {
+  "id": 334767,
+  "file": "val2017/000000334767.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 334767,
+  "split": "train"
+ },
+ {
+  "id": 336053,
+  "file": "val2017/000000336053.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 336053,
+  "split": "test"
+ },
+ {
+  "id": 338624,
+  "file": "val2017/000000338624.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 338624,
+  "split": "test"
+ },
+ {
+  "id": 340015,
+  "file": "val2017/000000340015.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 340015,
+  "split": "train"
+ },
+ {
+  "id": 341058,
+  "file": "val2017/000000341058.jpg",
+  "width": 359,
+  "height": 640,
+  "group": 341058,
+  "split": "test"
+ },
+ {
+  "id": 341921,
+  "file": "val2017/000000341921.jpg",
+  "width": 640,
+  "height": 478,
+  "group": 341921,
+  "split": "val"
+ },
+ {
+  "id": 343076,
+  "file": "val2017/000000343076.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 343076,
+  "split": "train"
+ },
+ {
+  "id": 343496,
+  "file": "val2017/000000343496.jpg",
+  "width": 640,
+  "height": 393,
+  "group": 343496,
+  "split": "train"
+ },
+ {
+  "id": 343561,
+  "file": "val2017/000000343561.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 343561,
+  "split": "test"
+ },
+ {
+  "id": 343706,
+  "file": "val2017/000000343706.jpg",
+  "width": 640,
+  "height": 496,
+  "group": 343706,
+  "split": "val"
+ },
+ {
+  "id": 344029,
+  "file": "val2017/000000344029.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 344029,
+  "split": "test"
+ },
+ {
+  "id": 346968,
+  "file": "val2017/000000346968.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 346968,
+  "split": "test"
+ },
+ {
+  "id": 348488,
+  "file": "val2017/000000348488.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 348488,
+  "split": "train"
+ },
+ {
+  "id": 351331,
+  "file": "val2017/000000351331.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 351331,
+  "split": "val"
+ },
+ {
+  "id": 352582,
+  "file": "val2017/000000352582.jpg",
+  "width": 425,
+  "height": 640,
+  "group": 352582,
+  "split": "train"
+ },
+ {
+  "id": 352900,
+  "file": "val2017/000000352900.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 352900,
+  "split": "val"
+ },
+ {
+  "id": 353518,
+  "file": "val2017/000000353518.jpg",
+  "width": 640,
+  "height": 414,
+  "group": 353518,
+  "split": "train"
+ },
+ {
+  "id": 353970,
+  "file": "val2017/000000353970.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 353970,
+  "split": "train"
+ },
+ {
+  "id": 356427,
+  "file": "val2017/000000356427.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 356427,
+  "split": "train"
+ },
+ {
+  "id": 356531,
+  "file": "val2017/000000356531.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 356531,
+  "split": "train"
+ },
+ {
+  "id": 356612,
+  "file": "val2017/000000356612.jpg",
+  "width": 640,
+  "height": 416,
+  "group": 356612,
+  "split": "train"
+ },
+ {
+  "id": 357459,
+  "file": "val2017/000000357459.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 357459,
+  "split": "train"
+ },
+ {
+  "id": 357748,
+  "file": "val2017/000000357748.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 357748,
+  "split": "train"
+ },
+ {
+  "id": 357903,
+  "file": "val2017/000000357903.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 357903,
+  "split": "train"
+ },
+ {
+  "id": 360137,
+  "file": "val2017/000000360137.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 360137,
+  "split": "train"
+ },
+ {
+  "id": 361238,
+  "file": "val2017/000000361238.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 361238,
+  "split": "test"
+ },
+ {
+  "id": 361586,
+  "file": "val2017/000000361586.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 361586,
+  "split": "test"
+ },
+ {
+  "id": 363072,
+  "file": "val2017/000000363072.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 363072,
+  "split": "train"
+ },
+ {
+  "id": 363207,
+  "file": "val2017/000000363207.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 363207,
+  "split": "train"
+ },
+ {
+  "id": 363461,
+  "file": "val2017/000000363461.jpg",
+  "width": 640,
+  "height": 478,
+  "group": 363461,
+  "split": "train"
+ },
+ {
+  "id": 370711,
+  "file": "val2017/000000370711.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 370711,
+  "split": "train"
+ },
+ {
+  "id": 372466,
+  "file": "val2017/000000372466.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 372466,
+  "split": "train"
+ },
+ {
+  "id": 373705,
+  "file": "val2017/000000373705.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 373705,
+  "split": "train"
+ },
+ {
+  "id": 374551,
+  "file": "val2017/000000374551.jpg",
+  "width": 500,
+  "height": 300,
+  "group": 374551,
+  "split": "train"
+ },
+ {
+  "id": 376284,
+  "file": "val2017/000000376284.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 376284,
+  "split": "test"
+ },
+ {
+  "id": 376442,
+  "file": "val2017/000000376442.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 376442,
+  "split": "train"
+ },
+ {
+  "id": 376856,
+  "file": "val2017/000000376856.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 376856,
+  "split": "val"
+ },
+ {
+  "id": 377486,
+  "file": "val2017/000000377486.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 377486,
+  "split": "val"
+ },
+ {
+  "id": 378099,
+  "file": "val2017/000000378099.jpg",
+  "width": 640,
+  "height": 337,
+  "group": 378099,
+  "split": "train"
+ },
+ {
+  "id": 378515,
+  "file": "val2017/000000378515.jpg",
+  "width": 425,
+  "height": 640,
+  "group": 378515,
+  "split": "train"
+ },
+ {
+  "id": 379453,
+  "file": "val2017/000000379453.jpg",
+  "width": 442,
+  "height": 442,
+  "group": 379453,
+  "split": "val"
+ },
+ {
+  "id": 379476,
+  "file": "val2017/000000379476.jpg",
+  "width": 485,
+  "height": 640,
+  "group": 379476,
+  "split": "val"
+ },
+ {
+  "id": 379842,
+  "file": "val2017/000000379842.jpg",
+  "width": 640,
+  "height": 360,
+  "group": 379842,
+  "split": "train"
+ },
+ {
+  "id": 380203,
+  "file": "val2017/000000380203.jpg",
+  "width": 429,
+  "height": 640,
+  "group": 380203,
+  "split": "train"
+ },
+ {
+  "id": 381639,
+  "file": "val2017/000000381639.jpg",
+  "width": 584,
+  "height": 640,
+  "group": 381639,
+  "split": "train"
+ },
+ {
+  "id": 382743,
+  "file": "val2017/000000382743.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 382743,
+  "split": "test"
+ },
+ {
+  "id": 383621,
+  "file": "val2017/000000383621.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 383621,
+  "split": "train"
+ },
+ {
+  "id": 384468,
+  "file": "val2017/000000384468.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 384468,
+  "split": "train"
+ },
+ {
+  "id": 384949,
+  "file": "val2017/000000384949.jpg",
+  "width": 640,
+  "height": 457,
+  "group": 384949,
+  "split": "test"
+ },
+ {
+  "id": 385997,
+  "file": "val2017/000000385997.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 385997,
+  "split": "train"
+ },
+ {
+  "id": 386277,
+  "file": "val2017/000000386277.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 386277,
+  "split": "train"
+ },
+ {
+  "id": 391140,
+  "file": "val2017/000000391140.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 391140,
+  "split": "val"
+ },
+ {
+  "id": 393056,
+  "file": "val2017/000000393056.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 393056,
+  "split": "train"
+ },
+ {
+  "id": 393569,
+  "file": "val2017/000000393569.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 393569,
+  "split": "val"
+ },
+ {
+  "id": 395343,
+  "file": "val2017/000000395343.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 395343,
+  "split": "test"
+ },
+ {
+  "id": 395388,
+  "file": "val2017/000000395388.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 395388,
+  "split": "train"
+ },
+ {
+  "id": 397303,
+  "file": "val2017/000000397303.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 397303,
+  "split": "val"
+ },
+ {
+  "id": 400367,
+  "file": "val2017/000000400367.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 400367,
+  "split": "test"
+ },
+ {
+  "id": 401862,
+  "file": "val2017/000000401862.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 401862,
+  "split": "train"
+ },
+ {
+  "id": 402096,
+  "file": "val2017/000000402096.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 402096,
+  "split": "test"
+ },
+ {
+  "id": 402783,
+  "file": "val2017/000000402783.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 402783,
+  "split": "train"
+ },
+ {
+  "id": 403353,
+  "file": "val2017/000000403353.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 403353,
+  "split": "train"
+ },
+ {
+  "id": 404534,
+  "file": "val2017/000000404534.jpg",
+  "width": 386,
+  "height": 500,
+  "group": 404534,
+  "split": "train"
+ },
+ {
+  "id": 404805,
+  "file": "val2017/000000404805.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 404805,
+  "split": "test"
+ },
+ {
+  "id": 405279,
+  "file": "val2017/000000405279.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 405279,
+  "split": "val"
+ },
+ {
+  "id": 407298,
+  "file": "val2017/000000407298.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 407298,
+  "split": "train"
+ },
+ {
+  "id": 408120,
+  "file": "val2017/000000408120.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 408120,
+  "split": "test"
+ },
+ {
+  "id": 409211,
+  "file": "val2017/000000409211.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 409211,
+  "split": "test"
+ },
+ {
+  "id": 410456,
+  "file": "val2017/000000410456.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 410456,
+  "split": "test"
+ },
+ {
+  "id": 410650,
+  "file": "val2017/000000410650.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 410650,
+  "split": "train"
+ },
+ {
+  "id": 413404,
+  "file": "val2017/000000413404.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 413404,
+  "split": "test"
+ },
+ {
+  "id": 414510,
+  "file": "val2017/000000414510.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 414510,
+  "split": "test"
+ },
+ {
+  "id": 415716,
+  "file": "val2017/000000415716.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 415716,
+  "split": "train"
+ },
+ {
+  "id": 418696,
+  "file": "val2017/000000418696.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 418696,
+  "split": "train"
+ },
+ {
+  "id": 419312,
+  "file": "val2017/000000419312.jpg",
+  "width": 375,
+  "height": 500,
+  "group": 419312,
+  "split": "train"
+ },
+ {
+  "id": 420281,
+  "file": "val2017/000000420281.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 420281,
+  "split": "val"
+ },
+ {
+  "id": 421455,
+  "file": "val2017/000000421455.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 421455,
+  "split": "train"
+ },
+ {
+  "id": 422670,
+  "file": "val2017/000000422670.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 422670,
+  "split": "val"
+ },
+ {
+  "id": 422706,
+  "file": "val2017/000000422706.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 422706,
+  "split": "train"
+ },
+ {
+  "id": 423104,
+  "file": "val2017/000000423104.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 423104,
+  "split": "train"
+ },
+ {
+  "id": 424349,
+  "file": "val2017/000000424349.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 424349,
+  "split": "test"
+ },
+ {
+  "id": 424642,
+  "file": "val2017/000000424642.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 424642,
+  "split": "val"
+ },
+ {
+  "id": 425227,
+  "file": "val2017/000000425227.jpg",
+  "width": 428,
+  "height": 640,
+  "group": 425227,
+  "split": "val"
+ },
+ {
+  "id": 425361,
+  "file": "val2017/000000425361.jpg",
+  "width": 640,
+  "height": 491,
+  "group": 425361,
+  "split": "test"
+ },
+ {
+  "id": 425390,
+  "file": "val2017/000000425390.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 425390,
+  "split": "train"
+ },
+ {
+  "id": 426166,
+  "file": "val2017/000000426166.jpg",
+  "width": 500,
+  "height": 332,
+  "group": 426166,
+  "split": "train"
+ },
+ {
+  "id": 426253,
+  "file": "val2017/000000426253.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 426253,
+  "split": "val"
+ },
+ {
+  "id": 427500,
+  "file": "val2017/000000427500.jpg",
+  "width": 428,
+  "height": 640,
+  "group": 427500,
+  "split": "test"
+ },
+ {
+  "id": 428454,
+  "file": "val2017/000000428454.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 428454,
+  "split": "train"
+ },
+ {
+  "id": 429623,
+  "file": "val2017/000000429623.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 429623,
+  "split": "val"
+ },
+ {
+  "id": 434996,
+  "file": "val2017/000000434996.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 434996,
+  "split": "test"
+ },
+ {
+  "id": 438876,
+  "file": "val2017/000000438876.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 438876,
+  "split": "val"
+ },
+ {
+  "id": 439623,
+  "file": "val2017/000000439623.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 439623,
+  "split": "train"
+ },
+ {
+  "id": 439715,
+  "file": "val2017/000000439715.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 439715,
+  "split": "train"
+ },
+ {
+  "id": 440184,
+  "file": "val2017/000000440184.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 440184,
+  "split": "train"
+ },
+ {
+  "id": 442993,
+  "file": "val2017/000000442993.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 442993,
+  "split": "test"
+ },
+ {
+  "id": 443969,
+  "file": "val2017/000000443969.jpg",
+  "width": 612,
+  "height": 612,
+  "group": 443969,
+  "split": "train"
+ },
+ {
+  "id": 444142,
+  "file": "val2017/000000444142.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 444142,
+  "split": "test"
+ },
+ {
+  "id": 445722,
+  "file": "val2017/000000445722.jpg",
+  "width": 318,
+  "height": 500,
+  "group": 445722,
+  "split": "test"
+ },
+ {
+  "id": 445834,
+  "file": "val2017/000000445834.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 445834,
+  "split": "train"
+ },
+ {
+  "id": 445999,
+  "file": "val2017/000000445999.jpg",
+  "width": 411,
+  "height": 640,
+  "group": 445999,
+  "split": "val"
+ },
+ {
+  "id": 446206,
+  "file": "val2017/000000446206.jpg",
+  "width": 640,
+  "height": 385,
+  "group": 446206,
+  "split": "test"
+ },
+ {
+  "id": 447169,
+  "file": "val2017/000000447169.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 447169,
+  "split": "val"
+ },
+ {
+  "id": 448810,
+  "file": "val2017/000000448810.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 448810,
+  "split": "train"
+ },
+ {
+  "id": 449406,
+  "file": "val2017/000000449406.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 449406,
+  "split": "train"
+ },
+ {
+  "id": 449579,
+  "file": "val2017/000000449579.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 449579,
+  "split": "train"
+ },
+ {
+  "id": 451043,
+  "file": "val2017/000000451043.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 451043,
+  "split": "train"
+ },
+ {
+  "id": 451084,
+  "file": "val2017/000000451084.jpg",
+  "width": 426,
+  "height": 640,
+  "group": 451084,
+  "split": "test"
+ },
+ {
+  "id": 451879,
+  "file": "val2017/000000451879.jpg",
+  "width": 500,
+  "height": 438,
+  "group": 451879,
+  "split": "train"
+ },
+ {
+  "id": 453634,
+  "file": "val2017/000000453634.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 453634,
+  "split": "val"
+ },
+ {
+  "id": 454661,
+  "file": "val2017/000000454661.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 454661,
+  "split": "train"
+ },
+ {
+  "id": 454798,
+  "file": "val2017/000000454798.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 454798,
+  "split": "train"
+ },
+ {
+  "id": 455352,
+  "file": "val2017/000000455352.jpg",
+  "width": 640,
+  "height": 530,
+  "group": 455352,
+  "split": "test"
+ },
+ {
+  "id": 455448,
+  "file": "val2017/000000455448.jpg",
+  "width": 478,
+  "height": 640,
+  "group": 455448,
+  "split": "train"
+ },
+ {
+  "id": 457262,
+  "file": "val2017/000000457262.jpg",
+  "width": 612,
+  "height": 612,
+  "group": 457262,
+  "split": "train"
+ },
+ {
+  "id": 458045,
+  "file": "val2017/000000458045.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 458045,
+  "split": "train"
+ },
+ {
+  "id": 459757,
+  "file": "val2017/000000459757.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 459757,
+  "split": "val"
+ },
+ {
+  "id": 460967,
+  "file": "val2017/000000460967.jpg",
+  "width": 604,
+  "height": 640,
+  "group": 460967,
+  "split": "train"
+ },
+ {
+  "id": 461275,
+  "file": "val2017/000000461275.jpg",
+  "width": 500,
+  "height": 335,
+  "group": 461275,
+  "split": "train"
+ },
+ {
+  "id": 462614,
+  "file": "val2017/000000462614.jpg",
+  "width": 640,
+  "height": 484,
+  "group": 462614,
+  "split": "train"
+ },
+ {
+  "id": 462643,
+  "file": "val2017/000000462643.jpg",
+  "width": 425,
+  "height": 640,
+  "group": 462643,
+  "split": "val"
+ },
+ {
+  "id": 462904,
+  "file": "val2017/000000462904.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 462904,
+  "split": "test"
+ },
+ {
+  "id": 464786,
+  "file": "val2017/000000464786.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 464786,
+  "split": "train"
+ },
+ {
+  "id": 466156,
+  "file": "val2017/000000466156.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 466156,
+  "split": "train"
+ },
+ {
+  "id": 467776,
+  "file": "val2017/000000467776.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 467776,
+  "split": "train"
+ },
+ {
+  "id": 468954,
+  "file": "val2017/000000468954.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 468954,
+  "split": "val"
+ },
+ {
+  "id": 470779,
+  "file": "val2017/000000470779.jpg",
+  "width": 640,
+  "height": 479,
+  "group": 470779,
+  "split": "val"
+ },
+ {
+  "id": 471991,
+  "file": "val2017/000000471991.jpg",
+  "width": 640,
+  "height": 424,
+  "group": 471991,
+  "split": "train"
+ },
+ {
+  "id": 473015,
+  "file": "val2017/000000473015.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 473015,
+  "split": "test"
+ },
+ {
+  "id": 475572,
+  "file": "val2017/000000475572.jpg",
+  "width": 640,
+  "height": 431,
+  "group": 475572,
+  "split": "val"
+ },
+ {
+  "id": 476258,
+  "file": "val2017/000000476258.jpg",
+  "width": 640,
+  "height": 367,
+  "group": 476258,
+  "split": "train"
+ },
+ {
+  "id": 476415,
+  "file": "val2017/000000476415.jpg",
+  "width": 426,
+  "height": 640,
+  "group": 476415,
+  "split": "val"
+ },
+ {
+  "id": 476770,
+  "file": "val2017/000000476770.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 476770,
+  "split": "test"
+ },
+ {
+  "id": 478393,
+  "file": "val2017/000000478393.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 478393,
+  "split": "val"
+ },
+ {
+  "id": 480021,
+  "file": "val2017/000000480021.jpg",
+  "width": 640,
+  "height": 471,
+  "group": 480021,
+  "split": "test"
+ },
+ {
+  "id": 480275,
+  "file": "val2017/000000480275.jpg",
+  "width": 640,
+  "height": 471,
+  "group": 480275,
+  "split": "val"
+ },
+ {
+  "id": 481159,
+  "file": "val2017/000000481159.jpg",
+  "width": 640,
+  "height": 463,
+  "group": 481159,
+  "split": "train"
+ },
+ {
+  "id": 481582,
+  "file": "val2017/000000481582.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 481582,
+  "split": "train"
+ },
+ {
+  "id": 482319,
+  "file": "val2017/000000482319.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 482319,
+  "split": "train"
+ },
+ {
+  "id": 482487,
+  "file": "val2017/000000482487.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 482487,
+  "split": "test"
+ },
+ {
+  "id": 482800,
+  "file": "val2017/000000482800.jpg",
+  "width": 640,
+  "height": 457,
+  "group": 482800,
+  "split": "val"
+ },
+ {
+  "id": 485027,
+  "file": "val2017/000000485027.jpg",
+  "width": 337,
+  "height": 640,
+  "group": 485027,
+  "split": "train"
+ },
+ {
+  "id": 488385,
+  "file": "val2017/000000488385.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 488385,
+  "split": "test"
+ },
+ {
+  "id": 488710,
+  "file": "val2017/000000488710.jpg",
+  "width": 500,
+  "height": 400,
+  "group": 488710,
+  "split": "train"
+ },
+ {
+  "id": 491613,
+  "file": "val2017/000000491613.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 491613,
+  "split": "val"
+ },
+ {
+  "id": 492758,
+  "file": "val2017/000000492758.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 492758,
+  "split": "train"
+ },
+ {
+  "id": 492992,
+  "file": "val2017/000000492992.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 492992,
+  "split": "train"
+ },
+ {
+  "id": 493772,
+  "file": "val2017/000000493772.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 493772,
+  "split": "train"
+ },
+ {
+  "id": 497628,
+  "file": "val2017/000000497628.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 497628,
+  "split": "train"
+ },
+ {
+  "id": 498709,
+  "file": "val2017/000000498709.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 498709,
+  "split": "train"
+ },
+ {
+  "id": 498919,
+  "file": "val2017/000000498919.jpg",
+  "width": 432,
+  "height": 324,
+  "group": 498919,
+  "split": "train"
+ },
+ {
+  "id": 500270,
+  "file": "val2017/000000500270.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 500270,
+  "split": "test"
+ },
+ {
+  "id": 501005,
+  "file": "val2017/000000501005.jpg",
+  "width": 640,
+  "height": 396,
+  "group": 501005,
+  "split": "train"
+ },
+ {
+  "id": 502732,
+  "file": "val2017/000000502732.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 502732,
+  "split": "train"
+ },
+ {
+  "id": 502910,
+  "file": "val2017/000000502910.jpg",
+  "width": 426,
+  "height": 640,
+  "group": 502910,
+  "split": "train"
+ },
+ {
+  "id": 503841,
+  "file": "val2017/000000503841.jpg",
+  "width": 640,
+  "height": 598,
+  "group": 503841,
+  "split": "val"
+ },
+ {
+  "id": 504589,
+  "file": "val2017/000000504589.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 504589,
+  "split": "train"
+ },
+ {
+  "id": 505169,
+  "file": "val2017/000000505169.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 505169,
+  "split": "val"
+ },
+ {
+  "id": 505565,
+  "file": "val2017/000000505565.jpg",
+  "width": 640,
+  "height": 424,
+  "group": 505565,
+  "split": "train"
+ },
+ {
+  "id": 506279,
+  "file": "val2017/000000506279.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 506279,
+  "split": "test"
+ },
+ {
+  "id": 507223,
+  "file": "val2017/000000507223.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 507223,
+  "split": "val"
+ },
+ {
+  "id": 507667,
+  "file": "val2017/000000507667.jpg",
+  "width": 500,
+  "height": 386,
+  "group": 507667,
+  "split": "train"
+ },
+ {
+  "id": 507797,
+  "file": "val2017/000000507797.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 507797,
+  "split": "train"
+ },
+ {
+  "id": 508602,
+  "file": "val2017/000000508602.jpg",
+  "width": 500,
+  "height": 429,
+  "group": 508602,
+  "split": "train"
+ },
+ {
+  "id": 509260,
+  "file": "val2017/000000509260.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 509260,
+  "split": "train"
+ },
+ {
+  "id": 511398,
+  "file": "val2017/000000511398.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 511398,
+  "split": "train"
+ },
+ {
+  "id": 512403,
+  "file": "val2017/000000512403.jpg",
+  "width": 529,
+  "height": 640,
+  "group": 512403,
+  "split": "train"
+ },
+ {
+  "id": 513688,
+  "file": "val2017/000000513688.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 513688,
+  "split": "val"
+ },
+ {
+  "id": 514508,
+  "file": "val2017/000000514508.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 514508,
+  "split": "train"
+ },
+ {
+  "id": 517832,
+  "file": "val2017/000000517832.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 517832,
+  "split": "train"
+ },
+ {
+  "id": 520910,
+  "file": "val2017/000000520910.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 520910,
+  "split": "train"
+ },
+ {
+  "id": 521405,
+  "file": "val2017/000000521405.jpg",
+  "width": 426,
+  "height": 640,
+  "group": 521405,
+  "split": "val"
+ },
+ {
+  "id": 522156,
+  "file": "val2017/000000522156.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 522156,
+  "split": "train"
+ },
+ {
+  "id": 522713,
+  "file": "val2017/000000522713.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 522713,
+  "split": "train"
+ },
+ {
+  "id": 523807,
+  "file": "val2017/000000523807.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 523807,
+  "split": "train"
+ },
+ {
+  "id": 523811,
+  "file": "val2017/000000523811.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 523811,
+  "split": "train"
+ },
+ {
+  "id": 524108,
+  "file": "val2017/000000524108.jpg",
+  "width": 640,
+  "height": 400,
+  "group": 524108,
+  "split": "train"
+ },
+ {
+  "id": 525600,
+  "file": "val2017/000000525600.jpg",
+  "width": 640,
+  "height": 326,
+  "group": 525600,
+  "split": "train"
+ },
+ {
+  "id": 526197,
+  "file": "val2017/000000526197.jpg",
+  "width": 428,
+  "height": 640,
+  "group": 526197,
+  "split": "train"
+ },
+ {
+  "id": 527029,
+  "file": "val2017/000000527029.jpg",
+  "width": 640,
+  "height": 640,
+  "group": 527029,
+  "split": "train"
+ },
+ {
+  "id": 527215,
+  "file": "val2017/000000527215.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 527215,
+  "split": "val"
+ },
+ {
+  "id": 527220,
+  "file": "val2017/000000527220.jpg",
+  "width": 500,
+  "height": 169,
+  "group": 527220,
+  "split": "val"
+ },
+ {
+  "id": 529762,
+  "file": "val2017/000000529762.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 529762,
+  "split": "val"
+ },
+ {
+  "id": 530052,
+  "file": "val2017/000000530052.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 530052,
+  "split": "test"
+ },
+ {
+  "id": 530162,
+  "file": "val2017/000000530162.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 530162,
+  "split": "test"
+ },
+ {
+  "id": 530457,
+  "file": "val2017/000000530457.jpg",
+  "width": 482,
+  "height": 640,
+  "group": 530457,
+  "split": "train"
+ },
+ {
+  "id": 530854,
+  "file": "val2017/000000530854.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 530854,
+  "split": "train"
+ },
+ {
+  "id": 531135,
+  "file": "val2017/000000531135.jpg",
+  "width": 500,
+  "height": 375,
+  "group": 531135,
+  "split": "train"
+ },
+ {
+  "id": 531707,
+  "file": "val2017/000000531707.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 531707,
+  "split": "train"
+ },
+ {
+  "id": 533816,
+  "file": "val2017/000000533816.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 533816,
+  "split": "train"
+ },
+ {
+  "id": 534601,
+  "file": "val2017/000000534601.jpg",
+  "width": 500,
+  "height": 332,
+  "group": 534601,
+  "split": "train"
+ },
+ {
+  "id": 537812,
+  "file": "val2017/000000537812.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 537812,
+  "split": "train"
+ },
+ {
+  "id": 541291,
+  "file": "val2017/000000541291.jpg",
+  "width": 640,
+  "height": 426,
+  "group": 541291,
+  "split": "train"
+ },
+ {
+  "id": 544519,
+  "file": "val2017/000000544519.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 544519,
+  "split": "val"
+ },
+ {
+  "id": 546219,
+  "file": "val2017/000000546219.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 546219,
+  "split": "test"
+ },
+ {
+  "id": 548267,
+  "file": "val2017/000000548267.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 548267,
+  "split": "train"
+ },
+ {
+  "id": 548780,
+  "file": "val2017/000000548780.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 548780,
+  "split": "train"
+ },
+ {
+  "id": 550714,
+  "file": "val2017/000000550714.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 550714,
+  "split": "train"
+ },
+ {
+  "id": 550939,
+  "file": "val2017/000000550939.jpg",
+  "width": 418,
+  "height": 640,
+  "group": 550939,
+  "split": "val"
+ },
+ {
+  "id": 551304,
+  "file": "val2017/000000551304.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 551304,
+  "split": "train"
+ },
+ {
+  "id": 553221,
+  "file": "val2017/000000553221.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 553221,
+  "split": "train"
+ },
+ {
+  "id": 553669,
+  "file": "val2017/000000553669.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 553669,
+  "split": "train"
+ },
+ {
+  "id": 553731,
+  "file": "val2017/000000553731.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 553731,
+  "split": "train"
+ },
+ {
+  "id": 554291,
+  "file": "val2017/000000554291.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 554291,
+  "split": "train"
+ },
+ {
+  "id": 558421,
+  "file": "val2017/000000558421.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 558421,
+  "split": "test"
+ },
+ {
+  "id": 559547,
+  "file": "val2017/000000559547.jpg",
+  "width": 640,
+  "height": 491,
+  "group": 559547,
+  "split": "train"
+ },
+ {
+  "id": 559842,
+  "file": "val2017/000000559842.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 559842,
+  "split": "test"
+ },
+ {
+  "id": 560474,
+  "file": "val2017/000000560474.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 560474,
+  "split": "val"
+ },
+ {
+  "id": 561679,
+  "file": "val2017/000000561679.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 561679,
+  "split": "train"
+ },
+ {
+  "id": 562581,
+  "file": "val2017/000000562581.jpg",
+  "width": 640,
+  "height": 444,
+  "group": 562581,
+  "split": "train"
+ },
+ {
+  "id": 564023,
+  "file": "val2017/000000564023.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 564023,
+  "split": "train"
+ },
+ {
+  "id": 565012,
+  "file": "val2017/000000565012.jpg",
+  "width": 640,
+  "height": 425,
+  "group": 565012,
+  "split": "val"
+ },
+ {
+  "id": 566436,
+  "file": "val2017/000000566436.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 566436,
+  "split": "train"
+ },
+ {
+  "id": 567825,
+  "file": "val2017/000000567825.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 567825,
+  "split": "test"
+ },
+ {
+  "id": 568147,
+  "file": "val2017/000000568147.jpg",
+  "width": 480,
+  "height": 640,
+  "group": 568147,
+  "split": "train"
+ },
+ {
+  "id": 569825,
+  "file": "val2017/000000569825.jpg",
+  "width": 338,
+  "height": 500,
+  "group": 569825,
+  "split": "test"
+ },
+ {
+  "id": 570448,
+  "file": "val2017/000000570448.jpg",
+  "width": 640,
+  "height": 484,
+  "group": 570448,
+  "split": "test"
+ },
+ {
+  "id": 570664,
+  "file": "val2017/000000570664.jpg",
+  "width": 500,
+  "height": 333,
+  "group": 570664,
+  "split": "train"
+ },
+ {
+  "id": 572517,
+  "file": "val2017/000000572517.jpg",
+  "width": 640,
+  "height": 424,
+  "group": 572517,
+  "split": "train"
+ },
+ {
+  "id": 572620,
+  "file": "val2017/000000572620.jpg",
+  "width": 640,
+  "height": 427,
+  "group": 572620,
+  "split": "train"
+ },
+ {
+  "id": 575500,
+  "file": "val2017/000000575500.jpg",
+  "width": 426,
+  "height": 640,
+  "group": 575500,
+  "split": "train"
+ },
+ {
+  "id": 577976,
+  "file": "val2017/000000577976.jpg",
+  "width": 640,
+  "height": 428,
+  "group": 577976,
+  "split": "train"
+ },
+ {
+  "id": 579158,
+  "file": "val2017/000000579158.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 579158,
+  "split": "train"
+ },
+ {
+  "id": 579635,
+  "file": "val2017/000000579635.jpg",
+  "width": 640,
+  "height": 429,
+  "group": 579635,
+  "split": "train"
+ },
+ {
+  "id": 580197,
+  "file": "val2017/000000580197.jpg",
+  "width": 640,
+  "height": 480,
+  "group": 580197,
+  "split": "test"
+ },
+ {
+  "id": 580410,
+  "file": "val2017/000000580410.jpg",
+  "width": 427,
+  "height": 640,
+  "group": 580410,
+  "split": "train"
+ },
+ {
+  "id": 581781,
+  "file": "val2017/000000581781.jpg",
+  "width": 640,
+  "height": 478,
+  "group": 581781,
+  "split": "test"
+ }
+]
