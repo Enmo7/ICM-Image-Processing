@@ -24,7 +24,7 @@ import cv2
 from common import (bits_per_pixel, load_manifest, read_frame, save_setting,
                     write_decoded)
 from jpeg_bytes import split_jpeg
-from quality import psnr
+from quality import ms_ssim, psnr
 from resize import downscale, scale_suffix, upscale
 
 CHROMA = {"420": cv2.IMWRITE_JPEG_SAMPLING_FACTOR_420,
@@ -74,7 +74,8 @@ def main():
             header, payload = split_jpeg(buf)
             bpp[row["id"]] = bits_per_pixel(len(buf), row)
             extras[row["id"]] = {"bpp_payload": bits_per_pixel(payload, row),
-                                 "psnr": psnr(ref, dec), "enc_s": enc_s, "dec_s": dec_s}
+                                 "psnr": psnr(ref, dec), "ms_ssim": ms_ssim(ref, dec),
+                                 "enc_s": enc_s, "dec_s": dec_s}
         save_setting(a.results, codec, setting, bpp, extras,
                      {"codec": codec, "quality": q, **vars(a)})
         print(f"{codec} {setting}: mean {sum(bpp.values()) / len(bpp):.4f} bpp")

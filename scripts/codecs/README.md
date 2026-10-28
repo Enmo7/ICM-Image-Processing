@@ -10,26 +10,31 @@ needs codec-specific code.
 | `common.py` | Manifest loading, reading/writing frames, `bpp` bookkeeping, `save_setting` |
 | `resize.py` | Downscale / upscale with explicit filters, and the codec-name suffix |
 | `jpeg_bytes.py` | Splits a JPEG into header bytes and entropy-coded payload |
-| `quality.py` | PSNR (RGB, 8-bit) against the reference frame |
+| `hevc_bytes.py` | Splits an HEVC Annex-B stream into parameter-set bytes and slice bytes |
+| `quality.py` | PSNR (RGB, 8-bit) and MS-SSIM against the reference frame |
 | `jpeg.py` | JPEG via OpenCV/libjpeg; `--scale`, `--down`, `--up`, `--chroma` |
+| `x265.py` | HEVC intra via ffmpeg/libx265 (bundled by `imageio-ffmpeg`); constant QP, `--chroma 420/444`, `--preset`, same scale flags |
 
-Planned: `x265.py` (HEVC intra through ffmpeg, CQP, 4:2:0 and 4:4:4, `addroi` for the
-oracle), `compressai.py` (cheng2020-attn and friends, pretrained MSE / MS-SSIM).
+Planned: `x265` ROI oracle (`addroi` from the true boxes), `compressai.py` (cheng2020-attn
+and friends, pretrained MSE / MS-SSIM).
 
 ## What every setting records
 
 | File | Content |
 | --- | --- |
 | `bpp.json` | `{image_id: bits of the whole coded file / original pixels}` |
-| `extras.json` | `{image_id: {bpp_payload, psnr, enc_s, dec_s}}` |
+| `extras.json` | `{image_id: {bpp_payload, psnr, ms_ssim, enc_s, dec_s}}` |
 | `provenance.json` | Command, git commit, package versions, codec settings |
 
 `bpp` always divides by the ORIGINAL pixel count, so a downscaled codec pays for the
 pixels it threw away. `bpp_payload` drops container overhead (JPEG tables and markers,
-about 0.008 bpp on a 1024x576 frame), which matters below 0.2 bpp.
+about 0.008 bpp on a 1024x576 frame; HEVC parameter sets, ~100 bytes), which matters
+below 0.2 bpp. x265's optional 2.3 KB settings SEI is switched off (`info=0`).
+Timings are wall-clock per frame; for x265 they include starting the ffmpeg process
+(~50 ms), so compare codecs by the trend over QP, not by the absolute number.
 
 ## Codec names
 
 Non-default choices are part of the name so a results folder is self-describing:
 `jpeg`, `jpeg_s50` (0.5x, area down, linear up), `jpeg_s50-lanczos-uplanczos`,
-`jpeg_444`, `jpeg_s25-lanczos-uplanczos_444`.
+`jpeg_444`, `x265`, `x265_444`, `x265_s50-lanczos-uplanczos`, `x265_veryslow`.

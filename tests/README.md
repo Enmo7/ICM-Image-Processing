@@ -15,5 +15,7 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_categories.py` | `index1` and `coco91` mappings round-trip; unknown scheme fails |
 | `test_provenance.py` | Hashes, required fields, JSON round trip |
 | `test_fixed_points.py` | `bpp_at` / `acc_at` exact on measured points, NaN outside the range |
+| `test_quality.py` | PSNR / MS-SSIM identity, ordering, small-image guard |
+| `test_x265.py` | x265 round trip (needs `imageio-ffmpeg`), odd sizes, downscale, NAL split |
 
 Run with `python -m pytest -q` from the project root.

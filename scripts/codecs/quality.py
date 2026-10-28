@@ -1,13 +1,20 @@
-"""Human-vision quality of a decoded frame: PSNR now, MS-SSIM when CompressAI is in.
+"""Human-vision quality of a decoded frame: PSNR and MS-SSIM against the reference.
 
 Why record it at all in a machine-vision study: the claim "the task-aware codec saves X%
 bits at equal AP" needs its price tag. Reviewers ask how much pixel fidelity was traded
 away; a codec that keeps AP but drops PSNR by 6 dB is a different proposal from one
-that keeps both. PSNR is computed on the RGB (BGR) 8-bit image, over all three
-channels, which is the CompressAI / CLIC convention; YUV-PSNR, used by video codecs, is
-not comparable and is not reported.
+that keeps both.
+
+- PSNR is computed on the RGB (BGR) 8-bit image, over all three channels, which is the
+  CompressAI / CLIC convention; YUV-PSNR, used by video codecs, is not comparable and
+  is not reported.
+- MS-SSIM (Wang et al. 2003) uses pytorch_msssim with the standard 5-scale weights, on
+  RGB in [0, 255]. The 5 scales need both sides above 176 px; smaller images get NaN
+  rather than a number computed with fewer scales, which would not be comparable.
 """
 import numpy as np
+
+MS_SSIM_MIN_SIDE = 176          # (11 - 1) * 2 ** 4 + 1 for the standard 5 scales
 
 
 def psnr(reference, decoded):
@@ -17,3 +24,17 @@ def psnr(reference, decoded):
     err = reference.astype(np.float64) - decoded.astype(np.float64)
     mse = float(np.mean(err * err))
     return float("inf") if mse == 0 else 10.0 * np.log10(255.0 ** 2 / mse)
+
+
+def ms_ssim(reference, decoded):
+    """Multi-scale SSIM in [0, 1] between two uint8 BGR images; NaN if too small."""
+    import torch                                   # imported here: tests need no torch
+    from pytorch_msssim import ms_ssim as _ms_ssim
+    if reference.shape != decoded.shape:
+        raise ValueError(f"shape mismatch {reference.shape} vs {decoded.shape}")
+    if min(reference.shape[:2]) < MS_SSIM_MIN_SIDE:
+        return float("nan")
+    to_t = lambda a: torch.from_numpy(np.ascontiguousarray(a[:, :, ::-1])).permute(
+        2, 0, 1)[None].float()                     # BGR -> RGB, 1x3xHxW
+    with torch.no_grad():
+        return float(_ms_ssim(to_t(reference), to_t(decoded), data_range=255))
