@@ -10,7 +10,8 @@ The bootstrap draws are generated ONCE (fixed seed) and shared by every codec an
 metric, so all intervals come from the same resampled test sets. The "reference" row
 (detector on the uncompressed images, bpp = file size) is the ceiling every codec is
 measured against and never enters a BD-rate. Everything is written to
-results/<dataset>/summary_<tag>.json together with its provenance.
+results/<dataset>/summary_<tag>.json (or summary_<tag>_vs_<anchor>.json for a
+non-default anchor, e.g. the ROI oracle against x265_crf) with its provenance.
 """
 import argparse
 import json
@@ -69,7 +70,8 @@ def main():
                   f"[{r['ci95'][0]:+.1f}, {r['ci95'][1]:+.1f}]  P(gain)={r['p_gain']:.2f}"
                   f"  over {lo:.2f}-{hi:.2f}; best {a.anchor} {r['max_anchor']:.2f},"
                   f" {codec} {r['max_test']:.2f}")
-    out = Path(a.results) / f"summary_{a.tag}.json"
+    suffix = "" if a.anchor == "jpeg" else f"_vs_{a.anchor}"   # one file per anchor
+    out = Path(a.results) / f"summary_{a.tag}{suffix}.json"
     out.write_text(json.dumps(summary, indent=1))
     print(f"-> {out}")
 

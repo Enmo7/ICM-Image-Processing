@@ -23,8 +23,8 @@ def _image(h=96, w=128):
 
 def test_round_trip_keeps_shape_and_more_bits_give_higher_psnr():
     img = _image()
-    dec_hi, bits_hi, enc_s, dec_s = code_one(img, 22)
-    dec_lo, bits_lo, _, _ = code_one(img, 47)
+    dec_hi, bits_hi, enc_s, dec_s = code_one(img, "qp=22")
+    dec_lo, bits_lo, _, _ = code_one(img, "qp=47")
     assert dec_hi.shape == img.shape and enc_s > 0 and dec_s > 0
     assert len(bits_hi) > len(bits_lo)
     assert psnr(img, dec_hi) > psnr(img, dec_lo)
@@ -33,18 +33,18 @@ def test_round_trip_keeps_shape_and_more_bits_give_higher_psnr():
 def test_odd_sizes_work_in_both_chroma_formats():
     img = _image(95, 127)
     for chroma in ("420", "444"):
-        dec, bits, _, _ = code_one(img, 32, chroma)
+        dec, bits, _, _ = code_one(img, "qp=32", chroma)
         assert dec.shape == img.shape and len(bits) > 0
 
 
 def test_downscaled_round_trip_returns_the_original_size():
     img = _image()
-    dec, bits, _, _ = code_one(img, 32, scale=0.5, down="lanczos", up="lanczos")
+    dec, bits, _, _ = code_one(img, "qp=32", scale=0.5, down="lanczos", up="lanczos")
     assert dec.shape == img.shape
 
 
 def test_nal_split_sums_to_the_stream_and_finds_parameter_sets():
-    _, bits, _, _ = code_one(_image(), 32)
+    _, bits, _, _ = code_one(_image(), "qp=32")
     header, payload = split_hevc(bits)
     assert header + payload == len(bits)
     assert 0 < header < 200 and payload > 0    # VPS+SPS+PPS only: info=0 drops the SEI
