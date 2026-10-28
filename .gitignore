@@ -1,19 +1,31 @@
 # Data: real frames show the site's employees and must never leave this machine.
-# Only the README describing the layout is versioned.
-data/*
+# What IS tracked are numbers, not pixels: the real manifest and pseudo-labels (boxes),
+# and the COCO subset definitions. COCO itself is public and large, so not tracked.
+data/**
+!data/**/
 !data/README.md
+!data/real/manifest.json
+!data/real/gt_*.json
+!data/coco/manifest_*.json
+!data/coco/gt_*.json
 
 # Papers (copyrighted PDFs, ~30 MB) stay local; the review report links to them.
 Image processing/
 *.pdf
 *.rar
 
+# Results: decoded frames live under data/, so results/ holds only numbers: bitrates,
+# detections, summaries, provenance. All tracked, so every table can be re-derived.
+results/**
+!results/**/
+!results/**/*.json
+!results/**/*.txt
+
 # Environment and generated output
 .venv/
 __pycache__/
 *.egg-info/
 .pytest_cache/
-results/
 runs/
 *.log
 *.pt

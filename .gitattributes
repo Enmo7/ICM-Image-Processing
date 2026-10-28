@@ -1,0 +1,7 @@
+# Normalise line endings: files are stored with LF, checked out as LF everywhere, so a
+# Windows checkout and a Linux CI run see byte-identical sources (no CRLF warnings).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pt binary
+*.zip binary

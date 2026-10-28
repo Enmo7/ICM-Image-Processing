@@ -1,18 +1,27 @@
 # Makes `icm` importable from scripts/ and tests/ after `pip install -e .`
+# Lower bounds are the versions the code was written against; the exact versions used
+# for the reported numbers are in requirements.txt (pip freeze of the project venv).
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "icm-small-objects"
-version = "0.1.0"
+version = "0.2.0"
 description = "Image coding for machines, evaluated on small and tiny objects"
+license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = ["numpy", "scipy", "pycocotools", "opencv-python", "pytest"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pycocotools>=2.0.7",
+    "opencv-python>=4.8",
+]
 
 [project.optional-dependencies]
-detect = ["ultralytics"]
-codec = ["compressai"]
+dev = ["pytest>=7.4"]
+detect = ["torch>=2.2", "torchvision>=0.17", "ultralytics>=8.4"]
+codec = ["compressai>=1.2"]
 
 [tool.setuptools]
 packages = ["icm"]

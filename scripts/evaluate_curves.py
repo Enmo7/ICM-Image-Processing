@@ -6,17 +6,23 @@
 Prints, per codec, one row per setting (bpp and AP per size bin), then the BD-rate of
 every other codec against the anchor for each metric, with a 95% interval from the
 paired cluster bootstrap and P(gain) = share of draws where the codec saves bits.
-Everything is also written to results/<dataset>/summary_<tag>.json.
+The bootstrap draws are generated ONCE (fixed seed) and shared by every codec and
+metric, so all intervals come from the same resampled test sets. The "reference" row
+(detector on the uncompressed images, bpp = file size) is the ceiling every codec is
+measured against and never enters a BD-rate. Everything is written to
+results/<dataset>/summary_<tag>.json together with its provenance.
 """
 import argparse
 import json
 import math
 from pathlib import Path
 
-from icm.bootstrap import bootstrap_bd_rate
+from icm.bootstrap import bootstrap_bd_rate, make_draws
+from icm.provenance import provenance
 from icm.runs import image_groups, load_runs
 
 METRICS = ["AP_all", "AP_tiny", "AP_small", "AP_coco_small", "AP_medium", "AP_large"]
+REFERENCE = "reference"
 
 
 def fmt(x):
@@ -30,28 +36,33 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--anchor", default="jpeg")
     ap.add_argument("--draws", type=int, default=200)
+    ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
 
     runs = load_runs(a.results, a.gt, a.tag)
     groups = image_groups(a.gt)
-    summary = {"points": {}, "bd_rate": {}}
+    draws, n_groups = make_draws(len(groups), groups, a.draws, a.seed)
+    summary = {"points": {}, "bd_rate": {},
+               "provenance": provenance({**vars(a), "n_groups": n_groups})}
     print("setting".ljust(22) + "   bpp " + "".join(m[3:].rjust(11) for m in METRICS))
-    for codec, points in sorted(runs.items()):
-        for p in sorted(points, key=lambda p: p.bpp.mean()):
+    order = sorted(runs, key=lambda c: (c != REFERENCE, c))     # reference row first
+    for codec in order:
+        for p in sorted(runs[codec], key=lambda p: p.bpp.mean()):
             m = p.evaluation.metrics()
             summary["points"][p.label] = {"bpp": float(p.bpp.mean()), **m}
             print(p.label.ljust(22) + f"{p.bpp.mean():6.3f}"
                   + "".join(fmt(m[k]).rjust(11) for k in METRICS))
 
-    for codec, points in sorted(runs.items()):
-        if codec == a.anchor:
+    for codec in order:
+        if codec in (a.anchor, REFERENCE):
             continue
         for metric in METRICS:
             anchor_acc = [summary["points"][p.label][metric] for p in runs[a.anchor]]
             if all(math.isnan(x) for x in anchor_acc):   # bin empty in the ground truth
                 print(f"BD-rate {codec} on {metric}: skipped, no such objects in gt")
                 continue
-            r = bootstrap_bd_rate(runs[a.anchor], points, metric, groups, a.draws)
+            r = bootstrap_bd_rate(runs[a.anchor], runs[codec], metric, groups,
+                                  draws=draws)
             summary["bd_rate"][f"{codec}|{metric}"] = r
             lo, hi = r["range"]
             print(f"BD-rate {codec} vs {a.anchor} on {metric}: {r['bd_rate']:+.1f}% "

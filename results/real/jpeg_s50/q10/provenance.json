@@ -1,0 +1,56 @@
+{
+ "date": "2026-10-28T12:39:05+00:00",
+ "command": [
+  "scripts/codecs/jpeg.py",
+  "--manifest",
+  "data/real/manifest.json",
+  "--results",
+  "results/real",
+  "--qualities",
+  "5",
+  "10",
+  "20",
+  "30",
+  "50",
+  "70",
+  "90",
+  "--scale",
+  "0.5"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "git": {
+  "commit": "75acab117fc2f81aad8d74dfebe026d5cc3ea64a",
+  "dirty": true
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": null
+ },
+ "settings": {
+  "codec": "jpeg_s50",
+  "quality": 10,
+  "manifest": "data/real/manifest.json",
+  "results": "results/real",
+  "qualities": [
+   5,
+   10,
+   20,
+   30,
+   50,
+   70,
+   90
+  ],
+  "scale": 0.5,
+  "down": "area",
+  "up": "linear",
+  "chroma": "420"
+ },
+ "hashes": {}
+}

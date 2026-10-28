@@ -1,0 +1,11 @@
+target = 90% of reference AP: all 0.900, tiny 0.900, small 0.900, medium 0.900
+
+bpp@90%
+codec                            all    tiny   small  medium   large
+jpeg                           1.012   1.342   0.611   0.421   never
+jpeg_s50                       never   never   never   0.646   never
+
+AP@0.30 bpp
+codec                            all    tiny   small  medium   large
+jpeg                           0.476   0.395   0.557   0.629       -
+jpeg_s50                       0.596   0.478   0.667   0.813       -

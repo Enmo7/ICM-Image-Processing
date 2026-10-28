@@ -1,0 +1,13 @@
+# Exact versions used for every number in RESULTS.md (Python 3.13.15, Windows 11,
+# RTX 5060 8 GB). Install torch/torchvision from the CUDA index first (see README),
+# then `pip install -r requirements.txt -e .`. Regenerate with `pip freeze` when the
+# environment changes, and record the change in RESULTS.md.
+numpy==2.5.2
+scipy==1.18.1
+pycocotools==2.0.11
+opencv-python==5.0.0.93
+pillow==12.3.0
+pytest==9.1.1
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+ultralytics==8.4.189

@@ -1,46 +1,68 @@
 # ICM for small objects
 
 Research code for **image coding for machines (ICM)** with a focus on **small and tiny
-objects**: does a codec trained to be aware of object size keep `AP_small` / `AP_tiny`
-better than existing methods at the same bitrate?
+objects**: does a codec that knows about object size keep `AP_small` / `AP_tiny` better
+than existing methods at the same bitrate, with a **frozen** detector?
 
-Evaluated on two data sources:
-- **VisDrone-DET**: public drone images, many tiny objects (train/val; test-dev only for
-  the final numbers).
-- **Real site videos** (oil rig, plant gate): frames cut from the user's videos, labelled
-  by the frozen detector itself (pseudo-labels). Never used for training, and never
-  committed: they show employees.
+Course context: project 8 of **CSE 681, Digital Image & Video Processing (F26)**:
+"a codec or bit allocation optimised for a frozen detector; report the bitrate saved at
+equal accuracy against a codec built for human viewing". Official dataset: a seeded
+subset of **COCO val2017**. Small-object stress tests on top of that: VisDrone (planned)
+and the project's own **site videos** (pseudo-labelled, local only).
 
 ## Layout
 
 | Folder | What it holds |
 | --- | --- |
-| `icm/` | The evaluation library: size bins, COCO evaluation, BD-rate, bootstrap |
-| `scripts/` | Command-line steps: frames, pseudo-labels, detector runs |
-| `tests/` | Unit tests on synthetic data with known answers |
-| `data/` | Local only (git-ignored); see `data/README.md` |
+| `icm/` | Evaluation library: size bins, COCO evaluation, BD-rate, bootstrap, provenance |
+| `scripts/` | Command-line steps: COCO subset, frames, pseudo-labels, codecs, detector runs, curves |
+| `tests/` | 35 unit tests on synthetic data with known answers (run in CI) |
+| `data/` | Local only (git-ignored) except the COCO subset definitions; see `data/README.md` |
+| `results/` | Numbers only: `bpp.json`, `extras.json`, `summary_*.json`, provenance records |
+| `RESULTS.md` | Findings so far, with the commands that reproduce them |
 
-## Setup (Windows, RTX GPU)
+## Setup (Windows, RTX GPU; Linux is the same without the backslashes)
 
 ```
 python -m venv .venv
 .venv\Scripts\python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
-.venv\Scripts\python -m pip install -e .[detect,codec]
-.venv\Scripts\python -m pytest
+.venv\Scripts\python -m pip install -r requirements.txt -e .[dev,detect]
+.venv\Scripts\python -m pytest -q
 ```
 
-## Work plan (phases)
+`requirements.txt` pins the exact versions behind every reported number; `pyproject.toml`
+holds the minimum versions. Seeds: detector `seed=0` (fp32, deterministic kernels),
+bootstrap `seed=0`, COCO subset `seed=0`. Every result folder carries a `provenance*.json`
+with the git commit, package versions, settings and weight hashes.
 
-0. Decisions: detector, imgsz, size bins, seeds.
-1. Train and freeze the detector on uncompressed VisDrone.
-2. **Evaluation harness** (this code): AP per size bin, BD-rate, paired cluster bootstrap.
-3. Classical baselines: JPEG, x265, with and without downscaling.
-4. Diagnostics: importance-map resolution test; SA-ICM checkpoint.
-5. Learned baseline: CompressAI cheng2020-attn, MSE.
-6. Re-implementation of the auxiliary-loss framework (Iino et al.).
-7. Contribution: size-weighted loss, with ablations.
-8. Optional: importance map -> x265 QP offsets.
-9. Final numbers on test-dev, timing, release.
+## Protocol in one paragraph
+
+A frozen detector runs once on the reference images and once on each codec's decoded
+images (same weights, `imgsz`, thresholds; the ground truth stores them and the scripts
+refuse a mismatch). Accuracy is COCO AP per size bin (tiny < 16², small, medium, large)
+with `maxDets=500`; bitrate is bits per **original** pixel. Codecs are compared by
+BD-rate over the accuracy range they share, with a paired cluster bootstrap (same draws
+for all codecs) for the 95% interval, and each BD-rate is printed with that range and
+each codec's best accuracy so a saturating codec cannot hide behind a low-rate "gain".
+
+## Work plan
+
+| Phase | Content | Status |
+| --- | --- | --- |
+| A | Fixes from the senior review (bounds, provenance, determinism, guards, CI) | done |
+| B | Baselines that reviewers expect: x265 4:2:0 / 4:4:4, Lanczos downscale 0.75/0.5/0.25, PSNR/MS-SSIM, timing, bpp at 90% AP | next |
+| C | Oracle ROI (x265 `addroi` from the true boxes): the ceiling of any size-aware method | |
+| D / E | COCO val2017 subset as the official protocol (download in progress); 100 human-labelled site frames | |
+| F | Freeze the detector (COCO: YOLO11m / YOLO26s pretrained; VisDrone: fine-tune at 1280) | |
+| G | Learned baseline: CompressAI cheng2020-attn; Iino-style auxiliary loss | |
+| H | Contribution: size-weighted task loss, ablations over loss weights | |
+| I | Report (LaTeX, mandatory Limitations), demo, repo release | |
+
+## AI disclosure
+
+Code scaffolding, comments and documentation in this repository were written with the
+help of an LLM (Claude) and reviewed by the authors. All reported numbers come from
+running the scripts in this repository; none were produced or edited by an LLM.
 
 ## Code rules
 

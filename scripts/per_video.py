@@ -7,6 +7,9 @@ Why: the pooled numbers can be driven by one clip (on the person labels, 176 of 
 small boxes come from Rig_wide_view). A finding only counts as general if it shows up
 in several videos. Cells with fewer than --min-objects ground-truth boxes of that size
 are printed as "-": an AP over a handful of boxes is noise, not evidence.
+
+Each setting is matched once over all frames; a video's number is then read from the
+cached per-image matches (icm.resample), exactly as a bootstrap draw is.
 """
 import argparse
 import json
@@ -44,18 +47,18 @@ def main():
     gt = json.loads(Path(a.gt).read_text())
     vids = videos_of(gt)
     bin_label = a.metric.split("_", 1)[1]
-    enough = {v: counts(gt, ids, bin_label) >= a.min_objects for v, ids in vids.items()}
-    shown = [v for v in vids if enough[v]]
+    shown = [v for v, ids in vids.items() if counts(gt, ids, bin_label) >= a.min_objects]
     print(f"{a.metric}; videos with >= {a.min_objects} boxes: "
           + ", ".join(f"{v}({counts(gt, vids[v], bin_label)})" for v in shown))
 
     print("setting".ljust(18) + "".join(v[:16].rjust(18) for v in shown))
     for dets_file in sorted(Path(a.results).glob(f"*/*/dets_{a.tag}.json")):
         label = f"{dets_file.parent.parent.name}/{dets_file.parent.name}"
-        dets = json.loads(dets_file.read_text())
+        ev = Evaluation(gt, json.loads(dets_file.read_text()))      # matched once
         row = label.ljust(18)
         for v in shown:
-            m = Evaluation(gt, dets, img_ids=vids[v]).metrics()
+            positions = [ev.img_ids.index(i) for i in vids[v]]
+            m = ev.metrics(positions, [bin_label])
             row += f"{m[a.metric]:18.3f}"
         print(row)
 

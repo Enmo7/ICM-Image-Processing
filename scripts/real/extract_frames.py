@@ -1,6 +1,7 @@
 """Cut the real videos into reference frames (lossless PNG) plus a manifest.
 
     .venv\\Scripts\\python scripts/real/extract_frames.py --fps 1 --segment 10
+        [--source "D:\\videos"] [--out data/real]
 
 Choices, and why:
 - 1 frame per second: neighbouring frames 33 ms apart are near-identical and add cost,
@@ -10,7 +11,8 @@ Choices, and why:
   frames within a few seconds share content (see icm/bootstrap.py).
 - Frames are read sequentially and skipped, not seeked: seeking an H.264 file lands on
   the nearest keyframe, so frame indices (and the groups) would be inexact.
-Output: data/real/frames/<video>/<video>_<frame>.png and data/real/manifest.json
+- Manifest paths are POSIX ("frames/x/x_000001.png") so the file works on any OS.
+Output: <out>/frames/<video>/<video>_<frame>.png and <out>/manifest.json
 """
 import argparse
 import json
@@ -18,17 +20,16 @@ from pathlib import Path
 
 import cv2
 
+from icm.layout import posix
 from videos import video_paths
 
-OUT = Path(__file__).resolve().parents[2] / "data" / "real"
 
-
-def extract(name, path, fps_out, segment_s):
+def extract(name, path, out, fps_out, segment_s):
     """Save every (native_fps / fps_out)-th frame of one video; return manifest rows."""
     cap = cv2.VideoCapture(str(path))
     native = cap.get(cv2.CAP_PROP_FPS) or 30.0          # some phone files report 0
     stride = max(1, round(native / fps_out))
-    folder = OUT / "frames" / name
+    folder = out / "frames" / name
     folder.mkdir(parents=True, exist_ok=True)
     rows, idx = [], 0
     while True:
@@ -41,7 +42,7 @@ def extract(name, path, fps_out, segment_s):
             t = idx / native
             rows.append({"video": name, "frame": idx, "time_s": round(t, 3),
                          "group": f"{name}#{int(t // segment_s)}",
-                         "file": str(file.relative_to(OUT)),
+                         "file": posix(file.relative_to(out)),
                          "width": frame.shape[1], "height": frame.shape[0]})
         idx += 1
     cap.release()
@@ -53,14 +54,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fps", type=float, default=1.0, help="frames kept per second")
     ap.add_argument("--segment", type=float, default=10.0, help="bootstrap group, s")
+    ap.add_argument("--source", default=None, help="folder of the videos")
+    ap.add_argument("--out", default="data/real")
     args = ap.parse_args()
+    out = Path(args.out)
     rows = []
-    for name, path in video_paths():
-        rows += extract(name, path, args.fps, args.segment)
+    for name, path in video_paths(args.source):
+        rows += extract(name, path, out, args.fps, args.segment)
     for i, r in enumerate(rows, start=1):              # COCO image ids start at 1
         r["id"] = i
-    (OUT / "manifest.json").write_text(json.dumps(rows, indent=1))
-    print(f"{len(rows)} frames, {len({r['group'] for r in rows})} groups -> {OUT}")
+    (out / "manifest.json").write_text(json.dumps(rows, indent=1))
+    print(f"{len(rows)} frames, {len({r['group'] for r in rows})} groups -> {out}")
 
 
 if __name__ == "__main__":

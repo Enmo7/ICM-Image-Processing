@@ -11,12 +11,20 @@ Why a confidence BAND, not one threshold:
 With one threshold, objects near it flip in and out with tiny pixel changes and get
 charged to the codec, which inflates every codec's error equally and hides differences.
 Defaults (0.5 / 0.25) follow common pseudo-labelling practice; check the sensitivity.
+
+The file records the detector settings (imgsz, thresholds, weights hash) under
+"detector": scripts/detect_all.py refuses to evaluate with different settings, because
+labels and detections from two different configurations are not comparable.
 """
 import argparse
 import json
 from pathlib import Path
 
+from icm.categories import category_id
 from icm.detect import Detector, DetectorConfig
+from icm.gt_stats import describe
+from icm.layout import reference_path
+from icm.provenance import provenance, sha256
 
 
 def build(manifest, det, classes, hi, lo):
@@ -25,19 +33,20 @@ def build(manifest, det, classes, hi, lo):
     rows = json.loads(Path(manifest).read_text())
     images = [{"id": r["id"], "file_name": r["file"], "width": r["width"],
                "height": r["height"], "group": r["group"]} for r in rows]
-    by_path = {str(root / r["file"]): r["id"] for r in rows}
+    by_path = {str(reference_path(root, r["file"])): r["id"] for r in rows}
     anns = []
     for path, boxes in det(list(by_path)):
         for x, y, w, h, s, c in boxes:
             if (classes and c not in classes) or s < lo:
                 continue
             anns.append({"id": len(anns) + 1, "image_id": by_path[path],
-                         "category_id": c + 1,          # COCO ids start at 1
+                         "category_id": category_id(c, "index1"),
                          "bbox": [x, y, w, h], "area": w * h,
                          "iscrowd": int(s < hi), "score_ref": s})
     used = classes or sorted(det.names)
-    cats = [{"id": c + 1, "name": det.names[c]} for c in used]
-    return {"images": images, "annotations": anns, "categories": cats}
+    cats = [{"id": category_id(c, "index1"), "name": det.names[c]} for c in used]
+    return {"images": images, "annotations": anns, "categories": cats,
+            "category_scheme": "index1"}
 
 
 def main():
@@ -51,12 +60,13 @@ def main():
     ap.add_argument("--lo", type=float, default=0.25)
     ap.add_argument("--device", default="0")
     a = ap.parse_args()
-    det = Detector(DetectorConfig(a.weights, imgsz=a.imgsz, device=a.device))
-    gt = build(a.manifest, det, a.classes, a.hi, a.lo)
+    cfg = DetectorConfig(a.weights, imgsz=a.imgsz, device=a.device)
+    gt = build(a.manifest, Detector(cfg), a.classes, a.hi, a.lo)
+    gt["detector"] = {**cfg.as_dict(), "weights_sha256": sha256(a.weights)}
+    gt["pseudo_label"] = {"hi": a.hi, "lo": a.lo, "classes": a.classes}
+    gt["provenance"] = provenance({"manifest": a.manifest})
     Path(a.out).write_text(json.dumps(gt))
-    n_crowd = sum(x["iscrowd"] for x in gt["annotations"])
-    print(f"{len(gt['annotations'])} boxes ({n_crowd} ignore) on "
-          f"{len(gt['images'])} frames -> {a.out}")
+    print(describe(gt), "->", a.out)
 
 
 if __name__ == "__main__":

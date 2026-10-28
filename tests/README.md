@@ -1,13 +1,19 @@
-# tests/ - checks with known answers
+# tests/ - the harness checked against known answers
 
-Every test builds data whose correct result is known in advance, so a failure points at
-the harness, not at the data.
+All tests use synthetic data (`synth.py`): every image holds one object per size bin,
+so "detect everything" must give AP = 1 everywhere and any deviation is a harness bug.
+No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`).
 
-| File | Checks |
+| File | What it pins down |
 | --- | --- |
-| `synth.py` | Helper: images with exactly one tiny, small, medium and large object each |
-| `test_evaluation.py` | AP = 1 for perfect detections; missing tiny objects hit only tiny bins; resampling matches |
-| `test_bdrate.py` | Half the bits -> -50%, double -> +100%, no overlap -> NaN, non-monotonic points dropped |
-| `test_bootstrap.py` | A codec at half the rate gives -50% with every draw agreeing; groups respected |
+| `test_evaluation.py` | AP per bin, empty detections, resampling == fresh evaluation (1e-12) |
+| `test_sizes.py` | Objects exactly on a bin boundary land in one bin, same as `size_label` |
+| `test_ignore.py` | `iscrowd=1` boxes are neither false negatives nor false positives |
+| `test_bdrate.py` | BD-rate = -50% for half the bits, 0 for identical curves, coverage, Pareto cleaning |
+| `test_bootstrap.py` | Exact gap gives a tight interval; groups change the resampling unit |
+| `test_jpeg.py` | Round trip, bpp over original pixels, header/payload split, PSNR ordering |
+| `test_categories.py` | `index1` and `coco91` mappings round-trip; unknown scheme fails |
+| `test_provenance.py` | Hashes, required fields, JSON round trip |
+| `test_fixed_points.py` | `bpp_at` / `acc_at` exact on measured points, NaN outside the range |
 
-Run: `.venv\Scripts\python -m pytest` from the project root.
+Run with `python -m pytest -q` from the project root.
