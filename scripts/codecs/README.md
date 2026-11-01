@@ -17,6 +17,10 @@ needs codec-specific code.
 | `x265_run.py` | The manifest loop shared by `x265.py` and `x265_roi.py` |
 | `x265_roi.py` | **Oracle**: ground-truth boxes of chosen size bins get QP−delta, the rest QP+background, through ffmpeg `addroi` (CRF mode only); anchor = `x265.py --crfs` |
 
+| `video_chunks.py` | One-second closed-GOP chunks: the chunk plan and one x265 round trip |
+| `video_roi.py` | Regions of one chunk, from a light detector's boxes |
+| `x265_video.py` | Whole videos with motion prediction: plain anchor `x265v_crf` and ROI settings, at real stream bitrates |
+
 Planned: `compressai.py` (cheng2020-attn and friends, pretrained MSE / MS-SSIM).
 
 Facts about x265 that shaped these scripts (measured, see the memory of 2026-10-28):

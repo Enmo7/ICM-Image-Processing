@@ -4,6 +4,8 @@
 | --- | --- |
 | `videos.py` | The 7 unique clips and their short names; source folder from `--source` / `$ICM_REAL_VIDEOS` |
 | `extract_frames.py` | 1 fps PNG frames + `manifest.json` with POSIX paths and 10-second bootstrap groups |
+| `chunk_frames.py` | First frame of every one-second chunk, for the light detector at the encoder |
+| `run_predicted_roi.sh` | The predicted-ROI study: video coding, frozen detectors, then evaluation |
 
 These frames are **evaluation data only**: never training data, never committed, never
 published. Labels come from the frozen detector (`scripts/make_pseudo_gt.py`), which

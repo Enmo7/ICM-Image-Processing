@@ -69,6 +69,32 @@ this is a ceiling, not a codec. Plan gate: more than 10% gain in AP_tiny on huma
 | x265_crf_roi-yolo11m_person-d6-b0-small | small | -45.8% | [-49.5, -41.7] | 0.63-0.96 | 0.96 / 0.98 |
 | x265_crf_roi-yolo11m_person-d6-b6-small | small | -69.8% | [-72.4, -67.0] | 0.56-0.96 | 0.96 / 0.98 |
 
+### COCO val500, only the 265 images holding a tiny or small object
+
+Why: an image without target objects saves bits under `b > 0` and costs no AP_tiny, so
+the all-image numbers mix "protect the objects" with "spend less on images that do not
+matter". This table isolates the first. Bitrate and AP both cover these images only.
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-val500-d10-b10-tiny-small | tiny | -72.0% | [-75.7, -66.3] | 0.09-0.25 | 0.25 / 0.25 |
+| x265_crf_roi-val500-d10-b10-tiny-small | small | -74.0% | [-79.5, -68.7] | 0.22-0.42 | 0.43 / 0.42 |
+| x265_crf_roi-val500-d10-b10-tiny-small | medium | +46.9% | [+28.5, +68.8] | 0.29-0.52 | 0.55 / 0.52 |
+| x265_crf_roi-val500-d10-b10-tiny-small | large | +30.2% | [+11.9, +60.8] | 0.44-0.68 | 0.71 / 0.68 |
+| x265_crf_roi-val500-d6-b0-tiny-small | tiny | -37.3% | [-50.8, -25.7] | 0.11-0.24 | 0.25 / 0.24 |
+| x265_crf_roi-val500-d6-b0-tiny-small | small | -36.5% | [-47.1, -27.8] | 0.26-0.43 | 0.43 / 0.43 |
+| x265_crf_roi-val500-d6-b0-tiny-small | medium | +0.1% | [-8.2, +12.4] | 0.32-0.55 | 0.55 / 0.56 |
+| x265_crf_roi-val500-d6-b0-tiny-small | large | -1.6% | [-19.2, +20.6] | 0.47-0.71 | 0.71 / 0.71 |
+| x265_crf_roi-val500-d6-b6-tiny-small | tiny | -61.7% | [-67.8, -52.4] | 0.07-0.25 | 0.25 / 0.25 |
+| x265_crf_roi-val500-d6-b6-tiny-small | small | -63.0% | [-69.1, -56.9] | 0.22-0.43 | 0.43 / 0.44 |
+| x265_crf_roi-val500-d6-b6-tiny-small | medium | +13.3% | [+3.7, +30.7] | 0.29-0.54 | 0.55 / 0.54 |
+| x265_crf_roi-val500-d6-b6-tiny-small | large | +8.8% | [-8.1, +29.9] | 0.44-0.69 | 0.71 / 0.69 |
+
+Images without target objects did inflate the all-image gain: tiny falls by 2.9 to 5.4
+points and small by 6.1 to 6.3. The gain itself survives, so these images do not explain
+it. `d10-b10` costs medium objects more here (+46.9% against +23.5%) and never reaches
+90% of the reference AP_medium on this set.
+
 ### What this says
 
 1. **The gate passes on human labels.** On COCO the oracle saves 40–77% of the bits at
