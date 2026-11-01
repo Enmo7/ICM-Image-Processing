@@ -1,0 +1,79 @@
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 3
+  point = bd_rate(ra, qa, rt, qt, method=method)
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         4.834      0.521      0.247      0.427      0.338      0.601      0.722
+jpeg/q05               0.248      0.033      0.001      0.014      0.007      0.039      0.057
+jpeg/q10               0.363      0.135      0.028      0.073      0.045      0.193      0.230
+jpeg/q20               0.559      0.310      0.075      0.212      0.143      0.386      0.446
+jpeg/q30               0.726      0.378      0.111      0.249      0.181      0.448      0.555
+jpeg/q50               1.007      0.443      0.157      0.321      0.235      0.508      0.659
+jpeg/q70               1.391      0.482      0.191      0.386      0.308      0.553      0.704
+jpeg/q90               2.584      0.511      0.223      0.417      0.326      0.585      0.726
+jpeg_444/q05           0.343      0.018      0.002      0.009      0.005      0.023      0.026
+jpeg_444/q10           0.465      0.090      0.027      0.058      0.043      0.122      0.141
+jpeg_444/q20           0.682      0.254      0.082      0.176      0.129      0.310      0.360
+jpeg_444/q30           0.874      0.356      0.135      0.265      0.197      0.424      0.507
+jpeg_444/q50           1.206      0.455      0.186      0.336      0.254      0.521      0.659
+jpeg_444/q70           1.677      0.490      0.221      0.384      0.308      0.543      0.702
+jpeg_444/q90           3.248      0.517      0.244      0.414      0.328      0.592      0.723
+jpeg_s25-lanczos-uplanczos/q05 0.040      0.001      0.000      0.000      0.000      0.000      0.003
+jpeg_s25-lanczos-uplanczos/q10 0.051      0.015      0.000      0.002      0.002      0.011      0.029
+jpeg_s25-lanczos-uplanczos/q20 0.071      0.044      0.000      0.003      0.002      0.035      0.113
+jpeg_s25-lanczos-uplanczos/q30 0.088      0.070      0.008      0.017      0.009      0.062      0.157
+jpeg_s25-lanczos-uplanczos/q50 0.117      0.106      0.001      0.039      0.023      0.103      0.245
+jpeg_s25-lanczos-uplanczos/q70 0.153      0.141      0.003      0.045      0.025      0.138      0.314
+jpeg_s25-lanczos-uplanczos/q90 0.260      0.202      0.017      0.083      0.044      0.206      0.395
+jpeg_s50-lanczos-uplanczos/q05 0.086      0.012      0.000      0.002      0.001      0.009      0.030
+jpeg_s50-lanczos-uplanczos/q10 0.121      0.072      0.006      0.039      0.026      0.067      0.165
+jpeg_s50-lanczos-uplanczos/q20 0.182      0.190      0.018      0.071      0.040      0.199      0.356
+jpeg_s50-lanczos-uplanczos/q30 0.236      0.256      0.022      0.125      0.077      0.293      0.453
+jpeg_s50-lanczos-uplanczos/q50 0.326      0.322      0.035      0.170      0.105      0.348      0.565
+jpeg_s50-lanczos-uplanczos/q70 0.445      0.358      0.064      0.196      0.128      0.392      0.619
+jpeg_s50-lanczos-uplanczos/q90 0.808      0.421      0.091      0.269      0.188      0.485      0.683
+jpeg_s75-lanczos-uplanczos/q05 0.155      0.026      0.004      0.009      0.005      0.033      0.048
+jpeg_s75-lanczos-uplanczos/q10 0.224      0.127      0.019      0.050      0.032      0.167      0.235
+jpeg_s75-lanczos-uplanczos/q20 0.343      0.271      0.047      0.144      0.094      0.325      0.457
+jpeg_s75-lanczos-uplanczos/q30 0.448      0.357      0.087      0.218      0.159      0.425      0.557
+jpeg_s75-lanczos-uplanczos/q50 0.623      0.414      0.102      0.276      0.197      0.471      0.633
+jpeg_s75-lanczos-uplanczos/q70 0.859      0.446      0.114      0.311      0.225      0.509      0.683
+jpeg_s75-lanczos-uplanczos/q90 1.613      0.487      0.155      0.396      0.289      0.539      0.710
+x265/qp51              0.056      0.114      0.014      0.043      0.030      0.135      0.222
+x265/qp47              0.113      0.242      0.041      0.134      0.086      0.275      0.393
+x265/qp42              0.249      0.374      0.138      0.254      0.189      0.440      0.569
+x265/qp37              0.475      0.438      0.149      0.313      0.228      0.495      0.653
+x265/qp32              0.845      0.475      0.202      0.386      0.304      0.527      0.687
+x265/qp27              1.404      0.505      0.208      0.418      0.325      0.563      0.711
+x265/qp22              2.141      0.513      0.238      0.423      0.334      0.582      0.719
+x265_444/qp51          0.053      0.098      0.008      0.034      0.021      0.121      0.187
+x265_444/qp47          0.105      0.202      0.046      0.109      0.072      0.249      0.325
+x265_444/qp42          0.240      0.346      0.104      0.244      0.170      0.407      0.532
+x265_444/qp37          0.474      0.428      0.167      0.314      0.226      0.472      0.647
+x265_444/qp32          0.857      0.482      0.209      0.399      0.309      0.540      0.694
+x265_444/qp27          1.469      0.504      0.217      0.423      0.331      0.568      0.715
+x265_444/qp22          2.311      0.514      0.246      0.428      0.336      0.579      0.714
+x265_s50-lanczos-uplanczos/qp51 0.021      0.048      0.000      0.005      0.002      0.036      0.106
+x265_s50-lanczos-uplanczos/qp47 0.043      0.110      0.012      0.032      0.022      0.126      0.225
+x265_s50-lanczos-uplanczos/qp42 0.096      0.240      0.030      0.108      0.064      0.272      0.413
+x265_s50-lanczos-uplanczos/qp37 0.178      0.330      0.059      0.180      0.116      0.387      0.550
+x265_s50-lanczos-uplanczos/qp32 0.299      0.388      0.074      0.237      0.158      0.439      0.628
+x265_s50-lanczos-uplanczos/qp27 0.468      0.424      0.092      0.266      0.184      0.497      0.658
+x265_s50-lanczos-uplanczos/qp22 0.683      0.434      0.098      0.279      0.197      0.502      0.676
+BD-rate jpeg vs x265 on AP_all: +223.8% [+208.4, +254.2]  P(gain)=0.00  over 0.11-0.51; best x265 0.51, jpeg 0.51
+BD-rate jpeg vs x265 on AP_tiny: +188.0% [+145.7, +275.8]  P(gain)=0.00  over 0.01-0.22; best x265 0.24, jpeg 0.22
+BD-rate jpeg vs x265 on AP_small: +190.4% [+163.5, +225.0]  P(gain)=0.00  over 0.04-0.42; best x265 0.42, jpeg 0.42
+BD-rate jpeg vs x265 on AP_coco_small: +179.5% [+155.0, +215.0]  P(gain)=0.00  over 0.03-0.33; best x265 0.33, jpeg 0.33
+BD-rate jpeg vs x265 on AP_medium: +195.2% [+175.4, +228.4]  P(gain)=0.00  over 0.13-0.58; best x265 0.58, jpeg 0.59
+BD-rate jpeg vs x265 on AP_large: +249.4% [+222.3, +304.9]  P(gain)=0.00  over 0.22-0.72; best x265 0.72, jpeg 0.73
+BD-rate jpeg_444 vs x265 on AP_all: +319.4% [+297.0, +362.6]  P(gain)=0.00  over 0.11-0.51; best x265 0.51, jpeg_444 0.52
+BD-rate jpeg_444 vs x265 on AP_tiny: +179.3% [+151.9, +299.6]  P(gain)=0.00  over 0.01-0.24; best x265 0.24, jpeg_444 0.24
+BD-rate jpeg_444 vs x265 on AP_small: +267.6% [+227.5, +310.2]  P(gain)=0.00  over 0.04-0.41; best x265 0.42, jpeg_444 0.41
+BD-rate jpeg_444 vs x265 on AP_coco_small: +234.2% [+206.8, +279.7]  P(gain)=0.00  over 0.03-0.33; best x265 0.33, jpeg_444 0.33
+BD-rate jpeg_444 vs x265 on AP_medium: +307.6% [+271.5, +351.7]  P(gain)=0.00  over 0.13-0.58; best x265 0.58, jpeg_444 0.59
+BD-rate jpeg_444 vs x265 on AP_large: +376.2% [+340.1, +459.5]  P(gain)=0.00  over 0.22-0.72; best x265 0.72, jpeg_444 0.72
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_all: +151.2% [+124.8, +193.2]  P(gain)=0.00  over 0.11-0.20; best x265 0.51, jpeg_s25-lanczos-uplanczos 0.20
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_tiny: +268.8% [+93.5, +360.2]  P(gain)=0.00  over 0.01-0.02; best x265 0.24, jpeg_s25-lanczos-uplanczos 0.02
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_small: +221.8% [+142.8, +303.9]  P(gain)=0.00  over 0.04-0.08; best x265 0.42, jpeg_s25-lanczos-uplanczos 0.08
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_coco_small: +291.7% [+161.1, +342.4]  P(gain)=0.00  over 0.03-0.04; best x265 0.33, jpeg_s25-lanczos-uplanczos 0.04
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_medium: +194.5% [+140.8, +270.3]  P(gain)=0.00  over 0.13-0.21; best x265 0.58, jpeg_s25-lanczos-uplanczos 0.21
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_large: +96.3% [+70.5, +142.0]  P(gain)=0.00  over 0.22-0.39; best x265 0.72, jpeg_s25-lanczos-uplanczos 0.39F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)

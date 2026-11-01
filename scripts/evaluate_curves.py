@@ -2,6 +2,7 @@
 
     python scripts/evaluate_curves.py --gt data/real/gt_yolo11m_person.json
         --results results/real --tag yolo11m_person --anchor jpeg
+        [--only x265 x265_444] [--split test] [--label roi]
 
 Prints, per codec, one row per setting (bpp and AP per size bin), then the BD-rate of
 every other codec against the anchor for each metric, with a 95% interval from the
@@ -9,9 +10,13 @@ paired cluster bootstrap and P(gain) = share of draws where the codec saves bits
 The bootstrap draws are generated ONCE (fixed seed) and shared by every codec and
 metric, so all intervals come from the same resampled test sets. The "reference" row
 (detector on the uncompressed images, bpp = file size) is the ceiling every codec is
-measured against and never enters a BD-rate. Everything is written to
-results/<dataset>/summary_<tag>.json (or summary_<tag>_vs_<anchor>.json for a
-non-default anchor, e.g. the ROI oracle against x265_crf) with its provenance.
+measured against and never enters a BD-rate.
+
+--only limits the study to these codecs (plus anchor and reference); on COCO a full
+run costs hours, nearly all of it matching codecs the question does not need.
+--split test restricts to that split of a COCO subset (required for learned codecs).
+Output: results/<dataset>/summary_<tag>[_vs_<anchor>][_<split>][_<label>].json, with
+provenance. Each option changes the file name, so no study overwrites another.
 """
 import argparse
 import json
@@ -30,18 +35,29 @@ def fmt(x):
     return "  n/a " if x is None or math.isnan(x) else f"{x:6.3f}"
 
 
+def summary_path(a):
+    """File name that states the anchor, split and label of this study."""
+    name = f"summary_{a.tag}"
+    name += "" if a.anchor == "jpeg" else f"_vs_{a.anchor}"
+    name += f"_{a.split}" if a.split else ""
+    return Path(a.results) / (name + (f"_{a.label}" if a.label else "") + ".json")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gt", required=True)
-    ap.add_argument("--results", required=True)
-    ap.add_argument("--tag", required=True)
+    for name in ("--gt", "--results", "--tag"):
+        ap.add_argument(name, required=True)
     ap.add_argument("--anchor", default="jpeg")
     ap.add_argument("--draws", type=int, default=200)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--only", nargs="*", default=None, help="test codecs to include")
+    ap.add_argument("--split", default=None, choices=["train", "val", "test"])
+    ap.add_argument("--label", default=None, help="name of this study in the file name")
     a = ap.parse_args()
 
-    runs = load_runs(a.results, a.gt, a.tag)
-    groups = image_groups(a.gt)
+    wanted = None if a.only is None else {a.anchor, REFERENCE, *a.only}
+    runs = load_runs(a.results, a.gt, a.tag, wanted, a.split)
+    groups = image_groups(a.gt, a.split)
     draws, n_groups = make_draws(len(groups), groups, a.draws, a.seed)
     summary = {"points": {}, "bd_rate": {},
                "provenance": provenance({**vars(a), "n_groups": n_groups})}
@@ -69,9 +85,8 @@ def main():
             print(f"BD-rate {codec} vs {a.anchor} on {metric}: {r['bd_rate']:+.1f}% "
                   f"[{r['ci95'][0]:+.1f}, {r['ci95'][1]:+.1f}]  P(gain)={r['p_gain']:.2f}"
                   f"  over {lo:.2f}-{hi:.2f}; best {a.anchor} {r['max_anchor']:.2f},"
-                  f" {codec} {r['max_test']:.2f}")
-    suffix = "" if a.anchor == "jpeg" else f"_vs_{a.anchor}"   # one file per anchor
-    out = Path(a.results) / f"summary_{a.tag}{suffix}.json"
+                  f" {codec} {r['max_test']:.2f}", flush=True)
+    out = summary_path(a)
     out.write_text(json.dumps(summary, indent=1))
     print(f"-> {out}")
 

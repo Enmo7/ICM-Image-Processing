@@ -1,0 +1,12 @@
+x265_crf_roi-val500-d6-b0-tiny-small crf22: mean 2.2669 bpp
+x265_crf_roi-val500-d6-b0-tiny-small crf27: mean 1.4912 bpp
+x265_crf_roi-val500-d6-b0-tiny-small crf32: mean 0.8992 bpp
+x265_crf_roi-val500-d6-b0-tiny-small crf37: mean 0.4988 bpp
+x265_crf_roi-val500-d6-b0-tiny-small crf42: mean 0.2552 bpp
+x265_crf_roi-val500-d6-b0-tiny-small crf47: mean 0.1163 bpp
+x265_crf_roi-val500-d10-b10-tiny-small crf22: mean 0.9795 bpp
+x265_crf_roi-val500-d10-b10-tiny-small crf27: mean 0.5672 bpp
+x265_crf_roi-val500-d10-b10-tiny-small crf32: mean 0.3098 bpp
+x265_crf_roi-val500-d10-b10-tiny-small crf37: mean 0.1561 bpp
+x265_crf_roi-val500-d10-b10-tiny-small crf42: mean 0.0776 bpp
+x265_crf_roi-val500-d10-b10-tiny-small crf47: mean 0.0505 bpp

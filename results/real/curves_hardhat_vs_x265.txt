@@ -89,3 +89,46 @@ BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_small: +nan% [+147.1, +315.5]  
   point = bd_rate(ra, qa, rt, qt, method=method)
 F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
   point = bd_rate(ra, qa, rt, qt, method=method)
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_coco_small: +nan% [+295.0, +295.0]  P(gain)=0.00  over 0.22-0.17; best x265 0.98, jpeg_s25-lanczos-uplanczos 0.17
+BD-rate jpeg_s25-lanczos-uplanczos vs x265 on AP_medium: +nan% [+nan, +nan]  P(gain)=nan  over 0.68-0.41; best x265 1.00, jpeg_s25-lanczos-uplanczos 0.41
+BD-rate jpeg_s25-lanczos-uplanczos on AP_large: skipped, no such objects in gt
+BD-rate jpeg_s50 vs x265 on AP_all: +162.5% [+138.9, +187.8]  P(gain)=0.00  over 0.34-0.68; best x265 0.98, jpeg_s50 0.68
+BD-rate jpeg_s50 vs x265 on AP_tiny: +153.6% [+132.3, +178.7]  P(gain)=0.00  over 0.19-0.56; best x265 0.97, jpeg_s50 0.56
+BD-rate jpeg_s50 vs x265 on AP_small: +163.5% [+114.1, +217.9]  P(gain)=0.00  over 0.37-0.79; best x265 0.99, jpeg_s50 0.79
+BD-rate jpeg_s50 vs x265 on AP_coco_small: +155.1% [+136.6, +177.2]  P(gain)=0.00  over 0.22-0.59; best x265 0.98, jpeg_s50 0.59
+BD-rate jpeg_s50 vs x265 on AP_medium: +242.1% [+143.2, +385.0]  P(gain)=0.00  over 0.68-0.90; best x265 1.00, jpeg_s50 0.90
+BD-rate jpeg_s50 on AP_large: skipped, no such objects in gt
+BD-rate jpeg_s50-lanczos-uplanczos vs x265 on AP_all: +178.7% [+155.8, +205.3]  P(gain)=0.00  over 0.34-0.74; best x265 0.98, jpeg_s50-lanczos-uplanczos 0.74
+BD-rate jpeg_s50-lanczos-uplanczos vs x265 on AP_tiny: +174.6% [+154.1, +204.5]  P(gain)=0.00  over 0.19-0.64; best x265 0.97, jpeg_s50-lanczos-uplanczos 0.64
+BD-rate jpeg_s50-lanczos-uplanczos vs x265 on AP_small: +173.6% [+111.2, +248.1]  P(gain)=0.00  over 0.37-0.82; best x265 0.99, jpeg_s50-lanczos-uplanczos 0.82
+BD-rate jpeg_s50-lanczos-uplanczos vs x265 on AP_coco_small: +173.3% [+151.3, +200.8]  P(gain)=0.00  over 0.22-0.66; best x265 0.98, jpeg_s50-lanczos-uplanczos 0.66
+BD-rate jpeg_s50-lanczos-uplanczos vs x265 on AP_medium: +231.6% [+167.1, +306.8]  P(gain)=0.00  over 0.68-0.93; best x265 1.00, jpeg_s50-lanczos-uplanczos 0.93
+BD-rate jpeg_s50-lanczos-uplanczos on AP_large: skipped, no such objects in gt
+BD-rate jpeg_s75-lanczos-uplanczos vs x265 on AP_all: +171.2% [+156.9, +189.1]  P(gain)=0.00  over 0.34-0.91; best x265 0.98, jpeg_s75-lanczos-uplanczos 0.91
+BD-rate jpeg_s75-lanczos-uplanczos vs x265 on AP_tiny: +173.4% [+159.9, +192.7]  P(gain)=0.00  over 0.19-0.87; best x265 0.97, jpeg_s75-lanczos-uplanczos 0.87
+BD-rate jpeg_s75-lanczos-uplanczos vs x265 on AP_small: +157.5% [+120.7, +204.1]  P(gain)=0.00  over 0.37-0.97; best x265 0.99, jpeg_s75-lanczos-uplanczos 0.97
+BD-rate jpeg_s75-lanczos-uplanczos vs x265 on AP_coco_small: +169.7% [+154.4, +187.3]  P(gain)=0.00  over 0.22-0.88; best x265 0.98, jpeg_s75-lanczos-uplanczos 0.88
+BD-rate jpeg_s75-lanczos-uplanczos vs x265 on AP_medium: +184.3% [+160.5, +213.9]  P(gain)=0.00  over 0.68-0.99; best x265 1.00, jpeg_s75-lanczos-uplanczos 0.99
+BD-rate jpeg_s75-lanczos-uplanczos on AP_large: skipped, no such objects in gt
+BD-rate x265_444 vs x265 on AP_all: +17.8% [+13.4, +22.8]  P(gain)=0.00  over 0.34-0.98; best x265 0.98, x265_444 0.98
+BD-rate x265_444 vs x265 on AP_tiny: +15.0% [+10.5, +19.8]  P(gain)=0.00  over 0.19-0.97; best x265 0.97, x265_444 0.97
+BD-rate x265_444 vs x265 on AP_small: +17.8% [+7.5, +29.7]  P(gain)=0.01  over 0.37-0.99; best x265 0.99, x265_444 1.00
+BD-rate x265_444 vs x265 on AP_coco_small: +15.2% [+10.6, +19.7]  P(gain)=0.00  over 0.22-0.97; best x265 0.98, x265_444 0.97
+BD-rate x265_444 vs x265 on AP_medium: +32.6% [+17.4, +40.9]  P(gain)=0.00  over 0.68-1.00; best x265 1.00, x265_444 1.00
+BD-rate x265_444 on AP_large: skipped, no such objects in gt
+BD-rate x265_s50-lanczos-uplanczos vs x265 on AP_all: +17.9% [+12.9, +25.4]  P(gain)=0.00  over 0.34-0.78; best x265 0.98, x265_s50-lanczos-uplanczos 0.78
+BD-rate x265_s50-lanczos-uplanczos vs x265 on AP_tiny: +23.3% [+16.4, +32.4]  P(gain)=0.00  over 0.19-0.68; best x265 0.97, x265_s50-lanczos-uplanczos 0.68
+BD-rate x265_s50-lanczos-uplanczos vs x265 on AP_small: +4.3% [-12.9, +23.9]  P(gain)=0.28  over 0.37-0.88; best x265 0.99, x265_s50-lanczos-uplanczos 0.88
+BD-rate x265_s50-lanczos-uplanczos vs x265 on AP_coco_small: +20.8% [+14.9, +28.3]  P(gain)=0.00  over 0.22-0.70; best x265 0.98, x265_s50-lanczos-uplanczos 0.70
+BD-rate x265_s50-lanczos-uplanczos vs x265 on AP_medium: +10.9% [-2.9, +25.4]  P(gain)=0.07  over 0.68-0.97; best x265 1.00, x265_s50-lanczos-uplanczos 0.97
+BD-rate x265_s50-lanczos-uplanczos on AP_large: skipped, no such objects in gt
+-> results\real\summary_hardhat_vs_x265.json

@@ -1,0 +1,12 @@
+x265_crf crf22: mean 2.2320 bpp
+x265_crf crf27: mean 1.4598 bpp
+x265_crf crf32: mean 0.8739 bpp
+x265_crf crf37: mean 0.4802 bpp
+x265_crf crf42: mean 0.2429 bpp
+x265_crf crf47: mean 0.1082 bpp
+x265_crf_roi-val500-d6-b6-tiny-small crf22: mean 1.3917 bpp
+x265_crf_roi-val500-d6-b6-tiny-small crf27: mean 0.8380 bpp
+x265_crf_roi-val500-d6-b6-tiny-small crf32: mean 0.4645 bpp
+x265_crf_roi-val500-d6-b6-tiny-small crf37: mean 0.2382 bpp
+x265_crf_roi-val500-d6-b6-tiny-small crf42: mean 0.1100 bpp
+x265_crf_roi-val500-d6-b6-tiny-small crf47: mean 0.0511 bpp

@@ -1,0 +1,6 @@
+x265_crf_roi-yolo11m_person-d6-b6-small crf22: mean 0.9355 bpp
+x265_crf_roi-yolo11m_person-d6-b6-small crf27: mean 0.6037 bpp
+x265_crf_roi-yolo11m_person-d6-b6-small crf32: mean 0.3472 bpp
+x265_crf_roi-yolo11m_person-d6-b6-small crf37: mean 0.1861 bpp
+x265_crf_roi-yolo11m_person-d6-b6-small crf42: mean 0.0905 bpp
+x265_crf_roi-yolo11m_person-d6-b6-small crf47: mean 0.0407 bpp

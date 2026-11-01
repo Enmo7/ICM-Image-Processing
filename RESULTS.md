@@ -71,17 +71,17 @@ COCO val500, YOLO11m (695 tiny, 807 small, 1213 medium, 785 large boxes):
 ### What this says
 
 1. **x265 is the anchor that matters; JPEG is not a serious baseline.** x265 saves
-   60–70% of the bits of JPEG at equal AP in every bin and on both datasets, and it
+   60–71% of the bits of JPEG at equal AP in every bin and on both datasets, and it
    reaches 90% of the reference AP_tiny at 0.76 bpp (helmets) and 1.83 bpp (COCO)
    where JPEG needs 1.34 and 2.45. All later BD-rates are reported against x265.
 2. **Downscaling never reaches the small-object ceiling, with any filter and any
    base codec.** Every 0.5x and 0.25x variant is "never" for tiny and small objects,
    on both datasets, for JPEG and for x265. Lanczos raises the ceiling (helmet
    AP_tiny max 0.64 vs 0.56 with area/bilinear) but does not remove it, so the first
-   finding was not a filter artefact. 0.75x reaches small persons/helmets only at a
-   higher cost than full size. The size-aware argument stands: resolution is the
+   finding was not a filter artefact. 0.75x reaches small helmets and COCO small objects
+   only at a higher cost than full size, and never reaches small persons or any tiny bin. The size-aware argument stands: resolution is the
    resource small objects cannot give up.
-3. **Chroma 4:4:4 is not free and not a fix.** For JPEG it costs 11–40% more bits at
+3. **Chroma 4:4:4 is not free and not a fix.** For JPEG it costs 6–40% more bits at
    equal AP. For x265 it is within a few points of 4:2:0: slightly worse on the real
    frames (helmet tiny −57% vs −63% against JPEG), slightly better on COCO for tiny
    and small objects (AP_tiny 0.167 vs 0.149 at 0.47 bpp; 90% of reference AP_small at
@@ -89,7 +89,8 @@ COCO val500, YOLO11m (695 tiny, 807 small, 1213 medium, 785 large boxes):
    and not on the grey rig footage.
 4. **COCO's tiny objects are a different regime.** Even uncompressed, YOLO11m scores
    AP_tiny 0.247, and 90% of that costs 1.7–1.8 bpp with x265: COCO tiny objects are
-   genuinely hard, and the bitrate they need is 4x what medium objects need. The
+   genuinely hard, and the bitrate they need is about 1.8x what medium objects
+   need and 4x what large objects need. The
    real frames give the opposite picture (helmet AP_tiny 0.95 uncompressed), because
    the pseudo-labels only contain what the detector already finds.
 5. **The pixel-quality price tag** (`extras.json`, means over frames): at ~0.64 bpp on
@@ -119,7 +120,12 @@ COCO val500, YOLO11m (695 tiny, 807 small, 1213 medium, 785 large boxes):
 What changed since the 2026-10-26 numbers: detector NMS IoU 0.6 -> 0.7, fp32 and
 seeded inference, size bins made half-open to match `size_label()`, bootstrap draws
 shared across codecs and metrics, settings stored in the ground truth. The q75 point
-became q70. Conclusions unchanged; BD-rates moved by at most 3 points.
+became q70, and `jpeg_s50` gained a q05 point. Conclusions unchanged, but BD-rates
+moved by up to 7 points (helmet medium -42.1 -> -49.1). The largest moves come from
+that added q05 point, which widened the shared accuracy range from 0.44–0.90 to
+0.20–0.90 (checked: dropping that point gives -41.3). Dropping q05 from both codecs
+gives +23.4 on the same data, the sign flips because only the high-accuracy range is
+left. A BD-rate depends on its range, so it is never quoted without it.
 
 Helmets, BD-rate of 0.5x downscale (area / bilinear) vs full-size JPEG: tiny -24.1%
 [-31.5, -12.4] (range 0.23–0.56, best AP 0.95 / 0.56), small -32.6% [-39.8, -21.0],

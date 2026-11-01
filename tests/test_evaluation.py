@@ -56,3 +56,27 @@ def test_resample_only_drawing_missed_images_gives_zero():
     m = ev.metrics(positions=[pos_of_image_1] * 5, area_labels=["tiny"])
     assert m["AP_tiny"] == 0.0
     assert "AP_large" not in m                      # only the requested bin computed
+
+
+def test_split_keeps_only_those_images_in_order():
+    from icm.coco_io import load_gt
+    from icm.runs import image_ids
+    gt = make_gt(4)
+    for im, split in zip(gt["images"], ["train", "test", "train", "test"]):
+        im["split"] = split
+    coco = load_gt(gt)
+    assert image_ids(coco, "test") == [2, 4]
+    assert image_ids(coco) == [1, 2, 3, 4]
+
+
+def test_filter_gt_keeps_images_with_a_confident_box_of_the_bins():
+    import sys
+    sys.path.insert(0, "scripts")
+    from filter_gt import filter_gt
+    gt = make_gt(3)
+    for a in gt["annotations"]:
+        if a["size"] == "tiny" and a["image_id"] == 2:
+            a["iscrowd"] = 1                    # an ignored box does not count
+    gt["annotations"] = [a for a in gt["annotations"]
+                         if not (a["size"] == "tiny" and a["image_id"] == 3)]
+    assert [im["id"] for im in filter_gt(gt, ["tiny"])["images"]] == [1]

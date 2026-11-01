@@ -12,8 +12,9 @@ frozen detector stay a valid reference.
 
 Why a split: a learned codec trained on an image must not be tested on it. The drawn
 images are assigned, in draw order, to train / val / test by --fractions; the frozen
-detector itself never trains on any of them. Classical codecs (JPEG, x265) have nothing
-to train and are evaluated on the test split only, like everything else.
+detector itself never trains on any of them. Classical codecs and the ROI oracle learn
+nothing, so they may use all images (narrower intervals); any comparison that includes
+a learned codec must use --split test in scripts/evaluate_curves.py.
 
 Outputs (both tracked in git, they are a few hundred KB of numbers):
     data/coco/manifest_<name>.json   rows: id, file, width, height, group (= id), split

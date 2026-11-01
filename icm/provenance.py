@@ -32,7 +32,8 @@ def git_state():
     """{"commit": ..., "dirty": bool}; both None outside a git checkout."""
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-        status = subprocess.check_output(["git", "status", "--porcelain"], text=True)
+        status = subprocess.check_output(       # code only: results/ changes on every run
+            ["git", "status", "--porcelain", "--", "icm", "scripts", "tests"], text=True)
         return {"commit": commit, "dirty": bool(status.strip())}
     except (OSError, subprocess.CalledProcessError):
         return {"commit": None, "dirty": None}
