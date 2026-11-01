@@ -65,14 +65,14 @@ without retraining the detector. This builds on the course material on image com
 \toprule
 \textbf{Reference} & \textbf{Year} & \textbf{Relevance to this project} \\
 \midrule
-\citet{cheng2020learned} & 2020 & The learned codec we build on; \texttt{cheng2020-attn} in CompressAI. \\
-\citet{le2021icm} & 2021 & End-to-end codec trained on rate plus task loss with pre-trained task networks. \\
-\citet{feng2023prompt} & 2023 & Unified codec with task prompts; adapts parts of the task model, so it does not fit a frozen detector. \\
-\citet{iino2024auxiliary} & 2024 & Fixed recognition model with an auxiliary loss on the encoder; the closest method and our reproduction target. \\
-\citet{shindo2024saicm} & 2024 & Encodes object edges from Segment Anything; the detector is fine-tuned on coded data. \\
-\citet{fernandez2025idse} & 2025 & Feature-preserving rate-distortion optimisation inside standard codecs (AVC, HEVC). \\
-\citet{phamdinh2026enough} & 2026 & Frozen task network on \texttt{cheng2020-attn}, with a constraint on visual quality. \\
-\citet{xie2026firing} & 2026 & Predicts per-object QP maps for video coding; reports that tolerated QP rises with object size. \\
+Cheng et al. & 2020 & The learned codec we build on; \texttt{cheng2020-attn} in CompressAI. \\
+Le et al. & 2021 & End-to-end codec trained on rate plus task loss with pre-trained task networks. \\
+Feng et al. & 2023 & Unified codec with task prompts; adapts parts of the task model, so it does not fit a frozen detector. \\
+Iino et al. & 2024 & Fixed recognition model with an auxiliary loss on the encoder; the closest method and our reproduction target. \\
+Shindo et al. & 2024 & Encodes object edges from Segment Anything; the detector is fine-tuned on coded data. \\
+Fern{\'a}ndez-Mendui{\~n}a et al. & 2025 & Feature-preserving rate-distortion optimisation inside standard codecs (AVC, HEVC). \\
+Pham-Dinh et al. & 2026 & Frozen task network on \texttt{cheng2020-attn}, with a constraint on visual quality. \\
+Xie et al. & 2026 & Predicts per-object QP maps for video coding; reports that tolerated QP rises with object size. \\
 \bottomrule
 \end{tabular}
 \end{table}
