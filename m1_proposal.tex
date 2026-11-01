@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Milestone 1 -- Project Proposal & Literature Review
+% CSE 681, Digital Image & Video Processing, project 8
+% ============================================================
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{\LARGE Project Proposal \& Literature Review \\[4pt]
+\large Size-Aware Image Coding for Machines: Keeping Small Objects Detectable at Low Bitrates}
+\author{
+  \todo{Student A Full Name} \and
+  \todo{Student B Full Name}
+}
+\date{Milestone 1 --- \todo{Date} \\{} CSE 681 --- Digital Image \& Video Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Images are increasingly compressed for detectors rather than for people, yet standard
+codecs spend their bits on what a human would notice, and small objects are the first
+thing they destroy. We propose a learned codec trained against a frozen detector with a
+task loss weighted by object size, so that bits move toward the objects that need them
+most. We will use a seeded 500-image subset of COCO val2017 with a frozen COCO-pretrained
+YOLO11m, and compare against JPEG, x265 HEVC intra and an MSE-optimised
+\texttt{cheng2020-attn}, reporting the bitrate saved at equal average precision per size
+bin. Preliminary experiments with an oracle bit allocation show that the headroom is
+large: 40--77\% fewer bits at equal AP on tiny objects, though at a cost on large ones.
+\end{abstract}
+
+\section{Problem Statement \& Motivation}
+\label{sec:motivation}
+In surveillance, industrial monitoring and drone imagery, a compressed image is often
+read only by a detector. Codecs built for human viewing are a poor match for this: they
+preserve what looks good, not what a detector needs. The problem is sharpest for small
+objects, because a target of a few pixels has little signal to lose. On COCO val2017 our
+frozen detector scores AP 0.247 on objects below $16^2$ pixels even on uncompressed
+images, and 0.722 on large objects, so small objects start with no margin at all. The
+question is how to spend a fixed number of bits so that small objects stay detectable,
+without retraining the detector. This builds on the course material on image compression
+(transform coding, quantization and entropy coding) and on object detection
+\todo{add the course week numbers of these topics}.
+
+\section{Related Work}
+\label{sec:related}
+
+\begin{table}[h]
+\centering
+\caption{Key references.}
+\label{tab:refs}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.08\linewidth}p{0.55\linewidth}@{}}
+\toprule
+\textbf{Reference} & \textbf{Year} & \textbf{Relevance to this project} \\
+\midrule
+\citet{cheng2020learned} & 2020 & The learned codec we build on; \texttt{cheng2020-attn} in CompressAI. \\
+\citet{le2021icm} & 2021 & End-to-end codec trained on rate plus task loss with pre-trained task networks. \\
+\citet{feng2023prompt} & 2023 & Unified codec with task prompts; adapts parts of the task model, so it does not fit a frozen detector. \\
+\citet{iino2024auxiliary} & 2024 & Fixed recognition model with an auxiliary loss on the encoder; the closest method and our reproduction target. \\
+\citet{shindo2024saicm} & 2024 & Encodes object edges from Segment Anything; the detector is fine-tuned on coded data. \\
+\citet{fernandez2025idse} & 2025 & Feature-preserving rate-distortion optimisation inside standard codecs (AVC, HEVC). \\
+\citet{phamdinh2026enough} & 2026 & Frozen task network on \texttt{cheng2020-attn}, with a constraint on visual quality. \\
+\citet{xie2026firing} & 2026 & Predicts per-object QP maps for video coding; reports that tolerated QP rises with object size. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Work on image coding for machines follows two main routes. The first trains the codec on
+the task loss of a recognition model \citep{le2021icm}. The second allocates bits by
+region of interest. \citet{iino2024auxiliary} report that task-loss training becomes
+difficult when the recognition model is deep, and that ROI methods often carry extra
+overhead at evaluation. Their auxiliary branch, used only in training, gave a 27.7\%
+BD-rate improvement for detection on COCO2017 with \texttt{cheng2020-attn}. This is the
+setting closest to ours, and its method needs no change to the detector.
+\citet{fernandez2025idse} take a different route and stay inside standard codecs, with
+up to 17\% bitrate savings at equal task accuracy. \citet{phamdinh2026enough} show that a
+frozen network and a learned codec can also meet a target visual quality.
+
+Several strong methods fine-tune the task model \citep{shindo2024saicm,feng2023prompt},
+which the course protocol rules out, so we use them for context only. The gap we target
+is size. \citet{xie2026firing} measure that small instances tolerate less distortion
+than large ones, which supports size-aware allocation, but their QP map is predicted for
+standard video codecs. Our search has not found a learned codec for machines that weights
+its task loss by object size and reports tiny objects separately. We will keep checking
+this claim through the project, starting from the Awesome\_VCM list.
+
+\section{Dataset \& Baseline Plan}
+\label{sec:data}
+The official dataset is a subset of COCO val2017 \citep{lin2014coco}. We draw 500 of the
+5,000 images without replacement from the sorted image ids, using NumPy's
+\texttt{default\_rng} with seed 0, and without looking at image content. The images are
+assigned in draw order to 300 train, 100 validation and 100 test images. A learned codec
+is only ever compared on the test split. The subset holds 695 tiny ($<16^2$), 807 small
+($16^2$--$32^2$), 1213 medium and 785 large objects; the test split holds 170 tiny and
+199 small objects. COCO annotations are under CC BY 4.0, and the images remain under the
+terms of their Flickr sources. The images are not redistributed by our repository.
+
+\begin{table}[h]
+\centering
+\caption{Dataset summary.}
+\label{tab:data}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Dataset} & \textbf{Subset used} & \textbf{Link} \\
+\midrule
+COCO val2017 & 500 images, seed 0: 300 / 100 / 100 & \url{https://cocodataset.org} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Frozen detector.} Ultralytics YOLO11m with COCO-pretrained weights, at input size
+640, in fp32 and seeded. It was trained on COCO train2017, so val2017 is unseen. It scores
+AP 0.521 on our uncompressed subset, in line with the published 51.5 mAP, which confirms
+that the evaluation is correct.
+
+\textbf{Baselines.} JPEG and x265 HEVC intra stand for human-vision codecs, and we have
+already run both. \texttt{cheng2020-attn} optimised for MSE, from CompressAI
+\citep{begaint2020compressai}, is the learned baseline, and we will reproduce the
+auxiliary-loss training of \citet{iino2024auxiliary} as the prior ICM method.
+
+\textbf{Metrics.} COCO AP per size bin, bits per original pixel, and BD-rate
+\citep{bjontegaard2001} over the accuracy range two codecs share, with 95\% intervals from
+a paired bootstrap over images. We also report the bitrate needed to reach 90\% of the
+reference AP, because a codec can look good on BD-rate while saturating below that level.
+
+\section{Proposed Method}
+\label{sec:method}
+The pipeline is: image $x$ $\rightarrow$ encoder $\rightarrow$ quantized latent
+$\rightarrow$ entropy coder $\rightarrow$ decoder $\rightarrow$ $\hat{x}$ $\rightarrow$
+frozen detector $f$. Only the codec is trained; the weights of $f$ never change, and
+gradients only pass through it. We fine-tune a pre-trained \texttt{cheng2020-attn} with
+\begin{equation}
+\mathcal{L} = R + \lambda_d\, D(x,\hat{x})
+  + \lambda_t \sum_{b \in \text{boxes}} w(a_b)\, \ell_{\text{det}}\big(b;\, f(\hat{x})\big),
+\qquad
+w(a) = \min\!\left(w_{\max},\, (a_0/a)^{\gamma}\right),
+\end{equation}
+where $R$ is the estimated rate, $D$ the distortion, $\ell_{\text{det}}$ the detector's
+loss on box $b$, $a_b$ the box area in original pixels and $a_0=96^2$. The extension over
+the baseline is the weight $w$: setting $\gamma=0$ gives the size-blind loss of earlier
+work, so one parameter both defines the contribution and gives a clean ablation.
+
+\noindent\textbf{Training sketch.}
+\begin{enumerate}[nosep,leftmargin=*]
+  \item Load the pre-trained codec at one quality level and freeze $f$.
+  \item For each batch of train-split images, compute $\hat{x}$ and the rate $R$.
+  \item Run $f(\hat{x})$ and compute the size-weighted detection loss on the human boxes.
+  \item Back-propagate into the codec only; keep the best model on the validation split.
+  \item Repeat per quality level, then encode the test split with the real entropy coder.
+\end{enumerate}
+
+\textbf{Why we expect it to work.} We measured the ceiling of size-aware allocation with
+an oracle: x265 receives the true boxes of tiny and small objects and spends lower QP
+inside them. All bits are counted, but the encoder knows the true boxes, so this is an
+upper bound and not a method. Table~\ref{tab:oracle} shows the result on human labels.
+The gain is large, and images without target objects do not explain it: restricted to
+the 265 images that hold a tiny or small object, the strongest setting still saves
+72.0\% on tiny and 74.0\% on small objects. The cost on large objects is real, so the codec has to be
+judged on every bin and not only on tiny objects.
+
+\begin{table}[h]
+\centering
+\caption{Oracle ROI against plain x265 on all 500 images: BD-rate with 95\% interval.
+Negative means fewer bits at equal AP. $d$ is the QP reduction inside the boxes and $b$
+the QP increase outside.}
+\label{tab:oracle}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Setting} & \textbf{Tiny} & \textbf{Small} & \textbf{Large} \\
+\midrule
+$d=6,\ b=0$ & $-40.2\%$ [$-52.4$, $-28.8$] & $-42.7\%$ [$-50.8$, $-32.2$] & $+3.5\%$ [$-1.4$, $+8.0$] \\
+$d=6,\ b=6$ & $-65.6\%$ [$-71.5$, $-57.2$] & $-69.3\%$ [$-73.4$, $-62.2$] & $+14.9\%$ [$+4.9$, $+30.9$] \\
+$d=10,\ b=10$ & $-77.4\%$ [$-80.4$, $-71.3$] & $-80.1\%$ [$-83.7$, $-74.2$] & $+30.8\%$ [$+16.9$, $+49.4$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Feasibility \& Compute Plan}
+\label{sec:feasibility}
+Compute tier: GPU-light. We work on one machine with an 8~GB GPU, within the course budget
+of 8 cores, 16~GB RAM and 4--8~GB VRAM, with Kaggle or Colab as a backup. Each classical
+evaluation already runs on this machine. Training time is not yet measured, so the
+following is a budget to confirm in the first training week: at most 3 hours per run,
+fine-tuning 4 quality levels for 3 values of $\gamma$, about 36 GPU hours in total. This
+fits the project window because we fine-tune a pre-trained model rather than train from
+scratch. A smaller input size or YOLO11s is available if memory runs short.
+
+\subsection{Minimum Viable Deliverable (MVP)}
+On the test split, with the frozen YOLO11m: \texttt{cheng2020-attn} fine-tuned with the
+size-weighted loss at 4 or more rate points, compared with JPEG, x265 and MSE
+\texttt{cheng2020-attn}, by BD-rate and bitrate at 90\% of reference AP per size bin,
+with at least one ablation over $\gamma$.
+
+\subsection{Stretch Goal}
+If the MVP is on track by Week 5--6: a practical ROI encoder for x265 that uses boxes from
+a detector at the encoder instead of the true boxes, which measures how much of the
+oracle gain survives. If time allows, and if the instructors approve the extra data, we
+also evaluate on VisDrone as a small-object stress test.
+
+\section{Risk Assessment}
+\label{sec:risk}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Task-loss training is unstable through a deep detector}, as
+  \citet{iino2024auxiliary} report. Fallback: add their auxiliary branch, or replace the
+  detection loss with a size-weighted feature loss on the early detector layers.
+  \item \textbf{300 training images overfit.} Fallback: train on the 4,500 val2017 images
+  outside our subset, which the detector has also never trained on. The whole subset
+  then becomes unseen by the codec. Any such change will be documented with its seed.
+  \item \textbf{The test split is small} (170 tiny objects), so intervals are wide.
+  Mitigation: report intervals on every number, and use all 500 images for codecs that
+  learn nothing.
+  \item \textbf{The learned codec falls short of the oracle or of x265.} The oracle is an
+  upper bound, so a gap is expected. Fallback: the predicted-ROI encoder still gives a
+  valid comparison, and a well-analysed negative result is reportable.
+  \item \textbf{A team of two.} Scope is limited to one main dataset and one detector, and
+  VisDrone stays a stretch goal.
+\end{itemize}
+
+\section{Work Breakdown}
+\label{sec:workbreakdown}
+\begin{table}[h]
+\centering
+\caption{Milestone task allocation (see also the course project catalog entry for this
+project). Student A leads the codec and training; Student B leads evaluation and
+reproducibility. Both authors review each other's work and verify the reported numbers.}
+\label{tab:tasks}
+\begin{tabular}{@{}p{0.12\linewidth}p{0.41\linewidth}p{0.41\linewidth}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Student A} & \textbf{Student B} \\
+\midrule
+M1 (Wk 3) & Literature review; proposed method; set up CompressAI and the frozen detector.
+  & COCO subset and splits; JPEG and x265 baselines; oracle experiment; dataset and feasibility sections. \\
+M2 (Wk 6) & Run MSE \texttt{cheng2020-attn} end to end; training loop with the frozen detector; first size-weighted model.
+  & Evaluate decoded images per size bin; first rate-accuracy curves and BD-rate table; repository, README and fixed seeds. \\
+M3 (Wk 9) & Reproduce the auxiliary-loss method; ablation over $\gamma$ and $\lambda_t$; stretch goal if on track.
+  & Final fair comparison with intervals; figures and Limitations section; demo. Report and talk are shared by both. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{AI Disclosure}
+Parts of this proposal and of the code were drafted with an LLM (Claude) and reviewed by
+the authors. All reported numbers come from running the scripts in our repository, and
+the authors re-ran and verified them.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
