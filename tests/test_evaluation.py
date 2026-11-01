@@ -80,3 +80,11 @@ def test_filter_gt_keeps_images_with_a_confident_box_of_the_bins():
     gt["annotations"] = [a for a in gt["annotations"]
                          if not (a["size"] == "tiny" and a["image_id"] == 3)]
     assert [im["id"] for im in filter_gt(gt, ["tiny"])["images"]] == [1]
+
+
+def test_detections_outside_a_filtered_gt_are_ignored():
+    gt = make_gt(4)
+    dets = detections(gt)
+    gt["images"] = gt["images"][:2]
+    gt["annotations"] = [a for a in gt["annotations"] if a["image_id"] <= 2]
+    assert math.isclose(Evaluation(gt, dets).metrics()["AP_all"], 1.0)

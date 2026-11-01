@@ -6,6 +6,105 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-01 — Phase C: oracle ROI, the ceiling of a size-aware bit allocation
+
+Method: x265 intra in CRF mode (AQ on, `addroi` is ignored at constant QP). Every
+ground-truth box of the chosen bins, grown by 8 pixels, gets QP minus `d`; the rest of
+the image gets QP plus `b`. The anchor is plain `x265_crf` at the same CRF values. The
+QP offsets travel in the HEVC stream, so all bits are counted and the decoder needs no
+side information. The encoder does know the true boxes, which no real system does:
+this is a ceiling, not a codec. Plan gate: more than 10% gain in AP_tiny on human labels.
+
+### COCO val500, human labels, all 500 images (`report_tables.py`)
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-val500-d10-b10-tiny-small | tiny | -77.4% | [-80.4, -71.3] | 0.09-0.24 | 0.25 / 0.24 |
+| x265_crf_roi-val500-d10-b10-tiny-small | small | -80.1% | [-83.7, -74.2] | 0.22-0.42 | 0.42 / 0.42 |
+| x265_crf_roi-val500-d10-b10-tiny-small | medium | +23.5% | [+14.4, +41.6] | 0.29-0.54 | 0.57 / 0.54 |
+| x265_crf_roi-val500-d10-b10-tiny-small | large | +30.8% | [+16.9, +49.4] | 0.41-0.70 | 0.72 / 0.70 |
+| x265_crf_roi-val500-d6-b0-tiny-small | tiny | -40.2% | [-52.4, -28.8] | 0.11-0.24 | 0.25 / 0.24 |
+| x265_crf_roi-val500-d6-b0-tiny-small | small | -42.7% | [-50.8, -32.2] | 0.26-0.42 | 0.42 / 0.42 |
+| x265_crf_roi-val500-d6-b0-tiny-small | medium | +0.6% | [-7.0, +6.8] | 0.31-0.57 | 0.57 / 0.58 |
+| x265_crf_roi-val500-d6-b0-tiny-small | large | +3.5% | [-1.4, +8.0] | 0.42-0.72 | 0.72 / 0.72 |
+| x265_crf_roi-val500-d6-b6-tiny-small | tiny | -65.6% | [-71.5, -57.2] | 0.07-0.24 | 0.25 / 0.24 |
+| x265_crf_roi-val500-d6-b6-tiny-small | small | -69.3% | [-73.4, -62.2] | 0.21-0.42 | 0.42 / 0.43 |
+| x265_crf_roi-val500-d6-b6-tiny-small | medium | +8.4% | [-3.3, +18.3] | 0.29-0.56 | 0.57 / 0.56 |
+| x265_crf_roi-val500-d6-b6-tiny-small | large | +14.9% | [+4.9, +30.9] | 0.41-0.70 | 0.72 / 0.70 |
+
+| Codec | bpp for 90% ref AP, tiny | small | medium | large |
+| --- | --- | --- | --- | --- |
+| x265_crf | 1.177 | 0.748 | 0.848 | 0.394 |
+| x265_crf_roi-val500-d10-b10-tiny-small | 0.243 | 0.186 | 0.966 | 0.477 |
+| x265_crf_roi-val500-d6-b0-tiny-small | 0.777 | 0.572 | 0.881 | 0.417 |
+| x265_crf_roi-val500-d6-b6-tiny-small | 0.470 | 0.433 | 0.981 | 0.448 |
+
+### COCO val500, test split only (100 images)
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-val500-d10-b10-tiny-small | tiny | -76.5% | [-85.1, -63.2] | 0.10-0.22 | 0.22 / 0.23 |
+| x265_crf_roi-val500-d10-b10-tiny-small | small | -77.9% | [-84.9, -73.9] | 0.20-0.46 | 0.47 / 0.46 |
+| x265_crf_roi-val500-d10-b10-tiny-small | medium | +13.6% | [-0.9, +31.2] | 0.34-0.62 | 0.65 / 0.62 |
+| x265_crf_roi-val500-d10-b10-tiny-small | large | +41.4% | [+22.2, +69.0] | 0.40-0.71 | 0.74 / 0.71 |
+| x265_crf_roi-val500-d6-b0-tiny-small | tiny | -50.3% | [-58.3, -35.9] | 0.07-0.22 | 0.22 / 0.24 |
+| x265_crf_roi-val500-d6-b0-tiny-small | small | -41.1% | [-51.5, -28.8] | 0.23-0.47 | 0.47 / 0.47 |
+| x265_crf_roi-val500-d6-b0-tiny-small | medium | -5.9% | [-13.5, +6.2] | 0.38-0.65 | 0.65 / 0.65 |
+| x265_crf_roi-val500-d6-b0-tiny-small | large | +12.3% | [-5.6, +25.6] | 0.40-0.74 | 0.74 / 0.74 |
+| x265_crf_roi-val500-d6-b6-tiny-small | tiny | -69.7% | [-75.5, -57.0] | 0.04-0.22 | 0.22 / 0.23 |
+| x265_crf_roi-val500-d6-b6-tiny-small | small | -72.6% | [-77.8, -65.8] | 0.20-0.46 | 0.47 / 0.46 |
+| x265_crf_roi-val500-d6-b6-tiny-small | medium | +9.6% | [-4.6, +26.3] | 0.34-0.64 | 0.65 / 0.64 |
+| x265_crf_roi-val500-d6-b6-tiny-small | large | +20.3% | [-3.5, +39.8] | 0.40-0.74 | 0.74 / 0.74 |
+
+### Real frames, only frames holding a target object (pseudo-labels)
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-hardhat-d10-b10-tiny-small | tiny | -74.6% | [-76.4, -71.9] | 0.43-0.97 | 0.97 / 0.97 |
+| x265_crf_roi-hardhat-d10-b10-tiny-small | small | -71.9% | [-76.8, -66.5] | 0.64-0.99 | 1.00 / 0.99 |
+| x265_crf_roi-hardhat-d6-b0-tiny-small | tiny | -38.2% | [-40.5, -35.6] | 0.60-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-hardhat-d6-b0-tiny-small | small | -45.9% | [-48.7, -39.2] | 0.78-1.00 | 1.00 / 1.00 |
+| x265_crf_roi-hardhat-d6-b6-tiny-small | tiny | -62.0% | [-64.1, -58.4] | 0.42-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-hardhat-d6-b6-tiny-small | small | -64.9% | [-69.5, -58.7] | 0.64-1.00 | 1.00 / 1.00 |
+| x265_crf_roi-yolo11m_person-d6-b0-small | small | -45.8% | [-49.5, -41.7] | 0.63-0.96 | 0.96 / 0.98 |
+| x265_crf_roi-yolo11m_person-d6-b6-small | small | -69.8% | [-72.4, -67.0] | 0.56-0.96 | 0.96 / 0.98 |
+
+### What this says
+
+1. **The gate passes on human labels.** On COCO the oracle saves 40–77% of the bits at
+   equal AP_tiny and 43–80% at equal AP_small, and every interval excludes zero. At
+   CRF 47 AP_tiny rises from 0.040 to 0.106 for almost the same bitrate (0.108 vs
+   0.116 bpp). Reaching 90% of the reference AP_tiny costs 0.243 bpp with `d10-b10`
+   instead of 1.177 bpp.
+2. **The test split agrees with the full set.** Its intervals are mostly wider, and
+   each one overlaps the all-image interval of the same setting and bin.
+3. **Pseudo-labels did not inflate the real-frame result.** The earlier fear was that
+   the oracle is self-fulfilling on labels from the same detector. COCO gives the same
+   range with human labels, so the real-frame gains stand as a consistent second data
+   point, though they stay weaker evidence.
+4. **The saving is a trade, not free.** Raising the background taxes larger objects:
+   medium up to +23.5% and large up to +41.4% (test split). `d6-b0` leaves the
+   background alone and is close to neutral on all-image medium and large (+0.6%, +3.5%).
+   On AP_all, where objects of every size count, the three settings save 7.5–19%, and
+   the `d10-b10` intervals include zero. That is the honest headline for a mixed workload.
+5. **The ceiling is kept for small objects and dented for medium ones.** Best AP stays
+   at or near the anchor's for tiny and small objects, while `d10-b10` loses 0.03 of the
+   best AP_medium on all images and on the test split. A task-trained codec has to beat
+   this whole trade-off, not just its tiny-object number.
+
+### Limits
+
+- The boxes are the true boxes, so this is an upper bound. A real encoder must predict
+  them, and it will miss precisely the hard tiny objects.
+- Three settings of two parameters were tried. They were not tuned on the train split,
+  and `d` and `b` were chosen by hand, so this is a coarse sample of the ceiling.
+- 90%-of-reference points on the test split are noisy: it holds only 170 tiny and 199
+  small boxes, and the x265_crf small cost moves from 0.748 to 1.082 bpp between sets.
+- The `x265_crf` anchor differs from the constant-QP `x265` of phase B, and the numbers
+  of the two must not be mixed.
+- Summaries in `results/real` also hold cross rows, such as person-ROI codecs scored on
+  the helmet labels. They are meaningless and are left out of these tables.
+
 ## 2026-10-29 — Phase B: classical baselines on the real frames and on COCO val500
 
 Codecs: JPEG 4:2:0 and 4:4:4; JPEG after Lanczos downscaling to 0.75 / 0.5 / 0.25

@@ -39,10 +39,14 @@ def load_detections(gt, detections):
 
     pycocotools' loadRes() fails on an empty list, but "the codec destroyed every object"
     is a legitimate result, so an empty list gets an empty result set instead.
+    Detections on images outside `gt` are dropped: a filtered ground truth (a split, or
+    scripts/filter_gt.py) reuses detection files that cover the whole dataset.
     """
+    known = set(gt.getImgIds())
+    detections = [d for d in detections if d["image_id"] in known]
     with quiet():
         if len(detections):
-            return gt.loadRes(list(detections))
+            return gt.loadRes(detections)
         res = COCO()
         res.dataset = {"images": gt.dataset["images"],
                        "categories": gt.dataset["categories"],

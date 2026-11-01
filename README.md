@@ -50,9 +50,9 @@ each codec's best accuracy so a saturating codec cannot hide behind a low-rate "
 | Phase | Content | Status |
 | --- | --- | --- |
 | A | Fixes from the senior review (bounds, provenance, determinism, guards, CI) | done |
-| B | Baselines that reviewers expect: x265 4:2:0 / 4:4:4, Lanczos downscale 0.75/0.5/0.25, PSNR/MS-SSIM, timing, bpp at 90% AP | next |
-| C | Oracle ROI (x265 `addroi` from the true boxes): the ceiling of any size-aware method | |
-| D / E | COCO val2017 subset as the official protocol (download in progress); 100 human-labelled site frames | |
+| B | Baselines that reviewers expect: x265 4:2:0 / 4:4:4, Lanczos downscale 0.75/0.5/0.25, PSNR/MS-SSIM, timing, bpp at 90% AP | done |
+| C | Oracle ROI (x265 `addroi` from the true boxes): the ceiling of any size-aware method | done, gate passed on COCO |
+| D / E | COCO val2017 subset as the official protocol; 100 human-labelled site frames | COCO done; site frames open |
 | F | Freeze the detector (COCO: YOLO11m / YOLO26s pretrained; VisDrone: fine-tune at 1280) | |
 | G | Learned baseline: CompressAI cheng2020-attn; Iino-style auxiliary loss | |
 | H | Contribution: size-weighted task loss, ablations over loss weights | |

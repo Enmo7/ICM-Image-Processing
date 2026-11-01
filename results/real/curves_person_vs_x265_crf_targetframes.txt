@@ -1,0 +1,37 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         9.832      1.000       n/a       1.000      1.000      1.000      1.000
+x265_crf/crf47         0.085      0.397       n/a       0.374      0.372      0.438      0.700
+x265_crf/crf42         0.172      0.639       n/a       0.626      0.626      0.658      0.700
+x265_crf/crf37         0.314      0.788       n/a       0.763      0.763      0.826      1.000
+x265_crf/crf32         0.531      0.885       n/a       0.872      0.872      0.904      1.000
+x265_crf/crf27         0.818      0.921       n/a       0.911      0.911      0.937      1.000
+x265_crf/crf22         1.203      0.964       n/a       0.960      0.960      0.973      1.000
+x265_crf_roi-yolo11m_person-d6-b0-small/crf47 0.088      0.601       n/a       0.631      0.630      0.556      0.800
+x265_crf_roi-yolo11m_person-d6-b0-small/crf42 0.176      0.775       n/a       0.790      0.789      0.762      0.800
+x265_crf_roi-yolo11m_person-d6-b0-small/crf37 0.319      0.856       n/a       0.858      0.858      0.858      0.900
+x265_crf_roi-yolo11m_person-d6-b0-small/crf32 0.538      0.915       n/a       0.917      0.917      0.915      1.000
+x265_crf_roi-yolo11m_person-d6-b0-small/crf27 0.826      0.956       n/a       0.965      0.965      0.950      1.000
+x265_crf_roi-yolo11m_person-d6-b0-small/crf22 1.213      0.981       n/a       0.984      0.984      0.980      1.000
+x265_crf_roi-yolo11m_person-d6-b6-small/crf47 0.035      0.446       n/a       0.556      0.556      0.289      0.000
+x265_crf_roi-yolo11m_person-d6-b6-small/crf42 0.079      0.692       n/a       0.751      0.751      0.611      0.200
+x265_crf_roi-yolo11m_person-d6-b6-small/crf37 0.159      0.798       n/a       0.842      0.842      0.744      1.000
+x265_crf_roi-yolo11m_person-d6-b6-small/crf32 0.291      0.873       n/a       0.896      0.896      0.855      0.900
+x265_crf_roi-yolo11m_person-d6-b6-small/crf27 0.498      0.944       n/a       0.959      0.959      0.932      1.000
+x265_crf_roi-yolo11m_person-d6-b6-small/crf22 0.771      0.973       n/a       0.977      0.977      0.972      1.000
+BD-rate x265_crf_roi-yolo11m_person-d6-b0-small vs x265_crf on AP_all: -37.0% [-42.2, -31.7]  P(gain)=1.00  over 0.60-0.96; best x265_crf 0.96, x265_crf_roi-yolo11m_person-d6-b0-small 0.98
+BD-rate x265_crf_roi-yolo11m_person-d6-b0-small on AP_tiny: skipped, no such objects in gt
+BD-rate x265_crf_roi-yolo11m_person-d6-b0-small vs x265_crf on AP_small: -45.8% [-49.5, -41.7]  P(gain)=1.00  over 0.63-0.96; best x265_crf 0.96, x265_crf_roi-yolo11m_person-d6-b0-small 0.98
+BD-rate x265_crf_roi-yolo11m_person-d6-b0-small vs x265_crf on AP_coco_small: -45.8% [-49.5, -41.6]  P(gain)=1.00  over 0.63-0.96; best x265_crf 0.96, x265_crf_roi-yolo11m_person-d6-b0-small 0.98
+BD-rate x265_crf_roi-yolo11m_person-d6-b0-small vs x265_crf on AP_medium: -24.3% [-33.4, -16.6]  P(gain)=1.00  over 0.56-0.97; best x265_crf 0.97, x265_crf_roi-yolo11m_person-d6-b0-small 0.98
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 4, test 3
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-yolo11m_person-d6-b0-small vs x265_crf on AP_large: +38.0% [+37.4, +38.6]  P(gain)=0.00  over 0.80-1.00; best x265_crf 1.00, x265_crf_roi-yolo11m_person-d6-b0-small 1.00
+BD-rate x265_crf_roi-yolo11m_person-d6-b6-small vs x265_crf on AP_all: -58.1% [-65.2, -49.4]  P(gain)=1.00  over 0.45-0.96; best x265_crf 0.96, x265_crf_roi-yolo11m_person-d6-b6-small 0.97
+BD-rate x265_crf_roi-yolo11m_person-d6-b6-small on AP_tiny: skipped, no such objects in gt
+BD-rate x265_crf_roi-yolo11m_person-d6-b6-small vs x265_crf on AP_small: -69.8% [-72.4, -67.0]  P(gain)=1.00  over 0.56-0.96; best x265_crf 0.96, x265_crf_roi-yolo11m_person-d6-b6-small 0.98
+BD-rate x265_crf_roi-yolo11m_person-d6-b6-small vs x265_crf on AP_coco_small: -69.8% [-72.4, -67.1]  P(gain)=1.00  over 0.56-0.96; best x265_crf 0.96, x265_crf_roi-yolo11m_person-d6-b6-small 0.98
+BD-rate x265_crf_roi-yolo11m_person-d6-b6-small vs x265_crf on AP_medium: -37.4% [-53.0, -22.4]  P(gain)=1.00  over 0.44-0.97; best x265_crf 0.97, x265_crf_roi-yolo11m_person-d6-b6-small 0.97
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 4, test 3
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-yolo11m_person-d6-b6-small vs x265_crf on AP_large: -6.0% [-6.9, -4.9]  P(gain)=1.00  over 0.70-1.00; best x265_crf 1.00, x265_crf_roi-yolo11m_person-d6-b6-small 1.00
+-> results\real\summary_yolo11m_person_vs_x265_crf_targetframes.json

@@ -1,0 +1,53 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none        10.935      1.000      1.000      1.000      1.000      1.000       n/a 
+x265_crf/crf47         0.096      0.457      0.406      0.641      0.436      0.874       n/a 
+x265_crf/crf42         0.195      0.673      0.636      0.782      0.660      0.967       n/a 
+x265_crf/crf37         0.360      0.818      0.793      0.908      0.809      0.990       n/a 
+x265_crf/crf32         0.610      0.898      0.880      0.967      0.892      1.000       n/a 
+x265_crf/crf27         0.931      0.936      0.925      0.981      0.934      0.992       n/a 
+x265_crf/crf22         1.353      0.975      0.969      0.997      0.973      1.000       n/a 
+x265_crf_roi-hardhat-d10-b10-tiny-small/crf47 0.033      0.447      0.431      0.635      0.452      0.312       n/a 
+x265_crf_roi-hardhat-d10-b10-tiny-small/crf42 0.049      0.702      0.698      0.768      0.706      0.687       n/a 
+x265_crf_roi-hardhat-d10-b10-tiny-small/crf37 0.105      0.840      0.826      0.920      0.838      0.924       n/a 
+x265_crf_roi-hardhat-d10-b10-tiny-small/crf32 0.208      0.903      0.890      0.974      0.902      0.980       n/a 
+x265_crf_roi-hardhat-d10-b10-tiny-small/crf27 0.376      0.950      0.942      0.988      0.948      1.000       n/a 
+x265_crf_roi-hardhat-d10-b10-tiny-small/crf22 0.630      0.975      0.971      0.994      0.974      1.000       n/a 
+x265_crf_roi-hardhat-d6-b0-tiny-small/crf47 0.097      0.642      0.605      0.783      0.629      0.880       n/a 
+x265_crf_roi-hardhat-d6-b0-tiny-small/crf42 0.198      0.799      0.774      0.911      0.794      0.963       n/a 
+x265_crf_roi-hardhat-d6-b0-tiny-small/crf37 0.364      0.875      0.855      0.960      0.870      0.990       n/a 
+x265_crf_roi-hardhat-d6-b0-tiny-small/crf32 0.615      0.939      0.928      0.983      0.936      1.000       n/a 
+x265_crf_roi-hardhat-d6-b0-tiny-small/crf27 0.936      0.965      0.960      0.990      0.964      0.992       n/a 
+x265_crf_roi-hardhat-d6-b0-tiny-small/crf22 1.360      0.984      0.983      0.996      0.984      1.000       n/a 
+x265_crf_roi-hardhat-d6-b6-tiny-small/crf47 0.038      0.451      0.425      0.638      0.449      0.534       n/a 
+x265_crf_roi-hardhat-d6-b6-tiny-small/crf42 0.086      0.733      0.707      0.846      0.725      0.907       n/a 
+x265_crf_roi-hardhat-d6-b6-tiny-small/crf37 0.177      0.841      0.824      0.936      0.839      0.921       n/a 
+x265_crf_roi-hardhat-d6-b6-tiny-small/crf32 0.329      0.912      0.897      0.980      0.908      0.990       n/a 
+x265_crf_roi-hardhat-d6-b6-tiny-small/crf27 0.566      0.946      0.939      0.976      0.943      1.000       n/a 
+x265_crf_roi-hardhat-d6-b6-tiny-small/crf22 0.871      0.981      0.977      1.000      0.981      1.000       n/a 
+BD-rate x265_crf_roi-hardhat-d10-b10-tiny-small vs x265_crf on AP_all: -72.8% [-75.5, -70.3]  P(gain)=1.00  over 0.46-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d10-b10-tiny-small 0.97
+BD-rate x265_crf_roi-hardhat-d10-b10-tiny-small vs x265_crf on AP_tiny: -74.6% [-76.4, -71.9]  P(gain)=1.00  over 0.43-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d10-b10-tiny-small 0.97
+BD-rate x265_crf_roi-hardhat-d10-b10-tiny-small vs x265_crf on AP_small: -71.9% [-76.8, -66.5]  P(gain)=1.00  over 0.64-0.99; best x265_crf 1.00, x265_crf_roi-hardhat-d10-b10-tiny-small 0.99
+BD-rate x265_crf_roi-hardhat-d10-b10-tiny-small vs x265_crf on AP_coco_small: -74.0% [-76.0, -71.3]  P(gain)=1.00  over 0.45-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d10-b10-tiny-small 0.97
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-hardhat-d10-b10-tiny-small vs x265_crf on AP_medium: -15.7% [-35.0, -6.9]  P(gain)=1.00  over 0.87-1.00; best x265_crf 1.00, x265_crf_roi-hardhat-d10-b10-tiny-small 1.00
+BD-rate x265_crf_roi-hardhat-d10-b10-tiny-small on AP_large: skipped, no such objects in gt
+BD-rate x265_crf_roi-hardhat-d6-b0-tiny-small vs x265_crf on AP_all: -37.9% [-40.8, -35.4]  P(gain)=1.00  over 0.64-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d6-b0-tiny-small 0.98
+BD-rate x265_crf_roi-hardhat-d6-b0-tiny-small vs x265_crf on AP_tiny: -38.2% [-40.5, -35.6]  P(gain)=1.00  over 0.60-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d6-b0-tiny-small 0.98
+BD-rate x265_crf_roi-hardhat-d6-b0-tiny-small vs x265_crf on AP_small: -45.9% [-48.7, -39.2]  P(gain)=1.00  over 0.78-1.00; best x265_crf 1.00, x265_crf_roi-hardhat-d6-b0-tiny-small 1.00
+BD-rate x265_crf_roi-hardhat-d6-b0-tiny-small vs x265_crf on AP_coco_small: -38.8% [-41.2, -36.1]  P(gain)=1.00  over 0.63-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d6-b0-tiny-small 0.98
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 2
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-hardhat-d6-b0-tiny-small vs x265_crf on AP_medium: +3.3% [-19.3, +27.0]  P(gain)=0.43  over 0.88-1.00; best x265_crf 1.00, x265_crf_roi-hardhat-d6-b0-tiny-small 1.00
+BD-rate x265_crf_roi-hardhat-d6-b0-tiny-small on AP_large: skipped, no such objects in gt
+BD-rate x265_crf_roi-hardhat-d6-b6-tiny-small vs x265_crf on AP_all: -61.1% [-63.4, -58.0]  P(gain)=1.00  over 0.46-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d6-b6-tiny-small 0.98
+BD-rate x265_crf_roi-hardhat-d6-b6-tiny-small vs x265_crf on AP_tiny: -62.0% [-64.1, -58.4]  P(gain)=1.00  over 0.42-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d6-b6-tiny-small 0.98
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-hardhat-d6-b6-tiny-small vs x265_crf on AP_small: -64.9% [-69.5, -58.7]  P(gain)=1.00  over 0.64-1.00; best x265_crf 1.00, x265_crf_roi-hardhat-d6-b6-tiny-small 1.00
+BD-rate x265_crf_roi-hardhat-d6-b6-tiny-small vs x265_crf on AP_coco_small: -61.8% [-63.8, -58.8]  P(gain)=1.00  over 0.45-0.97; best x265_crf 0.97, x265_crf_roi-hardhat-d6-b6-tiny-small 0.98
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-hardhat-d6-b6-tiny-small vs x265_crf on AP_medium: +10.9% [-7.0, +37.8]  P(gain)=0.19  over 0.87-1.00; best x265_crf 1.00, x265_crf_roi-hardhat-d6-b6-tiny-small 1.00
+BD-rate x265_crf_roi-hardhat-d6-b6-tiny-small on AP_large: skipped, no such objects in gt
+-> results\real\summary_hardhat_vs_x265_crf_targetframes.json
