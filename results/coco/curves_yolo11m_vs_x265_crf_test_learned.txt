@@ -1,0 +1,73 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         5.165      0.566      0.210      0.469      0.374      0.656      0.747
+cheng2020_mse/q1       0.175      0.389      0.101      0.263      0.193      0.494      0.596
+cheng2020_mse/q2       0.255      0.434      0.135      0.300      0.230      0.544      0.651
+cheng2020_mse/q3       0.370      0.478      0.174      0.315      0.259      0.562      0.709
+cheng2020_mse/q4       0.620      0.507      0.191      0.364      0.300      0.609      0.695
+cheng2020_mse/q5       0.830      0.537      0.205      0.396      0.327      0.620      0.722
+cheng2020_mse/q6       1.094      0.547      0.226      0.389      0.330      0.627      0.736
+x265_crf/crf47         0.121      0.273      0.009      0.151      0.094      0.342      0.403
+x265_crf/crf42         0.278      0.387      0.084      0.233      0.181      0.492      0.606
+x265_crf/crf37         0.546      0.481      0.133      0.297      0.246      0.555      0.685
+x265_crf/crf32         0.978      0.532      0.218      0.420      0.335      0.609      0.738
+x265_crf/crf27         1.603      0.551      0.196      0.429      0.341      0.634      0.740
+x265_crf/crf22         2.404      0.565      0.215      0.472      0.375      0.647      0.744
+x265_crf_roi-val500-d10-b10-tiny-small/crf47 0.058      0.115      0.099      0.201      0.173      0.082      0.085
+x265_crf_roi-val500-d10-b10-tiny-small/crf42 0.089      0.178      0.136      0.330      0.252      0.159      0.173
+x265_crf_roi-val500-d10-b10-tiny-small/crf37 0.180      0.340      0.147      0.392      0.307      0.389      0.402
+x265_crf_roi-val500-d10-b10-tiny-small/crf32 0.360      0.444      0.224      0.410      0.340      0.514      0.583
+x265_crf_roi-val500-d10-b10-tiny-small/crf27 0.651      0.508      0.229      0.423      0.348      0.569      0.715
+x265_crf_roi-val500-d10-b10-tiny-small/crf22 1.107      0.541      0.217      0.459      0.367      0.616      0.699
+x265_crf_roi-val500-d6-b0-tiny-small/crf47 0.132      0.305      0.066      0.232      0.172      0.383      0.387
+x265_crf_roi-val500-d6-b0-tiny-small/crf42 0.293      0.432      0.149      0.303      0.252      0.500      0.613
+x265_crf_roi-val500-d6-b0-tiny-small/crf37 0.568      0.505      0.219      0.396      0.312      0.570      0.696
+x265_crf_roi-val500-d6-b0-tiny-small/crf32 1.008      0.541      0.237      0.435      0.351      0.614      0.710
+x265_crf_roi-val500-d6-b0-tiny-small/crf27 1.642      0.552      0.227      0.460      0.361      0.643      0.711
+x265_crf_roi-val500-d6-b0-tiny-small/crf22 2.448      0.565      0.218      0.467      0.378      0.649      0.740
+x265_crf_roi-val500-d6-b6-tiny-small/crf47 0.057      0.119      0.040      0.196      0.144      0.108      0.113
+x265_crf_roi-val500-d6-b6-tiny-small/crf42 0.125      0.279      0.124      0.294      0.229      0.309      0.361
+x265_crf_roi-val500-d6-b6-tiny-small/crf37 0.275      0.449      0.187      0.423      0.338      0.486      0.594
+x265_crf_roi-val500-d6-b6-tiny-small/crf32 0.532      0.483      0.225      0.403      0.340      0.553      0.669
+x265_crf_roi-val500-d6-b6-tiny-small/crf27 0.946      0.522      0.218      0.442      0.340      0.595      0.702
+x265_crf_roi-val500-d6-b6-tiny-small/crf22 1.543      0.555      0.221      0.462      0.372      0.636      0.736
+BD-rate cheng2020_mse vs x265_crf on AP_all: -28.0% [-42.2, -15.2]  P(gain)=1.00  over 0.39-0.55; best x265_crf 0.56, cheng2020_mse 0.55
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_tiny: -44.8% [-64.0, -28.8]  P(gain)=1.00  over 0.10-0.22; best x265_crf 0.22, cheng2020_mse 0.23
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_small: -33.9% [-49.7, -22.6]  P(gain)=1.00  over 0.26-0.40; best x265_crf 0.47, cheng2020_mse 0.40
+BD-rate cheng2020_mse vs x265_crf on AP_coco_small: -32.3% [-44.0, -21.7]  P(gain)=1.00  over 0.19-0.33; best x265_crf 0.37, cheng2020_mse 0.33
+BD-rate cheng2020_mse vs x265_crf on AP_medium: -39.8% [-59.1, -23.6]  P(gain)=1.00  over 0.49-0.63; best x265_crf 0.65, cheng2020_mse 0.63
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_large: -31.6% [-49.2, +1.9]  P(gain)=0.96  over 0.60-0.74; best x265_crf 0.74, cheng2020_mse 0.74
+BD-rate x265_crf_roi-val500-d10-b10-tiny-small vs x265_crf on AP_all: -8.4% [-24.6, +4.4]  P(gain)=0.89  over 0.27-0.54; best x265_crf 0.56, x265_crf_roi-val500-d10-b10-tiny-small 0.54
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-val500-d10-b10-tiny-small vs x265_crf on AP_tiny: -76.5% [-85.1, -63.2]  P(gain)=1.00  over 0.10-0.22; best x265_crf 0.22, x265_crf_roi-val500-d10-b10-tiny-small 0.23
+BD-rate x265_crf_roi-val500-d10-b10-tiny-small vs x265_crf on AP_small: -77.9% [-84.9, -73.9]  P(gain)=1.00  over 0.20-0.46; best x265_crf 0.47, x265_crf_roi-val500-d10-b10-tiny-small 0.46
+BD-rate x265_crf_roi-val500-d10-b10-tiny-small vs x265_crf on AP_coco_small: -78.4% [-82.2, -71.3]  P(gain)=1.00  over 0.17-0.37; best x265_crf 0.37, x265_crf_roi-val500-d10-b10-tiny-small 0.37
+BD-rate x265_crf_roi-val500-d10-b10-tiny-small vs x265_crf on AP_medium: +13.6% [-0.9, +31.2]  P(gain)=0.05  over 0.34-0.62; best x265_crf 0.65, x265_crf_roi-val500-d10-b10-tiny-small 0.62
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-val500-d10-b10-tiny-small vs x265_crf on AP_large: +41.4% [+22.2, +69.0]  P(gain)=0.00  over 0.40-0.71; best x265_crf 0.74, x265_crf_roi-val500-d10-b10-tiny-small 0.71
+BD-rate x265_crf_roi-val500-d6-b0-tiny-small vs x265_crf on AP_all: -19.0% [-28.3, -6.3]  P(gain)=1.00  over 0.31-0.56; best x265_crf 0.56, x265_crf_roi-val500-d6-b0-tiny-small 0.57
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 2
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-val500-d6-b0-tiny-small vs x265_crf on AP_tiny: -50.3% [-58.3, -35.9]  P(gain)=1.00  over 0.07-0.22; best x265_crf 0.22, x265_crf_roi-val500-d6-b0-tiny-small 0.24
+BD-rate x265_crf_roi-val500-d6-b0-tiny-small vs x265_crf on AP_small: -41.1% [-51.5, -28.8]  P(gain)=1.00  over 0.23-0.47; best x265_crf 0.47, x265_crf_roi-val500-d6-b0-tiny-small 0.47
+BD-rate x265_crf_roi-val500-d6-b0-tiny-small vs x265_crf on AP_coco_small: -40.8% [-52.6, -28.9]  P(gain)=1.00  over 0.17-0.37; best x265_crf 0.37, x265_crf_roi-val500-d6-b0-tiny-small 0.38
+BD-rate x265_crf_roi-val500-d6-b0-tiny-small vs x265_crf on AP_medium: -5.9% [-13.5, +6.2]  P(gain)=0.77  over 0.38-0.65; best x265_crf 0.65, x265_crf_roi-val500-d6-b0-tiny-small 0.65
+BD-rate x265_crf_roi-val500-d6-b0-tiny-small vs x265_crf on AP_large: +12.3% [-5.6, +25.6]  P(gain)=0.16  over 0.40-0.74; best x265_crf 0.74, x265_crf_roi-val500-d6-b0-tiny-small 0.74
+BD-rate x265_crf_roi-val500-d6-b6-tiny-small vs x265_crf on AP_all: -17.3% [-29.9, -8.6]  P(gain)=1.00  over 0.27-0.55; best x265_crf 0.56, x265_crf_roi-val500-d6-b6-tiny-small 0.55
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 2
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-val500-d6-b6-tiny-small vs x265_crf on AP_tiny: -69.7% [-75.5, -57.0]  P(gain)=1.00  over 0.04-0.22; best x265_crf 0.22, x265_crf_roi-val500-d6-b6-tiny-small 0.23
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate x265_crf_roi-val500-d6-b6-tiny-small vs x265_crf on AP_small: -72.6% [-77.8, -65.8]  P(gain)=1.00  over 0.20-0.46; best x265_crf 0.47, x265_crf_roi-val500-d6-b6-tiny-small 0.46
+BD-rate x265_crf_roi-val500-d6-b6-tiny-small vs x265_crf on AP_coco_small: -69.9% [-76.2, -62.8]  P(gain)=1.00  over 0.14-0.37; best x265_crf 0.37, x265_crf_roi-val500-d6-b6-tiny-small 0.37
+BD-rate x265_crf_roi-val500-d6-b6-tiny-small vs x265_crf on AP_medium: +9.6% [-4.6, +26.3]  P(gain)=0.10  over 0.34-0.64; best x265_crf 0.65, x265_crf_roi-val500-d6-b6-tiny-small 0.64
+BD-rate x265_crf_roi-val500-d6-b6-tiny-small vs x265_crf on AP_large: +20.3% [-3.5, +39.8]  P(gain)=0.06  over 0.40-0.74; best x265_crf 0.74, x265_crf_roi-val500-d6-b6-tiny-small 0.74
+-> results\coco\summary_yolo11m_vs_x265_crf_test_learned.json

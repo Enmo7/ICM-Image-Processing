@@ -17,5 +17,7 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_fixed_points.py` | `bpp_at` / `acc_at` exact on measured points, NaN outside the range |
 | `test_quality.py` | PSNR / MS-SSIM identity, ordering, small-image guard |
 | `test_x265.py` | x265 round trip (needs `imageio-ffmpeg`), odd sizes, downscale, NAL split |
+| `test_cheng_model.py` | Padding, tensor round trip and one real coding round trip of cheng2020-attn |
+| `test_size_weighted_loss.py` | `gamma = 0` equals Ultralytics' loss; the weight's cap and unit; gradients flow |
 
 Run with `python -m pytest -q` from the project root.

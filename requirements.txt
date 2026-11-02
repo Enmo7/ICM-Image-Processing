@@ -13,3 +13,10 @@ torchvision==0.29.1+cu130
 ultralytics==8.4.189
 imageio-ffmpeg==0.7.0
 pytorch-msssim==1.0.0
+# compressai 1.2.8 declares numpy<2 but runs on the numpy above: install it last, without
+# its dependencies, so the pin stays: `pip install --no-deps compressai==1.2.8`.
+einops==0.8.2
+pandas==3.1.0
+torch-geometric==2.8.1
+tqdm==4.70.1
+xxhash==4.0.2

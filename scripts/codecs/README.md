@@ -21,7 +21,8 @@ needs codec-specific code.
 | `video_roi.py` | Regions of one chunk, from a light detector's boxes |
 | `x265_video.py` | Whole videos with motion prediction: plain anchor `x265v_crf` and ROI settings, at real stream bitrates |
 
-Planned: `compressai.py` (cheng2020-attn and friends, pretrained MSE / MS-SSIM).
+| `cheng_model.py` | cheng2020-attn: load (pre-trained or checkpoint), pad to stride 64, one real compress + decompress |
+| `cheng2020.py` | Learned codec over a manifest with the real entropy coder, on several CPU cores; resumes after a stop |
 
 Facts about x265 that shaped these scripts (measured, see the memory of 2026-10-28):
 ROI offsets are ignored in constant-QP mode; with overlapping regions the first one

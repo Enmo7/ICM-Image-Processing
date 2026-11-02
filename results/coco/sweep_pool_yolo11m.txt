@@ -1,0 +1,11 @@
+setting                                    bpp     all    tiny   small  medium   large
+cheng2020_mse_val/q1                     0.147   0.417   0.150   0.313   0.449   0.653
+cheng2020_mse_val/q2                     0.216   0.438   0.195   0.336   0.473   0.705
+cheng2020_mse_val/q3                     0.317   0.470   0.190   0.366   0.514   0.720
+cheng2020_pool_q3_g10_lt0.2_m1.0/q3      0.323   0.489   0.187   0.377   0.546   0.740
+cheng2020_pool_q3_g10_lt0.2_m0.25/q3     0.258   0.465   0.208   0.358   0.490   0.747
+model                                          train     val
+original                                       4.753   4.768
+mse                                            5.123   5.133
+runs/finetune/pool_q3_g10_lt0.2_m1.0/best.pth   5.085   5.065
+runs/finetune/pool_q3_g10_lt0.2_m0.25/best.pth   4.931   5.124

@@ -1,0 +1,5 @@
+setting                                    bpp     all    tiny   small  medium   large
+cheng2020_mse_val/q3                     0.317   0.470   0.190   0.366   0.514   0.720
+cheng2020_sweep_q3_g10_lt0.05/q3         0.307   0.479   0.203   0.357   0.509   0.717
+cheng2020_sweep_q3_g10_lt0.2/q3          0.301   0.470   0.235   0.348   0.494   0.754
+cheng2020_sweep_q3_g10_lt0.5/q3          0.305   0.448   0.177   0.341   0.477   0.733
