@@ -6,6 +6,310 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-02 — Second detector: YOLO26m on the same decoded COCO images
+
+No image was re-encoded: `scripts/coco/run_yolo26m.sh` runs YOLO26m (`weights/yolo26m.pt`,
+input 640) over the decoded images of every codec, so both detectors judge the same
+pixels and only the judge changes. Reference AP here is YOLO26m's own.
+
+### Detectors on uncompressed COCO val500 (`scripts/coco/detector_table.py`)
+
+| Detector | Input | all | tiny | small | coco_small | medium | large |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| yolo11s | 640 | 0.468 | 0.182 | 0.362 | 0.286 | 0.538 | 0.666 |
+| yolo11s | 1280 | 0.411 | 0.289 | 0.421 | 0.361 | 0.524 | 0.458 |
+| yolo26s | 640 | 0.502 | 0.225 | 0.390 | 0.311 | 0.561 | 0.712 |
+| yolo26s | 1280 | 0.391 | 0.304 | 0.436 | 0.379 | 0.541 | 0.352 |
+| yolo11m | 640 | 0.521 | 0.247 | 0.427 | 0.338 | 0.601 | 0.722 |
+| yolo11m | 1280 | 0.436 | 0.343 | 0.458 | 0.402 | 0.562 | 0.477 |
+| yolo26m | 640 | 0.538 | 0.265 | 0.433 | 0.353 | 0.595 | 0.735 |
+| yolo26m | 1280 | 0.382 | 0.359 | 0.462 | 0.408 | 0.551 | 0.325 |
+
+One measurement of each, no intervals. COCO objects are scored at the original size, so
+1280 helps tiny objects and hurts large ones for every model.
+
+### YOLO26m minus YOLO11m at input 640 (`scripts/coco/detector_difference.py`)
+
+| Bin | a | b | b - a | 95% CI | P(b better) |
+| --- | --- | --- | --- | --- | --- |
+| all | 0.521 | 0.538 | +0.017 | [+0.002, +0.029] | 0.99 |
+| tiny | 0.247 | 0.265 | +0.018 | [-0.017, +0.062] | 0.90 |
+| small | 0.427 | 0.433 | +0.007 | [-0.021, +0.030] | 0.73 |
+| coco_small | 0.338 | 0.353 | +0.015 | [-0.010, +0.037] | 0.90 |
+| medium | 0.601 | 0.595 | -0.006 | [-0.023, +0.023] | 0.48 |
+| large | 0.722 | 0.735 | +0.013 | [-0.007, +0.042] | 0.88 |
+
+### Oracle ROI judged by YOLO26m, all 500 images
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-val500-d10-b10-tiny-small | all | -11.1% | [-17.0, -1.4] | 0.26-0.51 | 0.53 / 0.51 |
+| x265_crf_roi-val500-d10-b10-tiny-small | tiny | -68.5% | [-76.8, -60.7] | 0.11-0.26 | 0.27 / 0.26 |
+| x265_crf_roi-val500-d10-b10-tiny-small | small | -80.9% | [-83.8, -75.0] | 0.22-0.43 | 0.43 / 0.43 |
+| x265_crf_roi-val500-d10-b10-tiny-small | medium | +16.3% | [+4.0, +28.4] | 0.28-0.54 | 0.58 / 0.54 |
+| x265_crf_roi-val500-d10-b10-tiny-small | large | +25.0% | [+15.9, +48.4] | 0.44-0.72 | 0.74 / 0.72 |
+| x265_crf_roi-val500-d6-b0-tiny-small | all | -12.8% | [-16.6, -7.1] | 0.31-0.53 | 0.53 / 0.54 |
+| x265_crf_roi-val500-d6-b0-tiny-small | tiny | -34.5% | [-52.4, -25.6] | 0.13-0.27 | 0.27 / 0.27 |
+| x265_crf_roi-val500-d6-b0-tiny-small | small | -39.6% | [-48.7, -32.4] | 0.27-0.43 | 0.43 / 0.43 |
+| x265_crf_roi-val500-d6-b0-tiny-small | medium | -5.2% | [-8.0, +4.2] | 0.30-0.58 | 0.58 / 0.59 |
+| x265_crf_roi-val500-d6-b0-tiny-small | large | +5.8% | [-2.2, +11.7] | 0.45-0.74 | 0.74 / 0.74 |
+| x265_crf_roi-val500-d6-b6-tiny-small | all | -13.2% | [-18.4, -5.3] | 0.26-0.53 | 0.53 / 0.53 |
+| x265_crf_roi-val500-d6-b6-tiny-small | tiny | -48.2% | [-63.0, -39.7] | 0.08-0.27 | 0.27 / 0.27 |
+| x265_crf_roi-val500-d6-b6-tiny-small | small | -67.8% | [-72.6, -59.5] | 0.20-0.43 | 0.43 / 0.43 |
+| x265_crf_roi-val500-d6-b6-tiny-small | medium | +2.1% | [-5.3, +15.6] | 0.28-0.57 | 0.58 / 0.57 |
+| x265_crf_roi-val500-d6-b6-tiny-small | large | +10.5% | [+1.5, +29.2] | 0.44-0.73 | 0.74 / 0.73 | 
+
+| Codec | bpp for 90% ref AP, tiny | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, large | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf | 0.853 | 0.843 | 0.816 | 0.348 | 0.665 |
+| x265_crf_roi-val500-d10-b10-tiny-small | 0.211 | 0.118 | 0.916 | 0.426 | 0.554 |
+| x265_crf_roi-val500-d6-b0-tiny-small | 0.567 | 0.536 | 0.886 | 0.379 | 0.553 |
+| x265_crf_roi-val500-d6-b6-tiny-small | 0.381 | 0.252 | 0.879 | 0.376 | 0.552 |
+
+### Oracle ROI judged by YOLO26m, test split (100 images)
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-val500-d10-b10-tiny-small | all | -10.9% | [-26.5, +10.7] | 0.27-0.57 | 0.58 / 0.57 |
+| x265_crf_roi-val500-d10-b10-tiny-small | tiny | -82.5% | [-91.4, -51.0] | 0.13-0.22 | 0.22 / 0.24 |
+| x265_crf_roi-val500-d10-b10-tiny-small | small | -80.6% | [-85.5, -74.0] | 0.22-0.43 | 0.43 / 0.43 |
+| x265_crf_roi-val500-d10-b10-tiny-small | medium | -1.0% | [-16.6, +21.7] | 0.32-0.65 | 0.66 / 0.65 |
+| x265_crf_roi-val500-d10-b10-tiny-small | large | +52.1% | [+22.0, +78.5] | 0.40-0.75 | 0.78 / 0.75 |
+| x265_crf_roi-val500-d6-b0-tiny-small | all | -20.3% | [-23.9, -3.3] | 0.30-0.58 | 0.58 / 0.58 |
+| x265_crf_roi-val500-d6-b0-tiny-small | tiny | -73.6% | [-78.4, -17.1] | 0.15-0.21 | 0.22 / 0.21 |
+| x265_crf_roi-val500-d6-b0-tiny-small | small | -42.0% | [-51.1, -25.0] | 0.25-0.42 | 0.43 / 0.42 |
+| x265_crf_roi-val500-d6-b0-tiny-small | medium | -8.2% | [-14.6, +3.9] | 0.34-0.66 | 0.66 / 0.68 |
+| x265_crf_roi-val500-d6-b0-tiny-small | large | +9.6% | [-8.6, +28.4] | 0.41-0.78 | 0.78 / 0.78 |
+| x265_crf_roi-val500-d6-b6-tiny-small | all | -18.9% | [-29.9, -5.7] | 0.27-0.57 | 0.58 / 0.57 |
+| x265_crf_roi-val500-d6-b6-tiny-small | tiny | -71.0% | [-79.0, -37.3] | 0.07-0.22 | 0.22 / 0.23 |
+| x265_crf_roi-val500-d6-b6-tiny-small | small | -65.9% | [-74.5, -56.4] | 0.19-0.43 | 0.43 / 0.44 |
+| x265_crf_roi-val500-d6-b6-tiny-small | medium | -6.4% | [-14.0, +9.7] | 0.32-0.65 | 0.66 / 0.65 |
+| x265_crf_roi-val500-d6-b6-tiny-small | large | +26.7% | [+0.4, +52.9] | 0.40-0.75 | 0.78 / 0.75 | 
+
+| Codec | bpp for 90% ref AP, tiny | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, large | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf | 0.755 | 0.890 | 0.955 | 0.288 | 0.772 |
+| x265_crf_roi-val500-d10-b10-tiny-small | 0.130 | 0.165 | 0.629 | 0.485 | 0.524 |
+| x265_crf_roi-val500-d6-b0-tiny-small | 0.209 | 0.445 | 0.726 | 0.349 | 0.487 |
+| x265_crf_roi-val500-d6-b6-tiny-small | 0.159 | 0.274 | 0.715 | 0.385 | 0.515 |
+
+### Oracle ROI judged by YOLO26m, the 265 images holding a tiny or small object
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-val500-d10-b10-tiny-small | all | -11.7% | [-22.6, -5.6] | 0.22-0.47 | 0.49 / 0.47 |
+| x265_crf_roi-val500-d10-b10-tiny-small | tiny | -61.1% | [-71.9, -51.0] | 0.11-0.26 | 0.27 / 0.26 |
+| x265_crf_roi-val500-d10-b10-tiny-small | small | -73.5% | [-77.5, -67.3] | 0.22-0.44 | 0.45 / 0.44 |
+| x265_crf_roi-val500-d10-b10-tiny-small | medium | +28.4% | [+11.5, +44.1] | 0.27-0.53 | 0.55 / 0.53 |
+| x265_crf_roi-val500-d10-b10-tiny-small | large | +43.5% | [+25.4, +66.3] | 0.45-0.70 | 0.72 / 0.70 |
+| x265_crf_roi-val500-d6-b0-tiny-small | all | -16.6% | [-22.8, -10.7] | 0.29-0.49 | 0.49 / 0.49 |
+| x265_crf_roi-val500-d6-b0-tiny-small | tiny | -31.8% | [-48.5, -24.6] | 0.13-0.27 | 0.27 / 0.28 |
+| x265_crf_roi-val500-d6-b0-tiny-small | small | -34.6% | [-45.2, -28.1] | 0.27-0.44 | 0.45 / 0.44 |
+| x265_crf_roi-val500-d6-b0-tiny-small | medium | -1.5% | [-9.1, +8.8] | 0.31-0.55 | 0.55 / 0.57 |
+| x265_crf_roi-val500-d6-b0-tiny-small | large | +14.4% | [-5.8, +31.4] | 0.50-0.72 | 0.72 / 0.72 |
+| x265_crf_roi-val500-d6-b6-tiny-small | all | -16.6% | [-28.6, -10.3] | 0.22-0.49 | 0.49 / 0.49 |
+| x265_crf_roi-val500-d6-b6-tiny-small | tiny | -42.8% | [-58.7, -37.3] | 0.08-0.27 | 0.27 / 0.27 |
+| x265_crf_roi-val500-d6-b6-tiny-small | small | -61.1% | [-67.1, -53.4] | 0.20-0.44 | 0.45 / 0.44 |
+| x265_crf_roi-val500-d6-b6-tiny-small | medium | +11.2% | [+0.9, +23.0] | 0.27-0.55 | 0.55 / 0.55 |
+| x265_crf_roi-val500-d6-b6-tiny-small | large | +19.9% | [+6.2, +39.3] | 0.45-0.71 | 0.72 / 0.71 | 
+
+| Codec | bpp for 90% ref AP, tiny | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, large | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf | 0.951 | 0.890 | 0.886 | 0.289 | 0.816 |
+| x265_crf_roi-val500-d10-b10-tiny-small | 0.281 | 0.177 | 0.968 | 0.355 | 0.733 |
+| x265_crf_roi-val500-d6-b0-tiny-small | 0.663 | 0.626 | 0.980 | 0.351 | 0.675 |
+| x265_crf_roi-val500-d6-b6-tiny-small | 0.479 | 0.371 | 0.917 | 0.333 | 0.729 |
+
+### Baselines judged by YOLO26m (`fixed_points.py`)
+
+```
+target = 90% of reference AP: all 0.484, tiny 0.238, small 0.390, medium 0.536, large 0.661
+
+bpp@90%
+codec                            all    tiny   small  medium   large
+jpeg                           1.079   2.160   1.346   1.043   0.817
+jpeg_444                       1.208   2.471   1.801   1.197   1.035
+jpeg_s25-lanczos-uplanczos     never   never   never   never   never
+jpeg_s50-lanczos-uplanczos     never   never   never   never   0.588
+jpeg_s75-lanczos-uplanczos     1.090   never   1.295   0.841   0.568
+x265                           0.696   1.224   0.725   0.806   0.422
+x265_444                       0.697   1.020   0.850   0.669   0.491
+x265_crf                       0.665   0.853   0.843   0.816   0.348
+x265_s50-lanczos-uplanczos     never   never   never   never   0.350
+
+AP@0.30 bpp
+codec                            all    tiny   small  medium   large
+jpeg                           0.094   0.018   0.059   0.120   0.166
+jpeg_444                           -       -       -       -       -
+jpeg_s25-lanczos-uplanczos         -       -       -       -       -
+jpeg_s50-lanczos-uplanczos     0.325   0.041   0.178   0.362   0.570
+jpeg_s75-lanczos-uplanczos     0.264   0.041   0.148   0.315   0.436
+x265                           0.412   0.173   0.294   0.450   0.629
+x265_444                       0.399   0.158   0.273   0.435   0.608
+x265_crf                       0.421   0.180   0.299   0.452   0.642
+x265_s50-lanczos-uplanczos     0.399   0.080   0.235   0.446   0.645
+```
+
+Full BD-rate table: `results/coco/curves_yolo26m.txt`.
+
+### What this says
+
+1. **YOLO26m is slightly better overall, and its small-object advantage is not shown.**
+   AP_all rises by 0.017 and that interval excludes zero. The intervals for tiny and
+   small include zero. Claims about small objects in the model's release notes are not
+   confirmed by this subset.
+2. **The oracle gain holds with a second judge.** The gate of 10% on AP_tiny passes on
+   every setting and study. The gain does not depend on one detector.
+3. **Tiny gains look lower with YOLO26m on all images and on the target images** (for
+   `d6-b6` on all images, -48.2% against -65.6%), with overlapping intervals. Small
+   gains are nearly the same. Test-split tiny intervals are very wide, as low as -17.1.
+4. **Decision: YOLO11m stays the frozen detector of the proposal, YOLO26m is the
+   second-detector check.** The difference is small, a switch would bring no measured
+   small-object benefit, and the proposal's numbers rest on YOLO11m. This is cheap to
+   reverse, since all the YOLO26m tables exist.
+
+## 2026-11-02 — Site videos: predicted boxes, frame by frame and as a real video stream
+
+Boxes come from a light detector at the encoder, never from the labels, and the judge is
+a different model: the frozen detector scores the decoded frames against pseudo-labels.
+All 363 evaluated frames are used, not only target frames. These results stay with the
+team until the instructor gives an opinion; they are not the course protocol.
+
+- **Frame by frame:** x265 intra, boxes from YOLO11s on the same frame.
+- **Video:** `x265_video.py`, closed one-second chunks with motion prediction, boxes from
+  YOLO26s on the first frame of the chunk, half a GOP old at the evaluated frame. A
+  sampled frame is charged its share of its whole chunk.
+
+### Persons as video (frozen YOLO11m, pseudo-labels)
+
+| Codec | Bin | BD-rate vs x265v_crf | 95% CI | AP range used | Best AP x265v_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | all | -42.7% | [-47.3, -35.7] | 0.72-0.93 | 0.93 / 0.95 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | small | -52.4% | [-57.4, -45.0] | 0.69-0.91 | 0.91 / 0.95 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | medium | -47.9% | [-51.8, -42.9] | 0.67-0.92 | 0.92 / 0.95 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | large | -4.7% | [-14.9, +7.8] | 0.83-0.97 | 0.97 / 0.98 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | all | -54.9% | [-62.5, -44.8] | 0.61-0.93 | 0.93 / 0.94 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | small | -69.5% | [-73.3, -63.3] | 0.66-0.91 | 0.91 / 0.94 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | medium | -64.7% | [-69.6, -58.0] | 0.65-0.92 | 0.92 / 0.93 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | large | -1.8% | [-11.3, +15.1] | 0.81-0.96 | 0.97 / 0.96 | 
+
+| Codec | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, large | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- |
+| x265v_crf | 0.130 | 0.109 | 0.018 | 0.091 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | 0.073 | 0.068 | 0.018 | 0.057 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | 0.039 | 0.042 | 0.021 | 0.035 |
+
+### Helmets as video (hardhat class of `coverall.pt`, pseudo-labels)
+
+| Codec | Bin | BD-rate vs x265v_crf | 95% CI | AP range used | Best AP x265v_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | all | -30.2% | [-36.0, -21.6] | 0.62-0.91 | 0.91 / 0.95 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | tiny | -40.3% | [-45.0, -35.0] | 0.54-0.86 | 0.86 / 0.92 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | small | +0.4% | [-22.5, +21.7] | 0.55-0.96 | 0.96 / 0.96 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | medium | +12.7% | [+5.8, +30.3] | 0.81-0.99 | 0.99 / 0.99 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | all | -33.1% | [-43.9, -18.1] | 0.53-0.90 | 0.91 / 0.90 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | tiny | -50.8% | [-58.2, -42.9] | 0.43-0.86 | 0.86 / 0.86 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | small | +11.6% | [-17.0, +45.1] | 0.53-0.92 | 0.96 / 0.92 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | medium | +31.3% | [+18.1, +51.2] | 0.81-0.97 | 0.99 / 0.97 | 
+
+| Codec | bpp for 90% ref AP, tiny | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- |
+| x265v_crf | never | 0.059 | 0.016 | 0.117 |
+| x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium | 0.143 | 0.054 | 0.018 | 0.098 |
+| x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium | never | 0.058 | 0.021 | 0.073 |
+
+### Persons frame by frame
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | all | -68.4% | [-76.5, -55.7] | 0.59-0.97 | 0.97 / 0.97 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | small | -84.9% | [-86.7, -80.9] | 0.72-0.96 | 0.96 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | medium | -81.3% | [-84.0, -77.0] | 0.73-0.98 | 0.98 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | large | +7.9% | [-4.4, +19.6] | 0.71-0.97 | 0.99 / 0.97 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | all | -39.8% | [-44.2, -33.0] | 0.68-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | small | -44.6% | [-47.9, -38.9] | 0.64-0.96 | 0.96 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | medium | -44.6% | [-49.0, -39.6] | 0.69-0.98 | 0.98 / 0.99 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | large | -2.8% | [-10.8, +2.1] | 0.73-0.99 | 0.99 / 0.99 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | all | -60.2% | [-66.0, -51.6] | 0.52-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | small | -71.3% | [-74.6, -66.6] | 0.62-0.96 | 0.96 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | medium | -69.3% | [-72.2, -65.3] | 0.64-0.98 | 0.98 / 0.99 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | large | -1.5% | [-10.9, +9.0] | 0.71-0.98 | 0.99 / 0.98 | 
+
+| Codec | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, large | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- |
+| x265_crf | 0.907 | 0.680 | 0.236 | 0.610 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | 0.164 | 0.143 | 0.254 | 0.188 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | 0.558 | 0.385 | 0.226 | 0.394 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | 0.344 | 0.239 | 0.227 | 0.265 |
+
+### Helmets frame by frame
+
+| Codec | Bin | BD-rate vs x265_crf | 95% CI | AP range used | Best AP x265_crf / codec |
+| --- | --- | --- | --- | --- | --- |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | all | -57.4% | [-68.6, -43.4] | 0.55-0.98 | 0.98 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | tiny | -77.0% | [-79.6, -73.7] | 0.61-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | small | -17.1% | [-45.1, -2.4] | 0.64-0.98 | 1.00 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | medium | +22.1% | [+12.0, +33.9] | 0.84-0.99 | 1.00 / 0.99 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | all | -32.5% | [-36.4, -27.9] | 0.69-0.98 | 0.98 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | tiny | -39.1% | [-42.2, -36.1] | 0.62-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | small | -13.1% | [-25.1, -1.3] | 0.70-1.00 | 1.00 / 1.00 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | medium | +1.7% | [-2.8, +5.1] | 0.84-1.00 | 1.00 / 1.00 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | all | -50.0% | [-57.7, -40.5] | 0.55-0.98 | 0.98 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | tiny | -63.8% | [-66.3, -60.8] | 0.55-0.97 | 0.97 / 0.98 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | small | -25.3% | [-44.5, -9.2] | 0.64-0.99 | 1.00 / 0.99 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | medium | +11.8% | [+0.7, +18.0] | 0.84-1.00 | 1.00 / 1.00 | 
+
+| Codec | bpp for 90% ref AP, tiny | bpp for 90% ref AP, small | bpp for 90% ref AP, medium | bpp for 90% ref AP, all |
+| --- | --- | --- | --- | --- |
+| x265_crf | 0.784 | 0.367 | 0.165 | 0.541 |
+| x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium | 0.201 | 0.268 | 0.195 | 0.226 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium | 0.506 | 0.324 | 0.169 | 0.388 |
+| x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium | 0.325 | 0.266 | 0.166 | 0.278 |
+
+### How many labelled objects lie inside a protected box (`scripts/real/box_coverage.py`)
+
+Persons:
+
+| Object size | Objects | In a chunk box | In a same-frame box |
+| --- | --- | --- | --- |
+| large | 192 | 8.9% | 3.1% |
+| medium | 408 | 91.9% | 96.1% |
+| small | 207 | 98.6% | 98.1% |
+
+Helmets:
+
+| Object size | Objects | In a chunk box | In a same-frame box |
+| --- | --- | --- | --- |
+| medium | 112 | 2.7% | 0.9% |
+| small | 38 | 21.1% | 26.3% |
+| tiny | 318 | 90.3% | 95.6% |
+
+### What this says
+
+1. **Predicted boxes keep most of the oracle's gain on the site videos.** As video,
+   persons save 42.7% (`d6-b0`) to 54.9% (`d6-b6`) on AP_all, and all intervals exclude
+   zero. Reaching 90% of the reference AP_all costs 0.035 bpp with `d6-b6` against
+   0.091 bpp plain.
+2. **Video rates are real rates.** These runs sit at 0.004-0.16 bpp, around the source
+   clips' own rate of about 0.08 bpp, unlike the intra study at 0.04-1.5 bpp.
+3. **Helmets gain only where the protected boxes reach them.** Tiny helmets save
+   40.3-50.8% as video, and 90.3% of them lie in a box. Small and medium helmets get no
+   gain or lose (+12.7% to +31.3% on medium), and only 21.1% and 2.7% lie in a box. They
+   are helmets of near workers, whose large person boxes the encoder leaves out.
+4. **Large persons are not measurably hurt.** Every large-person interval, in the video
+   and frame studies, includes zero.
+
+### Limits
+
+- The labels are pseudo-labels from the frozen detector on source clips that WhatsApp
+  had already compressed, so AP measures agreement with those frames, not true presence.
+- The helmet model is weak: 126 of 363 frames have no confident helmet. Small helmets
+  number 38, medium 112, so those bins are noisy.
+- Seven clips only; the bootstrap resamples 10-second groups and cannot show how a new
+  site behaves. Seven of the 363 frames are intra frames (frame 0 of each clip).
+- Encoder speed was not measured as a live system: each chunk is one x265 run and the
+  detector's own time is excluded. x265 has no GPU path here.
+
 ## 2026-11-01 — Phase C: oracle ROI, the ceiling of a size-aware bit allocation
 
 Method: x265 intra in CRF mode (AQ on, `addroi` is ignored at constant QP). Every
