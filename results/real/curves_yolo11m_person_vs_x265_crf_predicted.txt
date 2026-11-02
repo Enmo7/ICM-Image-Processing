@@ -1,0 +1,45 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none        12.156      1.000       n/a       1.000      1.000      1.000      1.000
+x265_crf/crf47         0.103      0.469       n/a       0.365      0.358      0.398      0.709
+x265_crf/crf42         0.209      0.705       n/a       0.616      0.615      0.648      0.888
+x265_crf/crf37         0.386      0.840       n/a       0.757      0.756      0.829      0.936
+x265_crf/crf32         0.658      0.907       n/a       0.870      0.869      0.897      0.965
+x265_crf/crf27         1.007      0.942       n/a       0.910      0.910      0.937      0.979
+x265_crf/crf22         1.469      0.973       n/a       0.959      0.959      0.975      0.989
+x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium/crf47 0.043      0.586       n/a       0.717      0.716      0.733      0.132
+x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium/crf42 0.063      0.698       n/a       0.821      0.821      0.833      0.278
+x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium/crf37 0.128      0.850       n/a       0.877      0.877      0.891      0.763
+x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium/crf32 0.242      0.924       n/a       0.933      0.933      0.944      0.894
+x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium/crf27 0.429      0.954       n/a       0.960      0.959      0.965      0.949
+x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium/crf22 0.713      0.971       n/a       0.984      0.984      0.976      0.967
+x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium/crf47 0.108      0.684       n/a       0.642      0.638      0.685      0.729
+x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium/crf42 0.215      0.828       n/a       0.773      0.772      0.821      0.895
+x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium/crf37 0.395      0.900       n/a       0.858      0.857      0.903      0.944
+x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium/crf32 0.669      0.942       n/a       0.920      0.920      0.947      0.963
+x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium/crf27 1.022      0.973       n/a       0.963      0.963      0.973      0.984
+x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium/crf22 1.488      0.985       n/a       0.985      0.985      0.987      0.989
+x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium/crf47 0.046      0.524       n/a       0.620      0.619      0.636      0.186
+x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium/crf42 0.099      0.757       n/a       0.761      0.761      0.793      0.689
+x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium/crf37 0.198      0.871       n/a       0.843      0.843      0.884      0.884
+x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium/crf32 0.364      0.925       n/a       0.906      0.906      0.930      0.940
+x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium/crf27 0.625      0.960       n/a       0.966      0.966      0.962      0.966
+x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium/crf22 0.962      0.982       n/a       0.981      0.981      0.988      0.984
+BD-rate x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium vs x265_crf on AP_all: -68.4% [-76.5, -55.7]  P(gain)=1.00  over 0.59-0.97; best x265_crf 0.97, x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium 0.97
+BD-rate x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium on AP_tiny: skipped, no such objects in gt
+BD-rate x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium vs x265_crf on AP_small: -84.9% [-86.7, -80.9]  P(gain)=1.00  over 0.72-0.96; best x265_crf 0.96, x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium vs x265_crf on AP_coco_small: -84.9% [-86.7, -80.9]  P(gain)=1.00  over 0.72-0.96; best x265_crf 0.96, x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium vs x265_crf on AP_medium: -81.3% [-84.0, -77.0]  P(gain)=1.00  over 0.73-0.98; best x265_crf 0.98, x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium vs x265_crf on AP_large: +7.9% [-4.4, +19.6]  P(gain)=0.12  over 0.71-0.97; best x265_crf 0.99, x265_crf_roi-boxes_yolo11s_640-d10-b10-tiny-small-medium 0.97
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium vs x265_crf on AP_all: -39.8% [-44.2, -33.0]  P(gain)=1.00  over 0.68-0.97; best x265_crf 0.97, x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium on AP_tiny: skipped, no such objects in gt
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium vs x265_crf on AP_small: -44.6% [-47.9, -38.9]  P(gain)=1.00  over 0.64-0.96; best x265_crf 0.96, x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium vs x265_crf on AP_coco_small: -44.6% [-47.8, -38.7]  P(gain)=1.00  over 0.64-0.96; best x265_crf 0.96, x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium vs x265_crf on AP_medium: -44.6% [-49.0, -39.6]  P(gain)=1.00  over 0.69-0.98; best x265_crf 0.98, x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium 0.99
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium vs x265_crf on AP_large: -2.8% [-10.8, +2.1]  P(gain)=0.84  over 0.73-0.99; best x265_crf 0.99, x265_crf_roi-boxes_yolo11s_640-d6-b0-tiny-small-medium 0.99
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium vs x265_crf on AP_all: -60.2% [-66.0, -51.6]  P(gain)=1.00  over 0.52-0.97; best x265_crf 0.97, x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium on AP_tiny: skipped, no such objects in gt
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium vs x265_crf on AP_small: -71.3% [-74.6, -66.6]  P(gain)=1.00  over 0.62-0.96; best x265_crf 0.96, x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium vs x265_crf on AP_coco_small: -71.4% [-74.7, -67.0]  P(gain)=1.00  over 0.62-0.96; best x265_crf 0.96, x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium 0.98
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium vs x265_crf on AP_medium: -69.3% [-72.2, -65.3]  P(gain)=1.00  over 0.64-0.98; best x265_crf 0.98, x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium 0.99
+BD-rate x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium vs x265_crf on AP_large: -1.5% [-10.9, +9.0]  P(gain)=0.57  over 0.71-0.98; best x265_crf 0.99, x265_crf_roi-boxes_yolo11s_640-d6-b6-tiny-small-medium 0.98
+-> results\real\summary_yolo11m_person_vs_x265_crf_predicted.json

@@ -1,0 +1,33 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none        12.156      1.000      1.000      1.000      1.000      1.000       n/a 
+x265v_crf/crf42        0.007      0.527      0.387      0.535      0.407      0.808       n/a 
+x265v_crf/crf38        0.013      0.642      0.521      0.686      0.542      0.877       n/a 
+x265v_crf/crf34        0.024      0.744      0.641      0.793      0.662      0.936       n/a 
+x265v_crf/crf30        0.046      0.818      0.743      0.876      0.759      0.964       n/a 
+x265v_crf/crf26        0.085      0.875      0.817      0.930      0.833      0.982       n/a 
+x265v_crf/crf22        0.150      0.911      0.864      0.957      0.877      0.993       n/a 
+x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium/crf42 0.008      0.622      0.544      0.551      0.540      0.809       n/a 
+x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium/crf38 0.014      0.719      0.648      0.709      0.650      0.876       n/a 
+x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium/crf34 0.026      0.798      0.735      0.774      0.741      0.933       n/a 
+x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium/crf30 0.049      0.861      0.809      0.890      0.819      0.959       n/a 
+x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium/crf26 0.090      0.893      0.845      0.944      0.859      0.980       n/a 
+x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium/crf22 0.157      0.946      0.916      0.963      0.923      0.994       n/a 
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium/crf42 0.004      0.443      0.434      0.315      0.419      0.505       n/a 
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium/crf38 0.007      0.601      0.562      0.448      0.540      0.740       n/a 
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium/crf34 0.013      0.700      0.640      0.648      0.637      0.836       n/a 
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium/crf30 0.023      0.791      0.740      0.781      0.743      0.910       n/a 
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium/crf26 0.042      0.864      0.819      0.865      0.826      0.959       n/a 
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium/crf22 0.077      0.901      0.860      0.919      0.867      0.973       n/a 
+BD-rate x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium vs x265v_crf on AP_all: -30.2% [-36.0, -21.6]  P(gain)=1.00  over 0.62-0.91; best x265v_crf 0.91, x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium 0.95
+BD-rate x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium vs x265v_crf on AP_tiny: -40.3% [-45.0, -35.0]  P(gain)=1.00  over 0.54-0.86; best x265v_crf 0.86, x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium 0.92
+BD-rate x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium vs x265v_crf on AP_small: +0.4% [-22.5, +21.7]  P(gain)=0.42  over 0.55-0.96; best x265v_crf 0.96, x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium 0.96
+BD-rate x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium vs x265v_crf on AP_coco_small: -35.4% [-40.3, -27.7]  P(gain)=1.00  over 0.54-0.88; best x265v_crf 0.88, x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium 0.92
+BD-rate x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium vs x265v_crf on AP_medium: +12.7% [+5.8, +30.3]  P(gain)=0.00  over 0.81-0.99; best x265v_crf 0.99, x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium 0.99
+BD-rate x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium on AP_large: skipped, no such objects in gt
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium vs x265v_crf on AP_all: -33.1% [-43.9, -18.1]  P(gain)=1.00  over 0.53-0.90; best x265v_crf 0.91, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium 0.90
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium vs x265v_crf on AP_tiny: -50.8% [-58.2, -42.9]  P(gain)=1.00  over 0.43-0.86; best x265v_crf 0.86, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium 0.86
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium vs x265v_crf on AP_small: +11.6% [-17.0, +45.1]  P(gain)=0.17  over 0.53-0.92; best x265v_crf 0.96, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium 0.92
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium vs x265v_crf on AP_coco_small: -43.2% [-51.2, -30.0]  P(gain)=1.00  over 0.42-0.87; best x265v_crf 0.88, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium 0.87
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium vs x265v_crf on AP_medium: +31.3% [+18.1, +51.2]  P(gain)=0.00  over 0.81-0.97; best x265v_crf 0.99, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium 0.97
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium on AP_large: skipped, no such objects in gt
+-> results\real\summary_hardhat_vs_x265v_crf_predicted.json

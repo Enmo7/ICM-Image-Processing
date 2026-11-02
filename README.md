@@ -53,7 +53,7 @@ each codec's best accuracy so a saturating codec cannot hide behind a low-rate "
 | B | Baselines that reviewers expect: x265 4:2:0 / 4:4:4, Lanczos downscale 0.75/0.5/0.25, PSNR/MS-SSIM, timing, bpp at 90% AP | done |
 | C | Oracle ROI (x265 `addroi` from the true boxes): the ceiling of any size-aware method | done, gate passed on COCO |
 | D / E | COCO val2017 subset as the official protocol; 100 human-labelled site frames | COCO done; site frames open |
-| F | Freeze the detector (COCO: YOLO11m / YOLO26s pretrained; VisDrone: fine-tune at 1280) | |
+| F | Freeze the detector (COCO: YOLO11m pretrained; YOLO26m as second-detector check; VisDrone: fine-tune at 1280) | COCO done, awaiting instructor's approval |
 | G | Learned baseline: CompressAI cheng2020-attn; Iino-style auxiliary loss | |
 | H | Contribution: size-weighted task loss, ablations over loss weights | |
 | I | Report (LaTeX, mandatory Limitations), demo, repo release | |
@@ -62,7 +62,9 @@ each codec's best accuracy so a saturating codec cannot hide behind a low-rate "
 
 Code scaffolding, comments and documentation in this repository were written with the
 help of an LLM (Claude) and reviewed by the authors. All reported numbers come from
-running the scripts in this repository; none were produced or edited by an LLM.
+running the scripts in this repository, and tables are printed by those scripts. The
+runs so far were launched by the LLM agent on the authors' machine; the authors re-run
+and verify every reported number before submission.
 
 ## Code rules
 

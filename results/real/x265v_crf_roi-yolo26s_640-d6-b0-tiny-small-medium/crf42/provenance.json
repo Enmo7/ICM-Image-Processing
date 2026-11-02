@@ -1,0 +1,69 @@
+{
+ "date": "2026-11-01T16:29:05+00:00",
+ "command": [
+  "scripts/codecs/x265_video.py",
+  "--manifest",
+  "data/real/manifest.json",
+  "--results",
+  "results/real",
+  "--crfs",
+  "22",
+  "26",
+  "30",
+  "34",
+  "38",
+  "42",
+  "--chunks",
+  "data/real/chunks/manifest.json",
+  "--boxes",
+  "data/real/chunks/boxes_yolo26s_640.json",
+  "--rois",
+  "6:0",
+  "6:6"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "git": {
+  "commit": "8f298c9f6a0c4afa1419601281f941ae4f8ad44e",
+  "dirty": true
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": null
+ },
+ "settings": {
+  "codec": "x265v_crf_roi-yolo26s_640-d6-b0-tiny-small-medium",
+  "gop": 30,
+  "manifest": "data/real/manifest.json",
+  "results": "results/real",
+  "chunks": "data/real/chunks/manifest.json",
+  "boxes": "data/real/chunks/boxes_yolo26s_640.json",
+  "crfs": [
+   22,
+   26,
+   30,
+   34,
+   38,
+   42
+  ],
+  "rois": [
+   "6:0",
+   "6:6"
+  ],
+  "bins": [
+   "tiny",
+   "small",
+   "medium"
+  ],
+  "margin": 8.0,
+  "preset": "medium",
+  "source": null
+ },
+ "hashes": {}
+}

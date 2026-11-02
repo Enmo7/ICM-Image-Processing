@@ -1,0 +1,5 @@
+| Object size | Objects | In a chunk box | In a same-frame box |
+| --- | --- | --- | --- |
+| medium | 112 | 2.7% | 0.9% |
+| small | 38 | 21.1% | 26.3% |
+| tiny | 318 | 90.3% | 95.6% |

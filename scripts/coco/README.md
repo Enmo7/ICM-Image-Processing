@@ -8,6 +8,9 @@ so JPEG, x265 and the learned codecs run on COCO exactly as they run on the real
 | Script | Step |
 | --- | --- |
 | `subset.py` | Draw `n` images with a seed, assign train/val/test, write manifest + gt |
+| `run_yolo26m.sh` | The study with YOLO26m as judge, on the images already decoded |
+| `detector_table.py` | AP per size bin of several detectors on uncompressed images |
+| `detector_difference.py` | AP difference of two detectors with a paired 95% interval |
 
 ## Getting the data (once, ~1 GB)
 
