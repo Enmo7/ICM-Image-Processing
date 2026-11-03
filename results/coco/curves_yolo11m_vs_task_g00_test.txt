@@ -1,0 +1,25 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         5.165      0.566      0.210      0.469      0.374      0.656      0.747
+cheng2020_task_g00/q1  0.167      0.417      0.162      0.259      0.208      0.500      0.647
+cheng2020_task_g00/q2  0.203      0.470      0.124      0.296      0.227      0.579      0.697
+cheng2020_task_g00/q3  0.256      0.479      0.175      0.327      0.262      0.569      0.673
+cheng2020_task_g00/q4  0.394      0.503      0.176      0.340      0.271      0.604      0.699
+cheng2020_task_g10/q1  0.178      0.420      0.114      0.263      0.200      0.502      0.644
+cheng2020_task_g10/q2  0.226      0.464      0.146      0.294      0.234      0.571      0.638
+cheng2020_task_g10/q3  0.284      0.502      0.198      0.322      0.279      0.586      0.692
+cheng2020_task_g10/q4  0.418      0.503      0.180      0.349      0.277      0.600      0.704
+BD-rate cheng2020_task_g10 vs cheng2020_task_g00 on AP_all: +1.0% [-4.1, +17.5]  P(gain)=0.15  over 0.42-0.50; best cheng2020_task_g00 0.50, cheng2020_task_g10 0.50
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs cheng2020_task_g00 on AP_tiny: +31.2% [-20.1, +49.7]  P(gain)=0.21  over 0.12-0.18; best cheng2020_task_g00 0.18, cheng2020_task_g10 0.20
+BD-rate cheng2020_task_g10 vs cheng2020_task_g00 on AP_small: +11.5% [-4.8, +37.5]  P(gain)=0.04  over 0.26-0.34; best cheng2020_task_g00 0.34, cheng2020_task_g10 0.35
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs cheng2020_task_g00 on AP_coco_small: +4.5% [-8.7, +22.7]  P(gain)=0.18  over 0.21-0.27; best cheng2020_task_g00 0.27, cheng2020_task_g10 0.28
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs cheng2020_task_g00 on AP_medium: +13.5% [-4.5, +28.2]  P(gain)=0.10  over 0.50-0.60; best cheng2020_task_g00 0.60, cheng2020_task_g10 0.60
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs cheng2020_task_g00 on AP_large: +25.1% [+6.8, +66.6]  P(gain)=0.01  over 0.65-0.70; best cheng2020_task_g00 0.70, cheng2020_task_g10 0.70
+-> results\coco\summary_yolo11m_vs_cheng2020_task_g00_test_task.json

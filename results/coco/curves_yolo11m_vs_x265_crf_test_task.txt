@@ -1,0 +1,59 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         5.165      0.566      0.210      0.469      0.374      0.656      0.747
+cheng2020_mse/q1       0.175      0.389      0.101      0.263      0.193      0.494      0.596
+cheng2020_mse/q2       0.255      0.434      0.135      0.300      0.230      0.544      0.651
+cheng2020_mse/q3       0.370      0.478      0.174      0.315      0.259      0.562      0.709
+cheng2020_mse/q4       0.620      0.507      0.191      0.364      0.300      0.609      0.695
+cheng2020_mse/q5       0.830      0.537      0.205      0.396      0.327      0.620      0.722
+cheng2020_mse/q6       1.094      0.547      0.226      0.389      0.330      0.627      0.736
+cheng2020_task_g00/q1  0.167      0.417      0.162      0.259      0.208      0.500      0.647
+cheng2020_task_g00/q2  0.203      0.470      0.124      0.296      0.227      0.579      0.697
+cheng2020_task_g00/q3  0.256      0.479      0.175      0.327      0.262      0.569      0.673
+cheng2020_task_g00/q4  0.394      0.503      0.176      0.340      0.271      0.604      0.699
+cheng2020_task_g10/q1  0.178      0.420      0.114      0.263      0.200      0.502      0.644
+cheng2020_task_g10/q2  0.226      0.464      0.146      0.294      0.234      0.571      0.638
+cheng2020_task_g10/q3  0.284      0.502      0.198      0.322      0.279      0.586      0.692
+cheng2020_task_g10/q4  0.418      0.503      0.180      0.349      0.277      0.600      0.704
+x265_crf/crf47         0.121      0.273      0.009      0.151      0.094      0.342      0.403
+x265_crf/crf42         0.278      0.387      0.084      0.233      0.181      0.492      0.606
+x265_crf/crf37         0.546      0.481      0.133      0.297      0.246      0.555      0.685
+x265_crf/crf32         0.978      0.532      0.218      0.420      0.335      0.609      0.738
+x265_crf/crf27         1.603      0.551      0.196      0.429      0.341      0.634      0.740
+x265_crf/crf22         2.404      0.565      0.215      0.472      0.375      0.647      0.744
+BD-rate cheng2020_mse vs x265_crf on AP_all: -28.0% [-42.2, -15.2]  P(gain)=1.00  over 0.39-0.55; best x265_crf 0.56, cheng2020_mse 0.55
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_tiny: -44.8% [-64.0, -28.8]  P(gain)=1.00  over 0.10-0.22; best x265_crf 0.22, cheng2020_mse 0.23
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_small: -33.9% [-49.7, -22.6]  P(gain)=1.00  over 0.26-0.40; best x265_crf 0.47, cheng2020_mse 0.40
+BD-rate cheng2020_mse vs x265_crf on AP_coco_small: -32.3% [-44.0, -21.7]  P(gain)=1.00  over 0.19-0.33; best x265_crf 0.37, cheng2020_mse 0.33
+BD-rate cheng2020_mse vs x265_crf on AP_medium: -39.8% [-59.1, -23.6]  P(gain)=1.00  over 0.49-0.63; best x265_crf 0.65, cheng2020_mse 0.63
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_large: -31.6% [-49.2, +1.9]  P(gain)=0.96  over 0.60-0.74; best x265_crf 0.74, cheng2020_mse 0.74
+BD-rate cheng2020_task_g00 vs x265_crf on AP_all: -53.6% [-63.3, -46.0]  P(gain)=1.00  over 0.42-0.50; best x265_crf 0.56, cheng2020_task_g00 0.50
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_tiny: -74.1% [-77.9, -45.3]  P(gain)=1.00  over 0.12-0.18; best x265_crf 0.22, cheng2020_task_g00 0.18
+BD-rate cheng2020_task_g00 vs x265_crf on AP_small: -59.4% [-67.9, -46.5]  P(gain)=1.00  over 0.26-0.34; best x265_crf 0.47, cheng2020_task_g00 0.34
+BD-rate cheng2020_task_g00 vs x265_crf on AP_coco_small: -56.1% [-65.2, -41.5]  P(gain)=1.00  over 0.21-0.27; best x265_crf 0.37, cheng2020_task_g00 0.27
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_medium: -62.2% [-74.0, -47.8]  P(gain)=1.00  over 0.50-0.60; best x265_crf 0.65, cheng2020_task_g00 0.60
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_large: -63.0% [-75.7, -43.0]  P(gain)=1.00  over 0.65-0.70; best x265_crf 0.74, cheng2020_task_g00 0.70
+BD-rate cheng2020_task_g10 vs x265_crf on AP_all: -53.2% [-61.0, -42.7]  P(gain)=1.00  over 0.42-0.50; best x265_crf 0.56, cheng2020_task_g10 0.50
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 2, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs x265_crf on AP_tiny: -64.5% [-71.8, -45.9]  P(gain)=1.00  over 0.11-0.20; best x265_crf 0.22, cheng2020_task_g10 0.20
+BD-rate cheng2020_task_g10 vs x265_crf on AP_small: -53.7% [-61.0, -43.6]  P(gain)=1.00  over 0.26-0.35; best x265_crf 0.47, cheng2020_task_g10 0.35
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs x265_crf on AP_coco_small: -53.8% [-61.0, -42.9]  P(gain)=1.00  over 0.20-0.28; best x265_crf 0.37, cheng2020_task_g10 0.28
+BD-rate cheng2020_task_g10 vs x265_crf on AP_medium: -57.6% [-70.0, -42.1]  P(gain)=1.00  over 0.50-0.60; best x265_crf 0.65, cheng2020_task_g10 0.60
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g10 vs x265_crf on AP_large: -52.4% [-61.2, -26.2]  P(gain)=1.00  over 0.64-0.70; best x265_crf 0.74, cheng2020_task_g10 0.70
+-> results\coco\summary_yolo11m_vs_x265_crf_test_task.json

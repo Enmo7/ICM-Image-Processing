@@ -65,6 +65,8 @@ def main():
     ap.add_argument("--imgsz", type=int, default=1280, help="used if gt stores none")
     ap.add_argument("--device", default="0")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--only", nargs="*", default=None,
+                    help="these codecs; needed when others cover a different split")
     a = ap.parse_args()
     gt = json.loads(Path(a.gt).read_text())
     cfg = config_from(gt, a)
@@ -81,7 +83,7 @@ def main():
     for bpp_file in sorted(Path(a.results).glob("*/*/bpp.json")):
         codec, setting = bpp_file.parent.parent.name, bpp_file.parent.name
         out = dets_file(a.results, codec, setting, a.tag)
-        if out.is_file() or codec == "reference":
+        if out.is_file() or codec == "reference" or (a.only and codec not in a.only):
             continue
         detect_into(det, gt, lambda im: decoded_path(a.data, codec, setting,
                                                      im["file_name"]), out)

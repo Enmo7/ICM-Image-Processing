@@ -6,6 +6,73 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-03 — Phase G: learned codec, fine-tuned against the frozen detector
+
+cheng2020-attn from CompressAI, real entropy coder, bits measured on the coded bytes.
+Every number here is on the 100 test images, the only split a learned codec may be scored
+on. Fine-tuned models: four levels (q1 to q4), 6000 steps, batch 2, crops of 256, trained
+against YOLO11m on 4800 val2017 images outside the val and test splits
+(`scripts/train/run_curves.sh`). `lambda_t = 0.2` and `mse-scale = 0.25` were chosen on the
+val split. `gamma = 0` is the stock detection loss, `gamma = 1` the size-weighted one.
+
+**yolo11m** (BD-rate %, negative saves bits, 95% interval)
+
+| Comparison | All | Tiny | Small | Medium | Large |
+| --- | --- | --- | --- | --- | --- |
+| MSE baseline vs x265_crf | -28.0 [-42.2, -15.2] | -44.8 [-64.0, -28.8] | -33.9 [-49.7, -22.6] | -39.8 [-59.1, -23.6] | -31.6 [-49.2, +1.9] |
+| Fine-tuned, gamma 0, vs x265_crf | -53.6 [-63.3, -46.0] | -74.1 [-77.9, -45.3] | -59.4 [-67.9, -46.5] | -62.2 [-74.0, -47.8] | -63.0 [-75.7, -43.0] |
+| Fine-tuned, gamma 1, vs x265_crf | -53.2 [-61.0, -42.7] | -64.5 [-71.8, -45.9] | -53.7 [-61.0, -43.6] | -57.6 [-70.0, -42.1] | -52.4 [-61.2, -26.2] |
+| Fine-tuned, gamma 0, vs MSE baseline | -33.6 [-45.8, -17.7] | -44.1 [-60.3, -3.9] | -22.6 [-46.4, +3.6] | -35.5 [-53.1, -14.0] | -37.0 [-64.2, -13.7] |
+| Fine-tuned, gamma 1, vs MSE baseline | -33.3 [-40.1, -16.9] | -28.9 [-40.7, +0.8] | -14.9 [-35.5, +12.1] | -27.4 [-48.4, -0.2] | -19.1 [-48.4, +13.4] |
+| Gamma 1 vs gamma 0 | +1.0 [-4.1, +17.5] | +31.2 [-20.1, +49.7] | +11.5 [-4.8, +37.5] | +13.5 [-4.5, +28.2] | +25.1 [+6.8, +66.6] |
+
+**yolo26m** (BD-rate %, negative saves bits, 95% interval)
+
+| Comparison | All | Tiny | Small | Medium | Large |
+| --- | --- | --- | --- | --- | --- |
+| MSE baseline vs x265_crf | -26.7 [-39.5, -9.2] | -51.6 [-69.0, -14.4] | -14.6 [-35.1, -1.8] | -36.7 [-58.3, -16.4] | -18.8 [-54.0, +21.9] |
+| Fine-tuned, gamma 0, vs x265_crf | -38.5 [-48.9, -28.4] | -61.5 [-81.5, -19.3] | -32.7 [-59.9, -19.3] | -49.3 [-78.1, -34.7] | -23.7 [-63.1, +4.7] |
+| Fine-tuned, gamma 1, vs x265_crf | -38.8 [-47.1, -25.4] | -48.4 [-64.8, -20.4] | -23.7 [-47.4, -14.7] | -45.5 [-73.3, -30.1] | -12.9 [-40.6, +7.9] |
+| Fine-tuned, gamma 0, vs MSE baseline | -17.8 [-34.7, -0.4] | -3.6 [-40.5, +29.8] | -19.1 [-52.3, +6.1] | -27.2 [-56.6, +6.8] | -16.8 [-54.9, +35.0] |
+| Fine-tuned, gamma 1, vs MSE baseline | -19.0 [-31.5, -7.0] | -13.0 [-34.7, +18.9] | -10.8 [-35.1, +11.8] | -23.2 [-50.3, +8.1] | -13.4 [-42.5, +32.0] |
+| Gamma 1 vs gamma 0 | -5.6 [-14.8, +13.1] | -8.8 [-28.8, +27.2] | +18.5 [-6.2, +68.3] | +0.3 [-27.8, +56.1] | +1.5 [-17.4, +44.4] |
+
+**Answer to the project's question.** At equal detection accuracy with YOLO11m, the codec
+fine-tuned with the stock loss spends 33.6% fewer bits than the same codec trained for
+pixels (interval 17.7 to 45.8), and 53.6% fewer than x265. YOLO26m, which was not used in
+training, confirms the direction: 17.8% (0.4 to 34.7) against the pixel model, 38.5%
+against x265. The gain shrinks but stays when the judge changes.
+
+**Size weighting did not help.** Gamma 1 is not better than gamma 0 on any size bin that
+matters. On tiny and small objects with YOLO11m the point estimate is worse (+31.2%,
++11.5%), though both intervals cross zero; on large objects it is significantly worse
+(+25.1, interval +6.8 to +66.6). YOLO26m gives no clear direction. The hypothesis that
+this weight saves bits for small objects is not supported by this experiment.
+
+Limits of that conclusion, not excuses for it:
+- 100 test images, so the size-bin intervals are wide.
+- Model selection differs: gamma 1 was picked at steps 2000 to 3500, gamma 0 at 1500 to
+  6000, and rate was still falling, so gamma 1 may sit at a higher rate than it would if
+  trained to the same point. `best.pth` is the only checkpoint kept.
+- Both variants already crop near small objects half of the time, which may do part of the
+  weight's job.
+- The curves stop at AP_all 0.50 (q4, about 0.4 bpp), so the savings say nothing about the
+  high-accuracy end, where x265 reaches 0.56.
+- The oracle x265 keeps its lead on small objects (-77.9% at d10-b10) because it is given
+  the true boxes; it is a ceiling, not a competitor.
+
+The test split has now been used for these models. A later change chosen by looking at
+it would be biased: further tuning must be decided on val and reported as a second look.
+
+Detail: `results/coco/curves_*_test_task.txt`, `results/coco/curves_*_vs_task_g00_test.txt`,
+baseline with the oracle in `results/coco/curves_*_test_learned.txt`.
+
+Tuning, val split, q3, one point each: `lambda_t` alone gave no clear change
+(`results/coco/sweep_lambda_t_yolo11m.txt`); `mse-scale 0.25` gave about 19% fewer bits at
+nearly the same AP (`results/coco/sweep_pool_yolo11m.txt`). A first reading of the task
+term as overfitting on 300 images was not supported: its train/val gap is about as large
+as its noise on 100 crops. Validation now uses 4 crops per image.
+
 ## 2026-11-02 — Second detector: YOLO26m on the same decoded COCO images
 
 No image was re-encoded: `scripts/coco/run_yolo26m.sh` runs YOLO26m (`weights/yolo26m.pt`,
