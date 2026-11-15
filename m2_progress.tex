@@ -115,7 +115,7 @@ means fewer bits at equal AP; the interval is the 95\% paired bootstrap (200 dra
 \centering
 \caption{BD-rate (\%) per size bin, YOLO11m, test split. Source:
 \texttt{results/coco/curves\_yolo11m\_*\_test\_*.txt}; the JPEG rows from
-\texttt{curves\_yolo11m\_vs\_jpeg\_test\_m2.txt}.}
+\texttt{curves\_yolo11m\_vs\_jpeg\_test\_m2.txt} and \texttt{curves\_yolo26m\_vs\_jpeg\_test\_m2.txt}.}
 \label{tab:prelim}
 \small
 \begin{tabular}{@{}llll@{}}
@@ -136,6 +136,8 @@ $\gamma{=}1$ vs $\gamma{=}0$ & $+1.0$ [$-4.1$, $+17.5$] & $+31.2$ [$-20.1$, $+49
 \multicolumn{4}{@{}l}{\emph{YOLO26m, not used in training}} \\
 Fine-tuned $\gamma{=}0$ vs MSE & $-17.8$ [$-34.7$, $-0.4$] & $-3.6$ [$-40.5$, $+29.8$] & $-19.1$ [$-52.3$, $+6.1$] \\
 Fine-tuned $\gamma{=}0$ vs x265 & $-38.5$ [$-48.9$, $-28.4$] & $-61.5$ [$-81.5$, $-19.3$] & $-32.7$ [$-59.9$, $-19.3$] \\
+MSE baseline vs JPEG & $-61.9$ [$-68.6$, $-56.6$] & $-70.2$ [$-78.8$, $-62.3$] & $-62.7$ [$-71.9$, $-54.1$] \\
+Fine-tuned $\gamma{=}0$ vs JPEG & $-69.6$ [$-74.4$, $-66.3$] & $-72.8$ [$-82.6$, $-64.6$] & $-72.4$ [$-82.8$, $-67.2$] \\
 \bottomrule
 \end{tabular}
 \end{table}

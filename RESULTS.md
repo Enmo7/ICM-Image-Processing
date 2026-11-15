@@ -47,6 +47,21 @@ sit above q3 (0.317 bpp).
 | fine-tuned, gamma 0 | -77.1 [-79.9, -73.6] | -82.4 [-88.8, -69.8] | -78.0 [-81.7, -69.7] |
 | fine-tuned, gamma 1 | -76.8 [-78.8, -71.8] | -78.6 [-83.2, -72.8] | -74.6 [-78.4, -67.7] |
 
+**The same against JPEG with YOLO26m**, not used in training
+(`results/coco/curves_yolo26m_vs_jpeg_test_m2.txt`):
+
+| Codec vs JPEG | All | Tiny | Small |
+| --- | --- | --- | --- |
+| x265_crf | -60.5 [-66.7, -57.3] | -58.8 [-73.5, -40.2] | -62.2 [-68.2, -53.9] |
+| MSE baseline | -61.9 [-68.6, -56.6] | -70.2 [-78.8, -62.3] | -62.7 [-71.9, -54.1] |
+| fine-tuned, gamma 0 | -69.6 [-74.4, -66.3] | -72.8 [-82.6, -64.6] | -72.4 [-82.8, -67.2] |
+| fine-tuned, gamma 1 | -71.6 [-74.5, -68.4] | -73.3 [-81.6, -67.1] | -68.6 [-76.6, -62.9] |
+
+The gain over JPEG shrinks with the detector the codec never saw (77.1% to 69.6% on all
+objects), as it did against the MSE codec, but stays large. bpp@90% with YOLO26m:
+`results/coco/fixed_points_yolo26m_test_m2.txt` (the fine-tuned curves again never reach
+it on all or small objects).
+
 **bpp at 90% of the uncompressed AP, test split, YOLO11m**
 (`results/coco/fixed_points_yolo11m_test_m2.txt`): the fine-tuned curves (q1 to q4) never
 reach 90% on all objects or on small ones, because q4 stops at AP 0.50; where they do
