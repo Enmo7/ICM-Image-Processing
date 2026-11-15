@@ -6,6 +6,59 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-15 — Second look at the size weight (val only), and the M2 additions
+
+**Second look, decided on val** (`scripts/train/run_second_look.sh`). The test split was
+used once for the Phase G models, so this round never touches it. Four runs at q3 on the
+4800-image pool, all scored at `last.pth` (the first study picked gamma 1 at earlier
+steps than gamma 0). Two loss forms, each with gamma 0 and 1: the detection loss, re-run
+fairly, and a feature distance on the detector's stride-8 layer (P3) with `w(a)` inside
+the boxes and 1 outside (`scripts/train/feature_loss.py`, `lambda_f = 80` from a rule set
+before the runs: `lambda_f * F = lambda_t * task` on the MSE q3 model). Rule, written in
+the script before the results: a weighted form goes to test curves only if its gain over
+the MSE curve at equal bpp, averaged over AP_tiny and AP_small, beats its gamma 0 control.
+
+YOLO11m, val, AP minus the MSE val curve (q1 to q5) at the same bpp:
+
+| Loss | bpp | All | Tiny | Small | Large | mean(tiny, small) |
+| --- | --- | --- | --- | --- | --- | --- |
+| detection, gamma 0 | 0.222 | +0.037 | -0.001 | +0.038 | +0.011 | 0.0185 |
+| detection, gamma 1 | 0.238 | +0.021 | +0.012 | +0.024 | +0.055 | 0.0180 |
+| feature, gamma 0 | 0.365 | +0.043 | +0.026 | +0.024 | +0.052 | 0.0250 |
+| feature, gamma 1 | 0.376 | +0.037 | +0.013 | +0.015 | +0.060 | 0.0140 |
+
+**Neither passes.** Detection loss: a tie (0.0180 against 0.0185, far inside the noise of
+one point on 100 images). Feature loss: the weight is worse (0.0140 against 0.0250). With
+fair selection and in two loss forms, size weighting does not help small objects here; it
+is reported as a negative result and the test split is not spent on it again. Before
+this round, one explanation was tested and rejected: tiny boxes do get anchors from the
+YOLO assigner (97% on original images, 92% on MSE-coded ones, `assigned_share.py`).
+Observation only: the unweighted feature loss gains about as much as the detection loss.
+The MSE val curve was extended with q4 and q5 for this table, because the feature runs
+sit above q3 (0.317 bpp).
+
+**JPEG against the learned codecs, test split, YOLO11m** (BD-rate %, 95% interval;
+`results/coco/curves_yolo11m_vs_jpeg_test_m2.txt`):
+
+| Codec vs JPEG | All | Tiny | Small |
+| --- | --- | --- | --- |
+| x265_crf | -58.6 [-64.5, -51.6] | -55.0 [-63.6, -45.2] | -52.4 [-60.8, -39.3] |
+| MSE baseline | -64.5 [-71.2, -57.0] | -70.2 [-80.4, -62.5] | -63.5 [-72.7, -52.9] |
+| fine-tuned, gamma 0 | -77.1 [-79.9, -73.6] | -82.4 [-88.8, -69.8] | -78.0 [-81.7, -69.7] |
+| fine-tuned, gamma 1 | -76.8 [-78.8, -71.8] | -78.6 [-83.2, -72.8] | -74.6 [-78.4, -67.7] |
+
+**bpp at 90% of the uncompressed AP, test split, YOLO11m**
+(`results/coco/fixed_points_yolo11m_test_m2.txt`): the fine-tuned curves (q1 to q4) never
+reach 90% on all objects or on small ones, because q4 stops at AP 0.50; where they do
+(medium 0.247, large 0.182 bpp for gamma 0) they need about half the bits of the MSE
+codec (0.505, 0.289). Fine-tuning q5 and q6 is needed before this comparison is fair.
+
+Figures for the M2 report: `scripts/report/` (curves committed; the qualitative COCO
+crops are regenerated, not committed). On the three test images with the most tiny and
+small boxes, at about the same rate, the fine-tuned codec finds no more of them than the
+MSE codec (7, 10, 4 against 7, 12, 5), both find more than x265 (3, 5, 3), and the
+uncompressed images give 12, 14, 9.
+
 ## 2026-11-03 — Phase G: learned codec, fine-tuned against the frozen detector
 
 cheng2020-attn from CompressAI, real entropy coder, bits measured on the coded bytes.

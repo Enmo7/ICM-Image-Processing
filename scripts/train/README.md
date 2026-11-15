@@ -6,14 +6,17 @@
 | `weighted_loss.py` | YOLO's detection loss with one weight per box; `gamma = 0` is the stock loss |
 | `frozen_detector.py` | The detector as a fixed differentiable function, with a guard against drift |
 | `crops.py` | Crops of a COCO split at original scale, with boxes in YOLO's batch format |
-| `objective.py` | `R + lambda_d D + lambda_t task`, and each quality level's `lambda_d` |
+| `feature_loss.py` | Feature distance on the detector's stride-8 layer (P3), weighted by `w(a)` inside the boxes: the M1 fallback |
+| `objective.py` | `R + lambda_d D + lambda_t task + lambda_f feat`, and each quality level's `lambda_d` |
 | `training_parts.py` | The two optimizers, and validation on fixed crops |
-| `finetune.py` | Training loop for one quality level; keeps the best model on the val split |
+| `finetune.py` | Training loop for one quality level; writes `best.pth` (lowest val loss) and `last.pth` (final step; used for comparisons from 2026-11-15) |
 | `task_floor.py` | The task term on original crops, the MSE model and checkpoints: the room a codec has |
-| `compare_points.py` | Real bpp and AP of single quality levels on val, for choosing settings |
+| `assigned_share.py` | Share of ground-truth boxes per size bin that get an anchor from YOLO's assigner (tested: tiny 97% original, 92% MSE-coded) |
+| `compare_points.py` | Real bpp and AP of single quality levels on val; `--curve` adds the gain over a curve at equal bpp |
 | `run_lambda_sweep.sh` | First tuning round: `lambda_t` on the 300 train images |
 | `run_pool_sweep.sh` | Second round: the larger pool, pixel term kept or reduced |
 | `run_curves.sh` | Four qualities, with and without size weights, coded on the test split |
+| `run_second_look.sh` | Val-only second look at q3, all at `last.pth`: detection loss and feature loss, each with gamma 0 and 1, and a decision rule fixed before the runs |
 
 ```
 python scripts/train/finetune.py --quality 3 --gamma 1.0 --lambda-t 0.05 --weights W.pt --out runs/finetune/q3_g10

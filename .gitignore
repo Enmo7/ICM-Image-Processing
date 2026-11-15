@@ -31,3 +31,11 @@ runs/
 *.pt
 *.engine
 data/coco/gt_pool.json
+
+# COCO image content (Flickr licences); regenerate with scripts/report/qualitative.py
+figures/m2_qualitative.png
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.pdf

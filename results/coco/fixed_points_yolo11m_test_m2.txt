@@ -1,0 +1,17 @@
+target = 90% of reference AP: all 0.509, tiny 0.189, small 0.422, medium 0.590, large 0.673
+
+bpp@90%
+codec                            all    tiny   small  medium   large
+cheng2020_mse                  0.634   0.590   never   0.505   0.289
+cheng2020_task_g00             never   never   never   0.247   0.182
+cheng2020_task_g10             never   0.275   never   0.316   0.229
+jpeg                           1.271   1.491   1.843   1.191   0.899
+x265_crf                       0.724   0.834   1.082   0.786   0.479
+
+AP@0.30 bpp
+codec                            all    tiny   small  medium   large
+cheng2020_mse                  0.455   0.153   0.307   0.553   0.680
+cheng2020_task_g00             0.486   0.175   0.334   0.599   0.698
+cheng2020_task_g10             0.502       -   0.326   0.588   0.694
+jpeg                           0.093   0.003   0.057   0.127   0.118
+x265_crf                       0.397   0.090   0.240   0.501   0.616

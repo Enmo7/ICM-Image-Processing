@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Milestone 2 -- Progress Report
+% CSE 681, Digital Image & Video Processing, project 8
+% Every number below comes from a file in results/coco/ (named in the text); the
+% figures are made by scripts/report/ (see its README).
+% ============================================================
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{\LARGE Progress Report \\[4pt]
+\large Size-Aware Image Coding for Machines: Keeping Small Objects Detectable at Low Bitrates}
+\author{
+  \todo{Student A Full Name} \and
+  \todo{Student B Full Name}
+}
+\date{Milestone 2 --- \todo{submission date} \\{} CSE 681 --- Digital Image \& Video Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compress images for a frozen detector (YOLO11m) and ask how many bits can be saved at
+equal accuracy, with a focus on small objects. The full pipeline runs end to end: a
+pre-trained \texttt{cheng2020-attn} is fine-tuned on rate plus the detector's loss, coded
+with a real entropy coder, and scored on 100 held-out COCO test images per size bin
+against JPEG, x265 and the same codec trained for MSE. Fine-tuning against the detector
+saves 33.6\% of the bits at equal AP against the MSE codec (95\% interval 17.7--45.8\%)
+and 53.6\% against x265. Our proposed extension, a size weight on the detection loss,
+did \emph{not} improve on the size-blind loss, neither in the first study nor in a
+second look decided on the validation split with a fairer selection and a second loss
+form, so we report it as a negative result.
+\end{abstract}
+
+\section{Recap}
+\label{sec:recap}
+A compressed image read only by a detector should keep what the detector needs, and
+small objects are lost first. We fine-tune a learned codec against a frozen COCO-trained
+YOLO11m and measure the bits saved at equal COCO AP per size bin (tiny $<16^2$, small
+$16^2$--$32^2$, medium, large), by BD-rate \citep{bjontegaard2001} with 95\% intervals
+from a paired bootstrap over images. The dataset is unchanged from M1: 500 images of
+COCO val2017 \citep{lin2014coco} drawn with seed 0, split 300 / 100 / 100. Baselines are
+JPEG, x265 HEVC intra and \texttt{cheng2020-attn} \citep{cheng2020learned} trained for
+MSE, from CompressAI \citep{begaint2020compressai}. Learned codecs are scored only on
+the 100 test images (170 tiny and 199 small objects).
+
+\section{Implementation Status}
+\label{sec:status}
+\textbf{Pipeline as built.} Image $\rightarrow$ \texttt{cheng2020-attn} encoder
+$\rightarrow$ quantised latent $\rightarrow$ real entropy coder (bits counted on the
+coded bytes) $\rightarrow$ decoder $\rightarrow$ frozen YOLO11m at 640 px. In training
+the detector is in evaluation mode, only its head is switched to return raw outputs for
+the loss, and a copy of all its weights and batch-norm statistics is compared with the
+live detector at every validation, so a run that changed the detector would stop. The loss is
+\[
+\mathcal{L} = R + \lambda_d\, D(x,\hat{x}) + \lambda_t\, \ell_{\text{det}}^{w}(\hat{x}),
+\qquad w(a)=\min\!\big(8,\ (96^2/a)^{\gamma}\big),
+\]
+where $\ell_{\text{det}}^{w}$ is the YOLO detection loss with each anchor weighted by the
+size of the ground-truth box it is assigned to, and its normaliser weighted the same way.
+$\gamma=0$ is the stock loss.
+
+\textbf{Training configuration.} One run per quality level q1--q4, from the CompressAI
+MSE weights; 6000 steps, batch 2, random $256\times256$ crops (half of them centred on a
+tiny or small object), Adam at $10^{-5}$, gradient clipping at 1.0. $\lambda_d$ is the
+CompressAI value of each level times 0.25, and $\lambda_t=0.2$; both were chosen on the
+validation split (Section~\ref{sec:challenges}). One run takes 45--50 minutes on an 8~GB
+RTX 5060 shared with other work, well inside the 3 hours we budgeted in M1.
+
+\textbf{Deviations from the M1 plan, and why.}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \emph{Training data.} We train on the 4,800 val2017 images outside our
+  validation and test splits (the fallback named in M1) instead of the 300 train images.
+  The detector never trained on val2017, and the test images stay unseen by the codec.
+  \item \emph{Two values of $\gamma$} (0 and 1) instead of three, and four rate points:
+  the first comparison already answered the question the third value would ask.
+  \item \emph{A second detector.} YOLO26m, never used in training, scores the same
+  decoded images, to check that the gain is not specific to the detector we trained on.
+\end{itemize}
+
+\subsection{Baseline Reproduction}
+The frozen YOLO11m scores AP 0.521 on the 500 uncompressed images (0.566 on the 100 test
+images), in line with its published 51.5 mAP. JPEG and x265 run on all 500 images.
+\texttt{cheng2020-attn} with the CompressAI MSE weights runs at six levels (0.18--1.09
+bpp on test). Coded with the real entropy coder, it already saves 28.0\% of the bits of
+x265 at equal AP (Table~\ref{tab:prelim}), which matches the usual finding that this
+codec beats HEVC intra. This is the baseline every fine-tuned model is compared with.
+
+\subsection{Our Method}
+Runs end to end: fine-tuning, real coding of the test split, detection with both
+detectors, BD-rate with intervals. Fine-tuned curves exist for $\gamma=0$ and $\gamma=1$
+at q1--q4. What does not work yet: (1) the fine-tuned curves stop at about 0.4 bpp and AP
+0.50, below the 90\% accuracy target (Table~\ref{tab:fixed}), because q5 and q6 are not
+fine-tuned; (2) the size weight gives no gain (Section~\ref{sec:results}).
+
+\section{Preliminary Results}
+\label{sec:results}
+All numbers are on the 100 test images with YOLO11m, unless stated. Negative BD-rate
+means fewer bits at equal AP; the interval is the 95\% paired bootstrap (200 draws).
+
+\begin{table}[h]
+\centering
+\caption{BD-rate (\%) per size bin, YOLO11m, test split. Source:
+\texttt{results/coco/curves\_yolo11m\_*\_test\_*.txt}; the JPEG rows from
+\texttt{curves\_yolo11m\_vs\_jpeg\_test\_m2.txt}.}
+\label{tab:prelim}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Comparison} & \textbf{All} & \textbf{Tiny} & \textbf{Small} \\
+\midrule
+x265 vs JPEG & $-58.6$ [$-64.5$, $-51.6$] & $-55.0$ [$-63.6$, $-45.2$] & $-52.4$ [$-60.8$, $-39.3$] \\
+MSE baseline vs JPEG & $-64.5$ [$-71.2$, $-57.0$] & $-70.2$ [$-80.4$, $-62.5$] & $-63.5$ [$-72.7$, $-52.9$] \\
+Fine-tuned $\gamma{=}0$ vs JPEG & $-77.1$ [$-79.9$, $-73.6$] & $-82.4$ [$-88.8$, $-69.8$] & $-78.0$ [$-81.7$, $-69.7$] \\
+Fine-tuned $\gamma{=}1$ vs JPEG & $-76.8$ [$-78.8$, $-71.8$] & $-78.6$ [$-83.2$, $-72.8$] & $-74.6$ [$-78.4$, $-67.7$] \\
+\midrule
+MSE baseline vs x265 & $-28.0$ [$-42.2$, $-15.2$] & $-44.8$ [$-64.0$, $-28.8$] & $-33.9$ [$-49.7$, $-22.6$] \\
+Fine-tuned $\gamma{=}0$ vs x265 & $-53.6$ [$-63.3$, $-46.0$] & $-74.1$ [$-77.9$, $-45.3$] & $-59.4$ [$-67.9$, $-46.5$] \\
+Fine-tuned $\gamma{=}0$ vs MSE & $-33.6$ [$-45.8$, $-17.7$] & $-44.1$ [$-60.3$, $-3.9$] & $-22.6$ [$-46.4$, $+3.6$] \\
+Fine-tuned $\gamma{=}1$ vs MSE & $-33.3$ [$-40.1$, $-16.9$] & $-28.9$ [$-40.7$, $+0.8$] & $-14.9$ [$-35.5$, $+12.1$] \\
+$\gamma{=}1$ vs $\gamma{=}0$ & $+1.0$ [$-4.1$, $+17.5$] & $+31.2$ [$-20.1$, $+49.7$] & $+11.5$ [$-4.8$, $+37.5$] \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{YOLO26m, not used in training}} \\
+Fine-tuned $\gamma{=}0$ vs MSE & $-17.8$ [$-34.7$, $-0.4$] & $-3.6$ [$-40.5$, $+29.8$] & $-19.1$ [$-52.3$, $+6.1$] \\
+Fine-tuned $\gamma{=}0$ vs x265 & $-38.5$ [$-48.9$, $-28.4$] & $-61.5$ [$-81.5$, $-19.3$] & $-32.7$ [$-59.9$, $-19.3$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Bits per original pixel needed to reach 90\% of the AP of the detector on
+uncompressed test images (targets: all 0.509, tiny 0.189, small 0.422), YOLO11m.
+``never'': the measured curve stays below the target. Source:
+\texttt{results/coco/fixed\_points\_yolo11m\_test\_m2.txt}.}
+\label{tab:fixed}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Codec} & \textbf{All} & \textbf{Tiny} & \textbf{Small} & \textbf{Medium} & \textbf{Large} \\
+\midrule
+JPEG & 1.271 & 1.491 & 1.843 & 1.191 & 0.899 \\
+x265 & 0.724 & 0.834 & 1.082 & 0.786 & 0.479 \\
+MSE baseline & 0.634 & 0.590 & never & 0.505 & 0.289 \\
+Fine-tuned $\gamma{=}0$ (q1--q4) & never & never & never & 0.247 & 0.182 \\
+Fine-tuned $\gamma{=}1$ (q1--q4) & never & 0.275 & never & 0.316 & 0.229 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:fixed} shows the limit of the present curves. Where they reach the target
+(medium and large objects) the fine-tuned codecs need about half the bits of the MSE
+codec, but on all objects and on small ones they never reach it, because their highest
+level (q4, about 0.4 bpp) stops at AP 0.50. The single $\gamma=1$ entry on tiny objects
+rests on one point (q3) that sits above its neighbours, so we do not read it as a gain.
+Fine-tuning q5 and q6 is needed before this table can be compared fairly.
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/m2_curves.png}
+\caption{Rate-accuracy curves on the 100 test images, YOLO11m. Dashed: the detector on
+uncompressed images. Both fine-tuned curves sit left of the MSE curve on all objects,
+i.e.\ fewer bits for the same AP, and far left of JPEG and x265. On tiny and small
+objects the $\gamma=1$ curve is not left of the $\gamma=0$ curve, and with about 170
+tiny objects single points move by a few AP from one level to the next. No fine-tuned
+curve reaches the high-accuracy end, where x265 and the MSE codec continue.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/m2_qualitative.png}
+\caption{The same tiny and small objects through x265, the MSE codec and the fine-tuned
+codec ($\gamma=0$) at about the same rate (bpp of each image in the titles). Green:
+ground-truth tiny/small boxes found by YOLO11m (IoU $\geq 0.5$, same class, score
+$\geq 0.25$); red: missed. The three images were chosen by a fixed rule, the test
+images with the most tiny and small objects, not by hand. What the figure shows: both
+learned codecs find clearly more of these objects than x265 at the same rate (7, 12 and
+5 against 3, 5 and 3), but on these three crowded scenes the fine-tuned codec finds
+\emph{no more} than the MSE codec (7, 10 and 4 against 7, 12 and 5). The gain in
+Table~\ref{tab:prelim} is an average over 100 images; it does not show up as more
+objects found on these three. On the uncompressed images the detector finds 12, 14 and
+9 of them, so there is room the fine-tuned codec does not recover here. Our current
+hypothesis: the size-blind loss is dominated by the many medium and large objects of
+these scenes, which is the problem the size weight was meant to fix and, so far, does
+not (Section~\ref{sec:challenges}).}
+\label{fig:qualitative}
+\end{figure}
+
+\paragraph{What the results say.}
+(1) Training the codec against the frozen detector works: about a third fewer bits than
+the same codec trained for pixels, on every size bin with YOLO11m, and the direction
+holds with YOLO26m (17.8\%, interval 0.4--34.7\%). (2) The size weight, our proposed
+extension, does not help. With $\gamma=1$ the point estimates on tiny and small objects
+are worse than with $\gamma=0$ ($+31.2\%$ and $+11.5\%$), though both intervals cross
+zero; on large objects it is significantly worse ($+25.1\%$, interval $+6.8$ to
+$+66.6$). The hypothesis that this weight saves bits for small objects is not
+supported so far. (3) The oracle ROI encoder of M1 still keeps a large lead on small
+objects ($-77.9\%$ against x265) because it is given the true boxes; it is a ceiling,
+not a competitor.
+
+\section{Challenges \& Deviations from the M1 Plan}
+\label{sec:challenges}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{The size weight did not work as planned.} Before trying a fix we tested
+  one explanation: that tiny objects get no anchors from the YOLO assigner, so their
+  weight never reaches the loss. It is false: 97\% of tiny boxes get an anchor on the
+  original images and 92\% on MSE-coded ones. A second explanation, that the models
+  were picked at different points of training (next item), is ruled out by the second
+  look below. One remains open: half of all crops are already centred on a small
+  object, which may do part of the weight's job.
+  \item \textbf{Unequal model selection.} We kept the checkpoint with the lowest
+  validation loss. The $\gamma=1$ runs were picked at steps 2000--3500 and the
+  $\gamma=0$ runs at 1500--6000, while the rate was still falling, so the two were not
+  compared at the same point of training. All runs from now on are scored at their
+  last step.
+  \item \textbf{A wrong diagnosis, corrected.} We first read the train/validation gap of
+  the task term as over-fitting on 300 images. On closer reading the gap was about as
+  large as its noise on 100 validation crops; we now validate on 4 crops per image and
+  no longer make that claim. The move to the 4,800-image pool stands on its own: it
+  costs nothing and keeps the test images unseen.
+  \item \textbf{A crash on images without objects.} A crop without any box made the
+  YOLO assigner return a dummy index of the wrong type; the weighted loss now returns
+  unit weights for such a batch, with a unit test.
+  \item \textbf{Tuning on validation only.} $\lambda_t\in\{0.05, 0.2, 0.5\}$ gave no
+  clear change at q3; scaling $\lambda_d$ by 0.25 gave about 19\% fewer bits at nearly
+  the same AP, so both were fixed on the validation split before any test run.
+  \item \textbf{The test split has been used once.} Any change chosen after reading
+  Table~\ref{tab:prelim} would be biased, so the second look below is decided on the
+  validation split, with its decision rule written down before the runs.
+\end{itemize}
+
+\subsection*{Second look at the size weight (validation split only)}
+Four runs at q3 on the 4,800-image pool, all scored at their last step so that no pair
+differs in where it was picked: the detection loss with $\gamma\in\{0,1\}$ re-run
+fairly, and the fallback named in M1, a feature distance on the detector's stride-8
+layer with the same $w(a)$ inside the boxes and weight 1 outside ($\lambda_f=80$, set by
+a rule fixed before any run so that the term has the size of the detection term on the
+MSE model). The decision rule was written in the run script before the results: a
+weighted form moves to test curves only if its gain over the MSE curve at equal bpp,
+averaged over AP\textsubscript{tiny} and AP\textsubscript{small}, beats that of its own
+$\gamma=0$ control.
+
+\begin{table}[h]
+\centering
+\caption{Second look, validation split (100 images), YOLO11m, q3. AP minus the AP of the
+MSE codec at the same bpp (linear between its points q1--q5). Source:
+\texttt{results/coco/second\_look\_yolo11m.txt}.}
+\label{tab:second}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Loss} & \textbf{bpp} & \textbf{All} & \textbf{Tiny} & \textbf{Small} & \textbf{Large} & \textbf{Rule: mean(tiny, small)} \\
+\midrule
+Detection, $\gamma{=}0$ & 0.222 & $+0.037$ & $-0.001$ & $+0.038$ & $+0.011$ & $0.0185$ \\
+Detection, $\gamma{=}1$ & 0.238 & $+0.021$ & $+0.012$ & $+0.024$ & $+0.055$ & $0.0180$ \\
+Feature, $\gamma{=}0$ & 0.365 & $+0.043$ & $+0.026$ & $+0.024$ & $+0.052$ & $0.0250$ \\
+Feature, $\gamma{=}1$ & 0.376 & $+0.037$ & $+0.013$ & $+0.015$ & $+0.060$ & $0.0140$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither weighted form passes (Table~\ref{tab:second}): with the detection loss the two
+are tied (0.0180 against 0.0185, far inside the noise of one point on 100 images), and
+with the feature loss the weight is worse (0.0140 against 0.0250). With fair selection
+and in two different loss forms, weighting by object size does not help small objects in
+our setting. We therefore report it as a negative result and do not spend the test split
+on it again. One observation, not a decision: the unweighted feature loss gains about as
+much over the MSE codec as the detection loss does, at a higher rate.
+
+\section{Updated Work Breakdown \& MVP Status}
+\label{sec:workbreakdown}
+\textbf{MVP status: reached in form, not in finding.} The M1 MVP asked for
+\texttt{cheng2020-attn} fine-tuned with the size-weighted loss at 4 or more rate points,
+compared with JPEG, x265 and the MSE codec by BD-rate and bitrate at 90\% of reference AP
+per size bin, with an ablation over $\gamma$. All of it exists and is reproducible from
+the repository. What it shows is that the size weight does not beat the size-blind
+loss, and the second look confirms it. Before M3 we will (a) fine-tune q5 and q6 so the
+curves reach the 90\% target, (b) reproduce the prior method of
+\citet{iino2024auxiliary}, and (c) explain the negative result rather than tune around it.
+
+\begin{table}[h]
+\centering
+\caption{Milestone task allocation. Both authors review each other's work and re-run the
+reported numbers.}
+\label{tab:tasks}
+\begin{tabular}{@{}p{0.14\linewidth}p{0.40\linewidth}p{0.40\linewidth}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Student A} & \textbf{Student B} \\
+\midrule
+M2 (Wk 6) -- completed & MSE \texttt{cheng2020-attn} end to end with real coding;
+  training loop with the frozen detector and its weight check; size-weighted loss and its
+  tests; $\lambda$ tuning on validation; fine-tuned curves q1--q4 for $\gamma\in\{0,1\}$;
+  second look with the feature loss.
+  & Evaluation per size bin for both detectors; BD-rate with paired bootstrap; JPEG and
+  bpp@90\% for the learned codecs; anchor-assignment check; figures; repository, READMEs,
+  tests and fixed seeds. \\
+M3 (Wk 9) -- planned & q5--q6 fine-tuned; reproduce \citet{iino2024auxiliary}; analysis
+  of why the size weight does not help (where the bits go, per size bin).
+  & Final comparison with intervals on the test split; YOLO26m check of every model;
+  Limitations section; demo. Report and talk are shared by both. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Next Steps}
+\label{sec:next}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Week 7.} Fine-tune q5 and q6 with the size-blind detection loss, so that
+  the curves reach the 90\% target of Table~\ref{tab:fixed}. Analyse the negative
+  result: the share of bits each model spends inside tiny, small and large boxes, from
+  the rate estimate per latent position, to see whether the weight moves bits at all.
+  \item \textbf{Week 8.} Fine-tune q5 and q6; reproduce the auxiliary-loss method of
+  \citet{iino2024auxiliary} at the same rate points, as the prior ICM method.
+  \item \textbf{Week 9.} Final test-split tables with both detectors, figures,
+  Limitations, report and demo.
+\end{itemize}
+
+\section*{AI Disclosure}
+Parts of this report and of the code were drafted with an LLM (Claude) and reviewed by
+the authors. All reported numbers come from running the scripts in our repository, and
+the authors re-ran and verified them.
+
+% The references live in this file, so no .bib file or BibTeX run is needed.
+\begin{thebibliography}{6}
+
+\bibitem[B{\'e}gaint et~al.(2020)B{\'e}gaint, Racap{\'e}, Feltman, and Pushparaja]{begaint2020compressai}
+J.~B{\'e}gaint, F.~Racap{\'e}, S.~Feltman, and A.~Pushparaja.
+\newblock CompressAI: a PyTorch library and evaluation platform for end-to-end compression research.
+\newblock arXiv:2011.03029, 2020.
+
+\bibitem[Bj{\o}ntegaard(2001)]{bjontegaard2001}
+G.~Bj{\o}ntegaard.
+\newblock Calculation of average PSNR differences between RD-curves.
+\newblock ITU-T SG16 Q.6 VCEG document VCEG-M33, Austin, TX, April 2001.
+
+\bibitem[Cheng et~al.(2020)Cheng, Sun, Takeuchi, and Katto]{cheng2020learned}
+Z.~Cheng, H.~Sun, M.~Takeuchi, and J.~Katto.
+\newblock Learned image compression with discretized Gaussian mixture likelihoods and attention modules.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 7939--7948, 2020.
+\newblock doi:10.1109/CVPR42600.2020.00796.
+
+\bibitem[Iino et~al.(2024)Iino, Akamatsu, Watanabe, Enomoto, Sakamoto, and Eda]{iino2024auxiliary}
+K.~Iino, S.~Akamatsu, H.~Watanabe, S.~Enomoto, A.~Sakamoto, and T.~Eda.
+\newblock Improving image coding for machines through optimizing encoder via auxiliary loss.
+\newblock In \emph{IEEE International Conference on Image Processing (ICIP)}, 2024.
+\newblock doi:10.1109/ICIP51287.2024.10647577.
+
+\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, Hays, Perona, Ramanan, Doll{\'a}r, and Zitnick]{lin2014coco}
+T.-Y.~Lin, M.~Maire, S.~Belongie, J.~Hays, P.~Perona, D.~Ramanan, P.~Doll{\'a}r, and C.~L.~Zitnick.
+\newblock Microsoft COCO: common objects in context.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, pages 740--755, 2014.
+\newblock doi:10.1007/978-3-319-10602-1\_48.
+
+\end{thebibliography}
+
+\end{document}

@@ -54,7 +54,7 @@ each codec's best accuracy so a saturating codec cannot hide behind a low-rate "
 | C | Oracle ROI (x265 `addroi` from the true boxes): the ceiling of any size-aware method | done, gate passed on COCO |
 | D / E | COCO val2017 subset as the official protocol; 100 human-labelled site frames | COCO done; site frames open |
 | F | Freeze the detector (COCO: YOLO11m pretrained; YOLO26m as second-detector check; VisDrone: fine-tune at 1280) | COCO done, awaiting instructor's approval |
-| G | Learned baseline: CompressAI cheng2020-attn; fine-tuning against the frozen detector with size weights | done: 33.6% fewer bits than the MSE codec on test (YOLO11m); size weights did not help |
+| G | Learned baseline: CompressAI cheng2020-attn; fine-tuning against the frozen detector with size weights | done: 33.6% fewer bits than the MSE codec on test (YOLO11m); size weights did not help, also not in a val-only second look with a feature loss (RESULTS 2026-11-15) |
 | H | Contribution: size-weighted task loss, ablations over loss weights | |
 | I | Report (LaTeX, mandatory Limitations), demo, repo release | |
 

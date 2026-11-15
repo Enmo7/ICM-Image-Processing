@@ -24,12 +24,12 @@ class SizeWeightedLoss(v8DetectionLoss):
         """Weight of each anchor: its box's w(a) on the foreground, 1 elsewhere."""
         if not fg_mask.any():       # crops without objects: the assigner's index is a dummy
             return torch.ones_like(fg_mask, dtype=gt_bboxes.dtype)
-        wh =(gt_bboxes[..., 2:] - gt_bboxes[..., :2]).clamp(min=0)
+        wh = (gt_bboxes[..., 2:] - gt_bboxes[..., :2]).clamp(min=0)
         weights = size_weight(wh.prod(-1), self.gamma, self.w_max)
         return torch.where(fg_mask, weights.gather(1, target_gt_idx), 1.0)
 
-    def forward_loss(self, preds, batch):
-        """(box + cls + dfl) after the gains, with the size weights applied."""
+    def assign(self, preds, batch):
+        """Ultralytics' target assignment, unchanged, with every tensor the loss needs."""
         pred_distri = preds["boxes"].permute(0, 2, 1).contiguous()
         pred_scores = preds["scores"].permute(0, 2, 1).contiguous()
         anchors, strides = make_anchors(preds["feats"], self.stride, 0.5)
@@ -48,7 +48,13 @@ class SizeWeightedLoss(v8DetectionLoss):
             pred_scores.detach().sigmoid(),
             (pred_bboxes.detach() * strides).type(gt_bboxes.dtype),
             anchors * strides, gt_labels, gt_bboxes, mask_gt)
+        return (pred_distri, pred_scores, pred_bboxes, anchors, strides, imgsz, gt_bboxes,
+                mask_gt, target_bboxes, target_scores, fg_mask, gt_idx)
 
+    def forward_loss(self, preds, batch):
+        """(box + cls + dfl) after the gains, with the size weights applied."""
+        (pred_distri, pred_scores, pred_bboxes, anchors, strides, imgsz, gt_bboxes, _,
+         target_bboxes, target_scores, fg_mask, gt_idx) = self.assign(preds, batch)
         w = self._per_anchor(gt_bboxes, gt_idx, fg_mask).unsqueeze(-1)
         weighted = target_scores * w            # the box loss reads its weight from here
         norm = weighted.sum().clamp(min=1)
