@@ -16,6 +16,7 @@
 | `run_lambda_sweep.sh` | First tuning round: `lambda_t` on the 300 train images |
 | `run_pool_sweep.sh` | Second round: the larger pool, pixel term kept or reduced |
 | `run_curves.sh` | Four qualities, with and without size weights, coded on the test split |
+| `run_high_rates.sh` | q5 and q6 of the gamma 0 curve (same settings as `run_curves.sh`), coded on test, both detectors, BD-rate against MSE and x265 and bpp@90% (label `highq`) |
 | `run_second_look.sh` | Val-only second look at q3, all at `last.pth`: detection loss and feature loss, each with gamma 0 and 1, and a decision rule fixed before the runs |
 
 ```

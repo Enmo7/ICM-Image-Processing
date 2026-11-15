@@ -6,6 +6,55 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-15 (later) — q5 and q6 of the fine-tuned codec (test split)
+
+**What and why** (`scripts/train/run_high_rates.sh`). The fine-tuned curve (gamma 0)
+stopped at q4 (0.394 bpp, AP_all 0.503), below 90% of the uncompressed AP, so bpp@90% read
+"never". Two more levels, q5 and q6, with exactly the settings of q1–q4 (lambda_t 0.2,
+mse-scale 0.25, 6000 steps, `best.pth`). Gamma 0 only: gamma 1 was rejected twice. The
+test split was viewed before for these models; nothing was tuned here.
+
+Test split, both detectors (from `curves_*_vs_cheng2020_mse_test_highq.txt`):
+
+| Fine-tuned gamma 0 | bpp | YOLO11m all | tiny | small | YOLO26m all | tiny | small |
+|---|---|---|---|---|---|---|---|
+| q4 | 0.394 | 0.503 | 0.176 | 0.340 | 0.521 | 0.205 | 0.340 |
+| q5 | 0.541 | 0.505 | 0.179 | 0.371 | 0.542 | 0.223 | 0.364 |
+| q6 | 0.730 | 0.519 | 0.198 | 0.392 | 0.550 | 0.227 | 0.390 |
+| MSE q5 (for scale) | 0.830 | 0.537 | 0.205 | 0.396 | 0.559 | 0.215 | 0.406 |
+| uncompressed | 5.165 | 0.566 | 0.210 | 0.469 | 0.585 | 0.202 | 0.438 |
+
+BD-rate of fine-tuned gamma 0 over q1–q6 (%, 95% interval):
+
+| Detector, anchor | all | tiny | small |
+|---|---|---|---|
+| YOLO11m vs MSE | -30.5 [-43.3, -14.9] | -10.5 [-58.8, +44.0] | -20.2 [-42.6, +1.5] |
+| YOLO11m vs x265 | -49.6 [-61.2, -37.3] | -49.2 [-78.0, -20.2] | -48.2 [-62.1, -38.8] |
+| YOLO26m vs MSE | -19.4 [-35.0, -6.3] | -14.6 [-40.8, +31.9] | -14.6 [-40.9, +7.1] |
+| YOLO26m vs x265 | -40.6 [-50.4, -32.1] | -63.3 [-81.7, -26.4] | -24.7 [-52.2, -8.7] |
+
+(q1–q4 only, 2026-11-03: YOLO11m -33.6 vs MSE, -53.6 vs x265; YOLO26m -17.8 and -38.5.)
+
+bpp@90% (`fixed_points_*_test_highq.txt`):
+
+| Detector | codec | all | tiny | small | medium | large |
+|---|---|---|---|---|---|---|
+| YOLO11m | cheng2020_mse | 0.634 | 0.590 | never | 0.505 | 0.289 |
+| YOLO11m | fine-tuned gamma 0, q1–q6 | 0.626 | 0.663 | never | 0.248 | 0.182 |
+| YOLO26m | cheng2020_mse | 0.582 | 0.275 | 0.748 | 0.619 | 0.259 |
+| YOLO26m | fine-tuned gamma 0, q1–q6 | 0.425 | 0.293 | never | 0.357 | 0.240 |
+
+**Reading.** The fine-tuned curve now reaches the 90% target on all objects, but with
+YOLO11m at the same bpp as the MSE codec (0.626 against 0.634): q5 and q6 add rate
+without much AP (q4 0.503, q5 0.505, q6 0.519), while the MSE curve rises to 0.547. The
+saving of fine-tuning is a low-rate effect: large below about 0.4 bpp, gone near 0.7 bpp
+(figure `figures/m2_curves.png`). On small objects neither learned codec reaches the
+target with YOLO11m. With YOLO26m the fine-tuned codec still saves on all objects (0.425
+against 0.582) but never reaches the target on small ones. The validation task loss no
+longer falls from q4 to q6 (4.18, 4.20, 4.11) while the pixel error does (91, 67, 51),
+so a fixed lambda_t for every level is the likely cause; this is a hypothesis, not tested.
+Report: m2_progress.tex (tab:prelim, tab:fixed, fig:curves).
+
 ## 2026-11-15 — Second look at the size weight (val only), and the M2 additions
 
 **Second look, decided on val** (`scripts/train/run_second_look.sh`). The test split was

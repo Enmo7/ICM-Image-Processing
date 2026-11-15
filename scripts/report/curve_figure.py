@@ -2,7 +2,11 @@
 
     python scripts/report/curve_figure.py
         --summary results/coco/summary_yolo11m_test_m2.json
+                  results/coco/summary_yolo11m_vs_cheng2020_mse_test_highq.json
         --out figures/m2_curves.png
+
+Several summaries are merged point by point, a later file adding settings (here q5, q6
+of the fine-tuned codec) that the earlier one lacks.
 
 One panel per metric (AP_all, AP_tiny, AP_small), bits per original pixel on a log axis,
 one line per codec, and the detector on uncompressed images as a dashed grey line (the
@@ -43,11 +47,14 @@ def curves(points):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--summary", required=True)
+    ap.add_argument("--summary", required=True, nargs="+", help="merged in order")
     ap.add_argument("--out", default="figures/m2_curves.png")
     ap.add_argument("--max-bpp", type=float, default=2.0, help="right end of the x axis")
     a = ap.parse_args()
-    data = curves(json.loads(Path(a.summary).read_text())["points"])
+    points = {}
+    for f in a.summary:
+        points.update(json.loads(Path(f).read_text())["points"])
+    data = curves(points)
     ref = data.pop("reference")[0][1]
 
     fig, axes = plt.subplots(1, len(METRICS), figsize=(13, 4))

@@ -39,7 +39,9 @@ pre-trained \texttt{cheng2020-attn} is fine-tuned on rate plus the detector's lo
 with a real entropy coder, and scored on 100 held-out COCO test images per size bin
 against JPEG, x265 and the same codec trained for MSE. Fine-tuning against the detector
 saves 33.6\% of the bits at equal AP against the MSE codec (95\% interval 17.7--45.8\%)
-and 53.6\% against x265. Our proposed extension, a size weight on the detection loss,
+and 53.6\% against x265; with two higher levels added the saving is 30.5\% over a
+wider accuracy range, but it vanishes near 0.7~bpp, where the MSE codec catches up and
+the fine-tuned codec stops short of the uncompressed AP. Our proposed extension, a size weight on the detection loss,
 did \emph{not} improve on the size-blind loss, neither in the first study nor in a
 second look decided on the validation split with a fairer selection and a second loss
 form, so we report it as a negative result.
@@ -73,7 +75,8 @@ where $\ell_{\text{det}}^{w}$ is the YOLO detection loss with each anchor weight
 size of the ground-truth box it is assigned to, and its normaliser weighted the same way.
 $\gamma=0$ is the stock loss.
 
-\textbf{Training configuration.} One run per quality level q1--q4, from the CompressAI
+\textbf{Training configuration.} One run per quality level q1--q4 (q5 and q6 added
+afterwards for $\gamma=0$ only, same settings), from the CompressAI
 MSE weights; 6000 steps, batch 2, random $256\times256$ crops (half of them centred on a
 tiny or small object), Adam at $10^{-5}$, gradient clipping at 1.0. $\lambda_d$ is the
 CompressAI value of each level times 0.25, and $\lambda_t=0.2$; both were chosen on the
@@ -102,9 +105,10 @@ codec beats HEVC intra. This is the baseline every fine-tuned model is compared 
 \subsection{Our Method}
 Runs end to end: fine-tuning, real coding of the test split, detection with both
 detectors, BD-rate with intervals. Fine-tuned curves exist for $\gamma=0$ and $\gamma=1$
-at q1--q4. What does not work yet: (1) the fine-tuned curves stop at about 0.4 bpp and AP
-0.50, below the 90\% accuracy target (Table~\ref{tab:fixed}), because q5 and q6 are not
-fine-tuned; (2) the size weight gives no gain (Section~\ref{sec:results}).
+at q1--q4, and for $\gamma=0$ also at q5 and q6. What does not work yet: (1) the
+fine-tuned curve flattens at high rate (AP 0.505 at q5, 0.519 at q6) and never reaches
+90\% of the uncompressed AP on small objects (Table~\ref{tab:fixed}); (2) the size
+weight gives no gain (Section~\ref{sec:results}).
 
 \section{Preliminary Results}
 \label{sec:results}
@@ -115,7 +119,9 @@ means fewer bits at equal AP; the interval is the 95\% paired bootstrap (200 dra
 \centering
 \caption{BD-rate (\%) per size bin, YOLO11m, test split. Source:
 \texttt{results/coco/curves\_yolo11m\_*\_test\_*.txt}; the JPEG rows from
-\texttt{curves\_yolo11m\_vs\_jpeg\_test\_m2.txt} and \texttt{curves\_yolo26m\_vs\_jpeg\_test\_m2.txt}.}
+\texttt{curves\_yolo11m\_vs\_jpeg\_test\_m2.txt} and \texttt{curves\_yolo26m\_vs\_jpeg\_test\_m2.txt};
+the q1--q6 rows from \texttt{curves\_*\_vs\_*\_test\_highq.txt}. Rows without a range use
+q1--q4.}
 \label{tab:prelim}
 \small
 \begin{tabular}{@{}llll@{}}
@@ -130,12 +136,16 @@ Fine-tuned $\gamma{=}1$ vs JPEG & $-76.8$ [$-78.8$, $-71.8$] & $-78.6$ [$-83.2$,
 MSE baseline vs x265 & $-28.0$ [$-42.2$, $-15.2$] & $-44.8$ [$-64.0$, $-28.8$] & $-33.9$ [$-49.7$, $-22.6$] \\
 Fine-tuned $\gamma{=}0$ vs x265 & $-53.6$ [$-63.3$, $-46.0$] & $-74.1$ [$-77.9$, $-45.3$] & $-59.4$ [$-67.9$, $-46.5$] \\
 Fine-tuned $\gamma{=}0$ vs MSE & $-33.6$ [$-45.8$, $-17.7$] & $-44.1$ [$-60.3$, $-3.9$] & $-22.6$ [$-46.4$, $+3.6$] \\
+Fine-tuned $\gamma{=}0$ (q1--q6) vs MSE & $-30.5$ [$-43.3$, $-14.9$] & $-10.5$ [$-58.8$, $+44.0$] & $-20.2$ [$-42.6$, $+1.5$] \\
+Fine-tuned $\gamma{=}0$ (q1--q6) vs x265 & $-49.6$ [$-61.2$, $-37.3$] & $-49.2$ [$-78.0$, $-20.2$] & $-48.2$ [$-62.1$, $-38.8$] \\
 Fine-tuned $\gamma{=}1$ vs MSE & $-33.3$ [$-40.1$, $-16.9$] & $-28.9$ [$-40.7$, $+0.8$] & $-14.9$ [$-35.5$, $+12.1$] \\
 $\gamma{=}1$ vs $\gamma{=}0$ & $+1.0$ [$-4.1$, $+17.5$] & $+31.2$ [$-20.1$, $+49.7$] & $+11.5$ [$-4.8$, $+37.5$] \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{YOLO26m, not used in training}} \\
 Fine-tuned $\gamma{=}0$ vs MSE & $-17.8$ [$-34.7$, $-0.4$] & $-3.6$ [$-40.5$, $+29.8$] & $-19.1$ [$-52.3$, $+6.1$] \\
 Fine-tuned $\gamma{=}0$ vs x265 & $-38.5$ [$-48.9$, $-28.4$] & $-61.5$ [$-81.5$, $-19.3$] & $-32.7$ [$-59.9$, $-19.3$] \\
+Fine-tuned $\gamma{=}0$ (q1--q6) vs MSE & $-19.4$ [$-35.0$, $-6.3$] & $-14.6$ [$-40.8$, $+31.9$] & $-14.6$ [$-40.9$, $+7.1$] \\
+Fine-tuned $\gamma{=}0$ (q1--q6) vs x265 & $-40.6$ [$-50.4$, $-32.1$] & $-63.3$ [$-81.7$, $-26.4$] & $-24.7$ [$-52.2$, $-8.7$] \\
 MSE baseline vs JPEG & $-61.9$ [$-68.6$, $-56.6$] & $-70.2$ [$-78.8$, $-62.3$] & $-62.7$ [$-71.9$, $-54.1$] \\
 Fine-tuned $\gamma{=}0$ vs JPEG & $-69.6$ [$-74.4$, $-66.3$] & $-72.8$ [$-82.6$, $-64.6$] & $-72.4$ [$-82.8$, $-67.2$] \\
 \bottomrule
@@ -147,7 +157,8 @@ Fine-tuned $\gamma{=}0$ vs JPEG & $-69.6$ [$-74.4$, $-66.3$] & $-72.8$ [$-82.6$,
 \caption{Bits per original pixel needed to reach 90\% of the AP of the detector on
 uncompressed test images (targets: all 0.509, tiny 0.189, small 0.422), YOLO11m.
 ``never'': the measured curve stays below the target. Source:
-\texttt{results/coco/fixed\_points\_yolo11m\_test\_m2.txt}.}
+\texttt{results/coco/fixed\_points\_yolo11m\_test\_m2.txt}; the q1--q6 row from
+\texttt{fixed\_points\_yolo11m\_test\_highq.txt}.}
 \label{tab:fixed}
 \small
 \begin{tabular}{@{}lccccc@{}}
@@ -158,17 +169,27 @@ JPEG & 1.271 & 1.491 & 1.843 & 1.191 & 0.899 \\
 x265 & 0.724 & 0.834 & 1.082 & 0.786 & 0.479 \\
 MSE baseline & 0.634 & 0.590 & never & 0.505 & 0.289 \\
 Fine-tuned $\gamma{=}0$ (q1--q4) & never & never & never & 0.247 & 0.182 \\
+Fine-tuned $\gamma{=}0$ (q1--q6) & 0.626 & 0.663 & never & 0.248 & 0.182 \\
 Fine-tuned $\gamma{=}1$ (q1--q4) & never & 0.275 & never & 0.316 & 0.229 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:fixed} shows the limit of the present curves. Where they reach the target
-(medium and large objects) the fine-tuned codecs need about half the bits of the MSE
-codec, but on all objects and on small ones they never reach it, because their highest
-level (q4, about 0.4 bpp) stops at AP 0.50. The single $\gamma=1$ entry on tiny objects
-rests on one point (q3) that sits above its neighbours, so we do not read it as a gain.
-Fine-tuning q5 and q6 is needed before this table can be compared fairly.
+Table~\ref{tab:fixed} shows where fine-tuning helps and where it stops. On medium and
+large objects the fine-tuned codec reaches the target with about half the bits of the
+MSE codec. With q5 and q6 added it also reaches the target on all objects, but at
+0.626~bpp, the same as the MSE codec (0.634): the two higher levels add rate without
+adding much AP (q4 0.503, q5 0.505, q6 0.519), while the MSE curve keeps rising to 0.547.
+On tiny objects it needs more bits than the MSE codec (0.663 against 0.590), and on small
+objects neither learned codec reaches the target; only x265 and JPEG do, at 1.1~bpp and
+above. With YOLO26m the picture is milder: all objects 0.425 against 0.582~bpp, tiny
+0.293 against 0.275, small never against 0.748
+(\texttt{fixed\_points\_yolo26m\_test\_highq.txt}). So the saving of fine-tuning is a
+low-rate effect: it is large below about 0.4~bpp and gone near 0.7~bpp. A fixed task
+weight $\lambda_t$ for every level is the likely cause, since at high rate the task term
+no longer falls (validation task loss 4.2 at q5 and 4.1 at q6, about the same as at
+q4, 4.18), while the pixel error keeps falling. The single $\gamma=1$ entry on tiny objects rests on one point (q3) that sits above
+its neighbours, so we do not read it as a gain.
 
 
 \begin{figure}[h]
@@ -178,8 +199,9 @@ Fine-tuning q5 and q6 is needed before this table can be compared fairly.
 uncompressed images. Both fine-tuned curves sit left of the MSE curve on all objects,
 i.e.\ fewer bits for the same AP, and far left of JPEG and x265. On tiny and small
 objects the $\gamma=1$ curve is not left of the $\gamma=0$ curve, and with about 170
-tiny objects single points move by a few AP from one level to the next. No fine-tuned
-curve reaches the high-accuracy end, where x265 and the MSE codec continue.}
+tiny objects single points move by a few AP from one level to the next. The $\gamma=0$
+curve has q5 and q6 too: it flattens there, and above about 0.6~bpp the MSE codec
+catches up and x265 and the MSE codec continue to higher AP.}
 \label{fig:curves}
 \end{figure}
 
@@ -291,9 +313,10 @@ much over the MSE codec as the detection loss does, at a higher rate.
 compared with JPEG, x265 and the MSE codec by BD-rate and bitrate at 90\% of reference AP
 per size bin, with an ablation over $\gamma$. All of it exists and is reproducible from
 the repository. What it shows is that the size weight does not beat the size-blind
-loss, and the second look confirms it. Before M3 we will (a) fine-tune q5 and q6 so the
-curves reach the 90\% target, (b) reproduce the prior method of
-\citet{iino2024auxiliary}, and (c) explain the negative result rather than tune around it.
+loss, and the second look confirms it. The fine-tuned q5 and q6 are done and show that
+the saving of fine-tuning holds only at low rate. Before M3 we will (a) reproduce the
+prior method of \citet{iino2024auxiliary}, and (b) explain the negative result and the
+high-rate flattening rather than tune around them.
 
 \begin{table}[h]
 \centering
@@ -306,13 +329,14 @@ reported numbers.}
 \midrule
 M2 (Wk 6) -- completed & MSE \texttt{cheng2020-attn} end to end with real coding;
   training loop with the frozen detector and its weight check; size-weighted loss and its
-  tests; $\lambda$ tuning on validation; fine-tuned curves q1--q4 for $\gamma\in\{0,1\}$;
-  second look with the feature loss.
+  tests; $\lambda$ tuning on validation; fine-tuned curves q1--q4 for $\gamma\in\{0,1\}$
+  and q5--q6 for $\gamma=0$; second look with the feature loss.
   & Evaluation per size bin for both detectors; BD-rate with paired bootstrap; JPEG and
   bpp@90\% for the learned codecs; anchor-assignment check; figures; repository, READMEs,
   tests and fixed seeds. \\
-M3 (Wk 9) -- planned & q5--q6 fine-tuned; reproduce \citet{iino2024auxiliary}; analysis
-  of why the size weight does not help (where the bits go, per size bin).
+M3 (Wk 9) -- planned & Reproduce \citet{iino2024auxiliary}; analysis of why the size
+  weight does not help (where the bits go, per size bin) and why the curve flattens at
+  high rate.
   & Final comparison with intervals on the test split; YOLO26m check of every model;
   Limitations section; demo. Report and talk are shared by both. \\
 \bottomrule
@@ -322,11 +346,11 @@ M3 (Wk 9) -- planned & q5--q6 fine-tuned; reproduce \citet{iino2024auxiliary}; a
 \section{Next Steps}
 \label{sec:next}
 \begin{itemize}[nosep,leftmargin=*]
-  \item \textbf{Week 7.} Fine-tune q5 and q6 with the size-blind detection loss, so that
-  the curves reach the 90\% target of Table~\ref{tab:fixed}. Analyse the negative
-  result: the share of bits each model spends inside tiny, small and large boxes, from
-  the rate estimate per latent position, to see whether the weight moves bits at all.
-  \item \textbf{Week 8.} Fine-tune q5 and q6; reproduce the auxiliary-loss method of
+  \item \textbf{Week 7.} Analyse the negative result: the share of bits each model spends
+  inside tiny, small and large boxes, from the rate estimate per latent position, to see
+  whether the weight moves bits at all. The same measure on q4--q6 shows where the extra
+  bits of the high levels go, now that they add little AP.
+  \item \textbf{Week 8.} Reproduce the auxiliary-loss method of
   \citet{iino2024auxiliary} at the same rate points, as the prior ICM method.
   \item \textbf{Week 9.} Final test-split tables with both detectors, figures,
   Limitations, report and demo.

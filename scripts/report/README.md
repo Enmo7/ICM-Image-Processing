@@ -16,7 +16,8 @@ the figures a minute):
 python scripts/evaluate_curves.py --gt data/coco/gt_val500.json --results results/coco \
     --tag yolo11m --anchor jpeg --only x265_crf cheng2020_mse cheng2020_task_g00 \
     cheng2020_task_g10 --split test --label m2
-python scripts/report/curve_figure.py --summary results/coco/summary_yolo11m_test_m2.json
+python scripts/report/curve_figure.py --summary results/coco/summary_yolo11m_test_m2.json \
+    results/coco/summary_yolo11m_vs_cheng2020_mse_test_highq.json   # adds q5, q6
 python scripts/report/qualitative.py --tag yolo11m
 ```
 
