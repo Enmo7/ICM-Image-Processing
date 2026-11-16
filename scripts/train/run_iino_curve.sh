@@ -9,12 +9,16 @@
 # both curves follow one rule. q3 is the val pilot (run_iino_pilot.sh), same settings.
 # Compared with: the MSE codec, x265, and our fine-tuned gamma 0 curve (the run without
 # the branch), both detectors; then bpp@90% and the bit measurement on test.
+# GPU cap 0.35, not 0.25: at q4-q6 the latent is wider (192 channels) and the branch
+# no longer fits in 2 GB. The cap is memory only; it changes no result. If any training
+# fails, the script stops before evaluation, so no partial curve is ever scored.
 set -u
 P=.venv/Scripts/python
 W11="F:/New Try Uniface/yolo11m.pt"
 W26=weights/yolo26m.pt
 GT=data/coco/gt_val500.json
 C=cheng2020_iino
+failed=0
 
 [ -d runs/finetune/curve_q3_iino ] || cp -r runs/finetune/v4_q3_iino runs/finetune/curve_q3_iino
 models=()
@@ -24,13 +28,15 @@ for q in 1 2 3 4 5 6; do
         $P scripts/train/finetune.py --quality $q --gamma 0.0 --lambda-t 0.2 --mse-scale 0.25 \
             --gt data/coco/gt_pool.json --steps 6000 --every 500 --batch 2 --crop 256 \
             --weights "$W11" --aux-alpha 0.5 --aux-lr 1e-4 --aux-warmup 4000 \
-            --out runs/finetune/$run || { echo "FAILED training $run"; continue; }
+            --gpu-share 0.35 --out runs/finetune/$run \
+            || { echo "FAILED training $run"; failed=1; continue; }
     fi
     $P scripts/codecs/cheng2020.py --manifest data/coco/manifest_val500.json \
         --results results/coco --split test --qualities $q --workers 6 \
         --codec $C --checkpoint runs/finetune/$run/best.pth || echo "FAILED coding $run"
     models+=(--model iino_q$q=$q:runs/finetune/$run/best.pth)
 done
+[ $failed = 0 ] || { echo "training failed: not scoring a partial curve"; exit 1; }
 
 for pair in "yolo11m $W11" "yolo26m $W26"; do
     tag=${pair%% *}; w=${pair#* }
