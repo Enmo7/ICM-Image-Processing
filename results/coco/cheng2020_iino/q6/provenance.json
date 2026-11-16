@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-16T15:32:38+00:00",
+ "command": [
+  "scripts/codecs/cheng2020.py",
+  "--manifest",
+  "data/coco/manifest_val500.json",
+  "--results",
+  "results/coco",
+  "--split",
+  "test",
+  "--qualities",
+  "6",
+  "--workers",
+  "6",
+  "--codec",
+  "cheng2020_iino",
+  "--checkpoint",
+  "runs/finetune/curve_q6_iino/best.pth"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "git": {
+  "commit": "dea03d3c7623a9466383cbfc40a799321ffa7664",
+  "dirty": false
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": "1.2.8"
+ },
+ "settings": {
+  "codec": "cheng2020_iino",
+  "quality": 6,
+  "manifest": "data/coco/manifest_val500.json",
+  "results": "results/coco",
+  "qualities": [
+   6
+  ],
+  "checkpoint": "runs/finetune/curve_q6_iino/best.pth",
+  "split": "test",
+  "workers": 6
+ },
+ "hashes": {}
+}

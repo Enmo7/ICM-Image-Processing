@@ -1,0 +1,29 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         5.165      0.585      0.202      0.438      0.366      0.676      0.753
+cheng2020_iino/q1      0.150      0.420      0.102      0.273      0.202      0.533      0.623
+cheng2020_iino/q2      0.198      0.457      0.190      0.304      0.260      0.544      0.621
+cheng2020_iino/q3      0.264      0.472      0.150      0.311      0.252      0.593      0.663
+cheng2020_iino/q4      0.370      0.492      0.196      0.349      0.278      0.572      0.738
+cheng2020_iino/q5      0.519      0.533      0.225      0.381      0.314      0.611      0.719
+cheng2020_iino/q6      0.730      0.545      0.234      0.381      0.329      0.638      0.748
+cheng2020_mse/q1       0.175      0.408      0.118      0.259      0.197      0.519      0.645
+cheng2020_mse/q2       0.255      0.450      0.178      0.286      0.232      0.538      0.677
+cheng2020_mse/q3       0.370      0.501      0.194      0.333      0.282      0.591      0.704
+cheng2020_mse/q4       0.620      0.531      0.189      0.363      0.313      0.608      0.741
+cheng2020_mse/q5       0.830      0.559      0.215      0.406      0.346      0.641      0.765
+cheng2020_mse/q6       1.094      0.568      0.220      0.409      0.353      0.660      0.725
+BD-rate cheng2020_iino vs cheng2020_mse on AP_all: -13.6% [-27.8, -1.7]  P(gain)=0.97  over 0.42-0.55; best cheng2020_mse 0.57, cheng2020_iino 0.55
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_iino vs cheng2020_mse on AP_tiny: -24.8% [-52.5, +4.2]  P(gain)=0.95  over 0.12-0.22; best cheng2020_mse 0.22, cheng2020_iino 0.23
+BD-rate cheng2020_iino vs cheng2020_mse on AP_small: -26.7% [-44.0, +1.9]  P(gain)=0.96  over 0.27-0.38; best cheng2020_mse 0.41, cheng2020_iino 0.38
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_iino vs cheng2020_mse on AP_coco_small: -21.5% [-38.4, +2.8]  P(gain)=0.94  over 0.20-0.33; best cheng2020_mse 0.35, cheng2020_iino 0.33
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_iino vs cheng2020_mse on AP_medium: -24.3% [-47.5, +2.0]  P(gain)=0.96  over 0.53-0.64; best cheng2020_mse 0.66, cheng2020_iino 0.64
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 2
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_iino vs cheng2020_mse on AP_large: -9.0% [-42.3, +31.5]  P(gain)=0.74  over 0.64-0.75; best cheng2020_mse 0.76, cheng2020_iino 0.75
+-> results\coco\summary_yolo26m_vs_cheng2020_mse_test_iino.json

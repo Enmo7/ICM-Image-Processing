@@ -122,8 +122,8 @@ means fewer bits at equal AP; the interval is the 95\% paired bootstrap (200 dra
 \caption{BD-rate (\%) per size bin, YOLO11m, test split. Source:
 \texttt{results/coco/curves\_yolo11m\_*\_test\_*.txt}; the JPEG rows from
 \texttt{curves\_yolo11m\_vs\_jpeg\_test\_m2.txt} and \texttt{curves\_yolo26m\_vs\_jpeg\_test\_m2.txt};
-the q1--q6 rows from \texttt{curves\_*\_vs\_*\_test\_highq.txt}. Rows without a range use
-q1--q4.}
+the q1--q6 rows from \texttt{curves\_*\_vs\_*\_test\_highq.txt}, Iino from
+\texttt{curves\_*\_vs\_*\_test\_iino.txt}. Rows without a range use q1--q4.}
 \label{tab:prelim}
 \small
 \begin{tabular}{@{}llll@{}}
@@ -140,6 +140,8 @@ Fine-tuned $\gamma{=}0$ vs x265 & $-53.6$ [$-63.3$, $-46.0$] & $-74.1$ [$-77.9$,
 Fine-tuned $\gamma{=}0$ vs MSE & $-33.6$ [$-45.8$, $-17.7$] & $-44.1$ [$-60.3$, $-3.9$] & $-22.6$ [$-46.4$, $+3.6$] \\
 Fine-tuned $\gamma{=}0$ (q1--q6) vs MSE & $-30.5$ [$-43.3$, $-14.9$] & $-10.5$ [$-58.8$, $+44.0$] & $-20.2$ [$-42.6$, $+1.5$] \\
 Fine-tuned $\gamma{=}0$ (q1--q6) vs x265 & $-49.6$ [$-61.2$, $-37.3$] & $-49.2$ [$-78.0$, $-20.2$] & $-48.2$ [$-62.1$, $-38.8$] \\
+Iino et al.\ (q1--q6) vs MSE & $-19.3$ [$-34.2$, $-1.9$] & $-19.4$ [$-43.9$, $+16.9$] & $-13.3$ [$-34.6$, $+12.5$] \\
+Iino et al.\ (q1--q6) vs fine-tuned $\gamma{=}0$ & $+15.2$ [$-5.0$, $+36.0$] & $+17.4$ [$-47.0$, $+88.5$] & $+12.2$ [$-7.7$, $+41.6$] \\
 Fine-tuned $\gamma{=}1$ vs MSE & $-33.3$ [$-40.1$, $-16.9$] & $-28.9$ [$-40.7$, $+0.8$] & $-14.9$ [$-35.5$, $+12.1$] \\
 $\gamma{=}1$ vs $\gamma{=}0$ & $+1.0$ [$-4.1$, $+17.5$] & $+31.2$ [$-20.1$, $+49.7$] & $+11.5$ [$-4.8$, $+37.5$] \\
 \midrule
@@ -148,6 +150,7 @@ Fine-tuned $\gamma{=}0$ vs MSE & $-17.8$ [$-34.7$, $-0.4$] & $-3.6$ [$-40.5$, $+
 Fine-tuned $\gamma{=}0$ vs x265 & $-38.5$ [$-48.9$, $-28.4$] & $-61.5$ [$-81.5$, $-19.3$] & $-32.7$ [$-59.9$, $-19.3$] \\
 Fine-tuned $\gamma{=}0$ (q1--q6) vs MSE & $-19.4$ [$-35.0$, $-6.3$] & $-14.6$ [$-40.8$, $+31.9$] & $-14.6$ [$-40.9$, $+7.1$] \\
 Fine-tuned $\gamma{=}0$ (q1--q6) vs x265 & $-40.6$ [$-50.4$, $-32.1$] & $-63.3$ [$-81.7$, $-26.4$] & $-24.7$ [$-52.2$, $-8.7$] \\
+Iino et al.\ (q1--q6) vs fine-tuned $\gamma{=}0$ & $+11.9$ [$-6.3$, $+28.8$] & $-16.0$ [$-57.2$, $+29.9$] & $-10.7$ [$-23.7$, $+20.1$] \\
 MSE baseline vs JPEG & $-61.9$ [$-68.6$, $-56.6$] & $-70.2$ [$-78.8$, $-62.3$] & $-62.7$ [$-71.9$, $-54.1$] \\
 Fine-tuned $\gamma{=}0$ vs JPEG & $-69.6$ [$-74.4$, $-66.3$] & $-72.8$ [$-82.6$, $-64.6$] & $-72.4$ [$-82.8$, $-67.2$] \\
 \bottomrule
@@ -237,7 +240,16 @@ zero; on large objects it is significantly worse ($+25.1\%$, interval $+6.8$ to
 $+66.6$). The hypothesis that this weight saves bits for small objects is not
 supported so far. (3) The oracle ROI encoder of M1 still keeps a large lead on small
 objects ($-77.9\%$ against x265) because it is given the true boxes; it is a ceiling,
-not a competitor.
+not a competitor. (4) The prior method, the auxiliary branch of
+\citet{iino2024auxiliary}, reproduced at q1--q6 with the same settings plus their
+$\alpha=0.5$, saves 19.3\% against the MSE codec but does not beat our fine-tuning
+without the branch: $+15.2\%$ (YOLO11m) and $+11.9\%$ (YOLO26m) bits on all objects,
+intervals crossing zero. Their 27.7\% gain is not reproduced. Our setting differs in
+ways their argument depends on: YOLO11m is shallower than their Faster R-CNN
+ResNeXt-101, so the codec already gets a usable gradient; our branch ends in a YOLO head;
+and it trains for about 10,000 steps rather than 80 epochs, staying a weak detector
+(loss about 9.2 against 4.3 for YOLO11m). Its bit allocation per size bin is the same as
+without the branch.
 
 \section{Challenges \& Deviations from the M1 Plan}
 \label{sec:challenges}
@@ -381,8 +393,10 @@ the repository. What it shows is that the size weight does not beat the size-bli
 loss, and the second look confirms it. The fine-tuned q5 and q6 are done and show that
 the saving of fine-tuning holds only at low rate, and the bit measurement explains both
 findings (Table~\ref{tab:bits}). A direct price on the bits inside small boxes, tried on
-validation only, did not pass its rule either. Before M3 we will reproduce the prior
-method of \citet{iino2024auxiliary}, the reference any ICM claim must be measured against.
+validation only, did not pass its rule either. The prior method of
+\citet{iino2024auxiliary} is reproduced at q1--q6 on the test split and does not beat
+plain fine-tuning in our setting. Across four attempts (two size weights, a rate price,
+an auxiliary branch), none moves the codec's bits towards small objects.
 
 \begin{table}[h]
 \centering
@@ -397,12 +411,13 @@ M2 (Wk 6) -- completed & MSE \texttt{cheng2020-attn} end to end with real coding
   training loop with the frozen detector and its weight check; size-weighted loss and its
   tests; $\lambda$ tuning on validation; fine-tuned curves q1--q4 for $\gamma\in\{0,1\}$
   and q5--q6 for $\gamma=0$; second look with the feature loss; bit measurement per
-  size bin; rate price inside small boxes (validation).
+  size bin; rate price inside small boxes (validation); reproduction of
+  \citet{iino2024auxiliary}.
   & Evaluation per size bin for both detectors; BD-rate with paired bootstrap; JPEG and
   bpp@90\% for the learned codecs; anchor-assignment check; figures; repository, READMEs,
   tests and fixed seeds. \\
-M3 (Wk 9) -- planned & Reproduce \citet{iino2024auxiliary}; write up the three
-  negative results as one finding.
+M3 (Wk 9) -- planned & Budget check (longer runs at q3 on validation); write up the
+  four negative results as one finding.
   & Final comparison with intervals on the test split; YOLO26m check of every model;
   Limitations section; demo. Report and talk are shared by both. \\
 \bottomrule
@@ -412,10 +427,10 @@ M3 (Wk 9) -- planned & Reproduce \citet{iino2024auxiliary}; write up the three
 \section{Next Steps}
 \label{sec:next}
 \begin{itemize}[nosep,leftmargin=*]
-  \item \textbf{Weeks 7--8.} Reproduce the auxiliary-loss method of
-  \citet{iino2024auxiliary} at the same rate points, as the prior ICM method, and
-  measure where its bits go with the same tool, to see whether any of the methods
-  changes the allocation for small objects.
+  \item \textbf{Weeks 7--8.} Test the one explanation shared by every negative result,
+  the training budget: plain fine-tuning and the auxiliary branch at q3 with three
+  times the steps, on validation only, and the bit measurement on both. If the
+  allocation still does not move, the limit is the loss form, not the budget.
   \item \textbf{Week 9.} Final test-split tables with both detectors, figures,
   Limitations, report and demo.
 \end{itemize}

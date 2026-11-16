@@ -6,6 +6,55 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-17 (later) — Iino et al. reproduction: full curve on test
+
+**What** (`scripts/train/run_iino_curve.sh`). q1–q6 with the auxiliary branch, settings
+of the pilot below, best.pth like the fine-tuned gamma 0 curve it is compared with
+(same loss without the branch). The first launch lost q1 (Windows paging file) and
+q4–q6 (GPU cap 0.25 too small for the 192-channel latent plus the branch); they were
+rerun at cap 0.35, which changes memory only, and the script now refuses to score a
+partial curve. Test split, 100 images.
+
+BD-rate of Iino (%, 95% interval; `curves_*_test_iino.txt`):
+
+| Detector, anchor | all | tiny | small |
+|---|---|---|---|
+| YOLO11m vs our fine-tuned gamma 0 | +15.2 [-5.0, +36.0] | +17.4 [-47.0, +88.5] | +12.2 [-7.7, +41.6] |
+| YOLO11m vs MSE codec | -19.3 [-34.2, -1.9] | -19.4 [-43.9, +16.9] | -13.3 [-34.6, +12.5] |
+| YOLO11m vs x265 | -39.5 [-56.9, -28.1] | -60.3 [-71.2, -41.2] | -41.2 [-56.0, -31.9] |
+| YOLO26m vs our fine-tuned gamma 0 | +11.9 [-6.3, +28.8] | -16.0 [-57.2, +29.9] | -10.7 [-23.7, +20.1] |
+| YOLO26m vs MSE codec | -13.6 [-27.8, -1.7] | -24.8 [-52.5, +4.2] | -26.7 [-44.0, +1.9] |
+| YOLO26m vs x265 | -35.3 [-48.4, -20.1] | -59.4 [-74.1, -37.4] | -35.9 [-53.7, -15.9] |
+
+(For scale, our fine-tuned gamma 0 over q1–q6: -30.5 vs MSE and -49.6 vs x265 with
+YOLO11m.) bpp@90% (`fixed_points_*_test_iino.txt`), point estimates without intervals:
+
+| Detector | codec | all | tiny | small | medium | large |
+|---|---|---|---|---|---|---|
+| YOLO11m | Iino | 0.555 | 0.689 | never | 0.326 | 0.181 |
+| YOLO11m | fine-tuned gamma 0 | 0.626 | 0.663 | never | 0.248 | 0.182 |
+| YOLO26m | Iino | 0.485 | 0.187 | never | 0.484 | 0.286 |
+| YOLO26m | fine-tuned gamma 0 | 0.425 | 0.293 | never | 0.357 | 0.240 |
+
+Bits (`bits_table_iino_test.txt`): Iino's density per size bin is within 0.06 of the
+run without the branch at every level, on densities of 1.5–2.5 (q3 tiny -0.04 [-0.08,
+-0.01], q6 +0.00).
+
+**Reading.** The auxiliary branch does not improve on fine-tuning without it in our
+setting. Against our fine-tuned codec the point estimates on all objects are worse with
+both detectors (+15% and +12% bits) and every interval crosses zero; it still saves
+bits against the MSE codec (-19%) and x265 (-40%), as any detector-aware fine-tuning
+does here. The paper's 27.7% gain is not reproduced. Three differences can explain it,
+and none is tested: (1) the paper's motivation is a DEEP detector (Faster R-CNN with
+ResNeXt-101 FPN) that passes little gradient to the codec; YOLO11m is shallower; (2)
+budget: their codec and branch train 80 epochs on COCO train2017, ours fine-tune 6000
+steps, and our branch stays a weak detector (loss about 9.2 against 4.3 for YOLO11m on
+decoded crops); (3) our head is YOLO, not Faster R-CNN. Model selection also differs:
+best.pth fell at steps 1500/4000/6000/6000/4500/4500 (q1–q6) for the run without the
+branch and 6000/6000/6000/5500/5500/3500 for Iino, whose validation loss includes the
+still-falling branch term. Like our size weight and rate price, the branch leaves the
+bit allocation where plain fine-tuning puts it.
+
 ## 2026-11-17 — Iino et al. (ICIP 2024) reproduction: pilot at q3 on val
 
 **What** (`scripts/train/aux_branch.py`, `aux_training.py`, `run_iino_pilot.sh`). The
