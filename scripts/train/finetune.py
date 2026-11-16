@@ -19,6 +19,7 @@ import torch
 from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codecs"))
+from aux_training import AuxTerm                                # noqa: E402
 from cheng_model import load_codec                              # noqa: E402
 from crops import Crops, collate                                # noqa: E402
 from feature_loss import FeatureLoss                            # noqa: E402
@@ -47,6 +48,11 @@ def main():
                        persistent_workers=True)
     val = DataLoader(Crops(a.gt, a.data, "val", a.crop, fixed=True, repeat=4), a.batch,
                      collate_fn=collate)
+    branch = None               # Iino et al.'s auxiliary branch, when --aux-alpha > 0
+    if a.aux_alpha > 0:
+        branch = AuxTerm(model, a.device, a.aux_lr)
+        branch.warm_up(model, train, a.aux_warmup, a.device, out / "warmup.jsonl")
+        terms.append(("aux", a.lambda_t * a.aux_alpha, branch))
 
     best, step = float("inf"), 0
     while step < a.steps:
@@ -57,6 +63,8 @@ def main():
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             net_opt.step()
+            if branch is not None:
+                branch.step()
             aux_opt.zero_grad(set_to_none=True)
             model.aux_loss().backward()
             aux_opt.step()
@@ -74,6 +82,8 @@ def main():
             if step == a.steps:
                 break
     torch.save(model.state_dict(), out / "last.pth")
+    if branch is not None:      # kept for inspection; evaluation never loads it
+        torch.save(branch.branch.state_dict(), out / "aux_branch.pth")
 
 
 if __name__ == "__main__":

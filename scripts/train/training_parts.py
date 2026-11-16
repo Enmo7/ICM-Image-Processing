@@ -17,6 +17,11 @@ def arguments():
                     help="multiplies lambda_d; below 1 frees bits pixels no longer claim")
     ap.add_argument("--rate-weight", type=float, default=1.0,
                     help="price of bits in cells of tiny/small boxes (rate_weight.py); 1 = off")
+    ap.add_argument("--aux-alpha", type=float, default=0.0,
+                    help="Iino et al.'s auxiliary branch on the latent (aux_branch.py); 0 = off")
+    ap.add_argument("--aux-lr", type=float, default=1e-4, help="the branch's learning rate")
+    ap.add_argument("--aux-warmup", type=int, default=4000,
+                    help="steps the branch trains alone before the codec moves")
     ap.add_argument("--weights", required=True, help="the frozen detector")
     ap.add_argument("--out", required=True)
     ap.add_argument("--gt", default="data/coco/gt_val500.json")

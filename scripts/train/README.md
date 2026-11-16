@@ -8,6 +8,8 @@
 | `crops.py` | Crops of a COCO split at original scale, with boxes in YOLO's batch format |
 | `feature_loss.py` | Feature distance on the detector's stride-8 layer (P3), weighted by `w(a)` inside the boxes: the M1 fallback |
 | `objective.py` | `R + lambda_d D + lambda_t task + lambda_f feat`, and each quality level's `lambda_d` |
+| `aux_branch.py` | Iino et al. (ICIP 2024): small detector on the latent y_hat (paper's Table 1 stem and ResNeXt stages, YOLO head), training only |
+| `aux_training.py` | Hook on the decoder input, the `aux` loss term (`--aux-alpha`, paper: 0.5), and the branch's warm-up on the frozen codec (`--aux-warmup`) |
 | `rate_weight.py` | `--rate-weight rho`: bits in latent cells touched by tiny/small boxes cost `rho` in the loss (the log keeps the true rate) |
 | `training_parts.py` | The two optimizers, and validation on fixed crops |
 | `finetune.py` | Training loop for one quality level; writes `best.pth` (lowest val loss) and `last.pth` (final step; used for comparisons from 2026-11-15) |
@@ -17,6 +19,7 @@
 | `run_lambda_sweep.sh` | First tuning round: `lambda_t` on the 300 train images |
 | `run_pool_sweep.sh` | Second round: the larger pool, pixel term kept or reduced |
 | `run_curves.sh` | Four qualities, with and without size weights, coded on the test split |
+| `run_iino_pilot.sh` | One Iino run at q3 on val against `v2_q3_task_g00`: checks that the reproduction trains before its full curve |
 | `run_rate_weight.sh` | Val-only test of the rate weight (rho 0.5 and 0.2) against `v2_q3_task_g00`, with its decision rule fixed in the script before the runs |
 | `run_high_rates.sh` | q5 and q6 of the gamma 0 curve (same settings as `run_curves.sh`), coded on test, both detectors, BD-rate against MSE and x265 and bpp@90% (label `highq`) |
 | `run_second_look.sh` | Val-only second look at q3, all at `last.pth`: detection loss and feature loss, each with gamma 0 and 1, and a decision rule fixed before the runs |
