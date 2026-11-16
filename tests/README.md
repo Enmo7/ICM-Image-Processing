@@ -18,6 +18,7 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_quality.py` | PSNR / MS-SSIM identity, ordering, small-image guard |
 | `test_x265.py` | x265 round trip (needs `imageio-ffmpeg`), odd sizes, downscale, NAL split |
 | `test_cheng_model.py` | Padding, tensor round trip and one real coding round trip of cheng2020-attn |
+| `test_rate_weight.py` | Which latent cells get the rate discount, y discounted and z not, true rate kept in the log |
 | `test_size_weighted_loss.py` | `gamma = 0` equals Ultralytics' loss; the weight's cap and unit; gradients flow; a batch without boxes |
 | `test_feature_loss.py` | The feature loss's weight map cell by cell (a small box inside a large one keeps its weight); zero on identical images; gradients flow |
 | `test_report_boxes.py` | Tiny/small filter, IoU and greedy matching behind the qualitative figure |

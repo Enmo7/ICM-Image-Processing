@@ -15,6 +15,8 @@ def arguments():
     ap.add_argument("--lambda-f", type=float, default=0.0, help="feature distance; 0 = off")
     ap.add_argument("--mse-scale", type=float, default=1.0,
                     help="multiplies lambda_d; below 1 frees bits pixels no longer claim")
+    ap.add_argument("--rate-weight", type=float, default=1.0,
+                    help="price of bits in cells of tiny/small boxes (rate_weight.py); 1 = off")
     ap.add_argument("--weights", required=True, help="the frozen detector")
     ap.add_argument("--out", required=True)
     ap.add_argument("--gt", default="data/coco/gt_val500.json")
@@ -38,13 +40,13 @@ def optimizers(model, lr):
     return torch.optim.Adam(net, lr=lr), torch.optim.Adam(aux, lr=1e-3)
 
 
-def validate(model, terms, loader, device, lambda_d):
+def validate(model, terms, loader, device, lambda_d, rho=1.0):
     """Mean objective on the fixed val crops, under the same noise-free forward pass."""
     model.eval()
     rows = []
     with torch.no_grad():
         for x, boxes in loader:
             x = x.to(device)
-            rows.append(objective(model(x), x, boxes, lambda_d, terms)[1])
+            rows.append(objective(model(x), x, boxes, lambda_d, terms, rho)[1])
     model.train()
     return {k: sum(r[k] for r in rows) / len(rows) for k in rows[0]}

@@ -12,6 +12,8 @@ import math
 
 import torch.nn.functional as F
 
+from rate_weight import cell_weights, weighted_rate
+
 # lambda of each pre-trained MSE quality level (CompressAI model zoo).
 LAMBDA_MSE = {1: 0.0018, 2: 0.0035, 3: 0.0067, 4: 0.0130, 5: 0.0250, 6: 0.0483}
 
@@ -31,13 +33,22 @@ def machine_terms(detector, lambda_t, feature, lambda_f):
     return terms
 
 
-def objective(out, x, boxes, lambda_d, terms):
-    """(total loss, dict of its parts as floats, for the log)."""
+def objective(out, x, boxes, lambda_d, terms, rho=1.0):
+    """(total loss, dict of its parts as floats, for the log).
+
+    rho < 1 discounts the bits of latent cells touched by small boxes (rate_weight.py);
+    "bpp" in the log stays the true estimate, "rate_w" is what the loss saw."""
     n_pixels = x.shape[0] * x.shape[2] * x.shape[3]
     rate = rate_bpp(out["likelihoods"], n_pixels)
     dist = F.mse_loss(out["x_hat"], x) * 255 ** 2
     x_hat = out["x_hat"].clamp(0, 1)
-    total, parts = rate + lambda_d * dist, {"bpp": rate.item(), "mse": dist.item()}
+    parts = {"bpp": rate.item(), "mse": dist.item()}
+    if rho != 1.0:
+        assert x.shape[2] == x.shape[3], "rate weights assume square crops"
+        weights = cell_weights(boxes, x.shape[0], x.shape[2], rho)
+        rate = weighted_rate(out["likelihoods"], weights, n_pixels)
+        parts["rate_w"] = rate.item()
+    total = rate + lambda_d * dist
     for name, lam, fn in terms:
         value = fn(x_hat, x, boxes)
         total = total + lam * value

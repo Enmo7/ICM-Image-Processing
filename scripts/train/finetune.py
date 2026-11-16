@@ -52,7 +52,7 @@ def main():
     while step < a.steps:
         for x, boxes in train:
             x = x.to(a.device)
-            loss, _ = objective(model(x), x, boxes, lambda_d, terms)
+            loss, _ = objective(model(x), x, boxes, lambda_d, terms, a.rate_weight)
             net_opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -62,7 +62,8 @@ def main():
             aux_opt.step()
             step += 1
             if step % a.every == 0 or step == a.steps:
-                row = {"step": step, **validate(model, terms, val, a.device, lambda_d)}
+                row = {"step": step, **validate(model, terms, val, a.device, lambda_d,
+                                                a.rate_weight)}
                 with (out / "log.jsonl").open("a") as f:
                     f.write(json.dumps(row) + "\n")
                 print(row, flush=True)
