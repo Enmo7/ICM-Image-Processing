@@ -6,6 +6,39 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-16 (later) — Rate weight inside small boxes (val only): does not pass
+
+**What** (`scripts/train/rate_weight.py`, `run_rate_weight.sh`). Next to the bit
+measurement below: if a loss weight does not reach the bits, price the bits directly. In
+the rate term, the bits of latent cells (16x16) touched by a tiny or small box count
+`rho` < 1; the log and every reported rate keep the true bits. Two runs at q3, detection
+loss with gamma 0, settings of the second look, last.pth: rho 0.5 and 0.2. Control:
+`v2_q3_task_g00` (same run, rho 1). Decision rule committed before the runs (f8842c6):
+(a) tiny or small density above the control with the 95% interval above zero, AND (b)
+mean(tiny, small) gain over the MSE val curve at equal bpp above 0.0185 + 0.010.
+
+Val, YOLO11m (`results/coco/rate_weight_yolo11m.txt`, `bits_table_rate_weight_val.txt`):
+
+| Run | bpp | AP all | gain tiny | gain small | (b) mean | tiny density change | small density change | rule |
+|---|---|---|---|---|---|---|---|---|
+| control, rho 1 | 0.222 | 0.477 | -0.001 | +0.038 | 0.0185 | — | — | — |
+| rho 0.5 | 0.217 | 0.455 | -0.012 | +0.023 | 0.0055 | +0.04 [+0.01, +0.07] | +0.05 [+0.02, +0.07] | (a) yes, (b) no |
+| rho 0.2 | 0.223 | 0.466 | -0.006 | +0.035 | 0.0145 | +0.02 [-0.01, +0.05] | +0.01 [-0.00, +0.03] | no, no |
+
+**Reading.** Neither passes, so the test split is not used. The discount does move bits,
+but very little: with rho 0.5 the density of tiny and small boxes rises by about 2% of its
+value (2.57 to 2.61), and the stronger discount rho 0.2 moved even less, so at this size
+the effect is within the run-to-run noise. AP did not follow; both runs are below the
+control on all objects (medium in particular: +0.003 and +0.004 against +0.044 over the
+MSE curve). Bits in the discounted cells are about 3.6% of the training crops' rate
+(from `rate_w` against `bpp` in the logs), so even rho 0.2 lowers the loss's rate by
+only 3%: too weak a pull for 6000 steps at lr 1e-5 to reshape where a pre-trained model
+spends. Taken together with the size weight, three ways of telling the codec to favour
+small objects (detection-loss weight, feature-loss weight, rate price) all leave its
+allocation nearly where fine-tuning without them puts it. (The "extra bits" line of the
+rho 0.2 pair has huge intervals because its total rate barely differs from the
+control's; it carries no information.)
+
 ## 2026-11-16 — Where the bits go, per object size
 
 **What** (`scripts/analysis/`, run with `run_where_bits.sh`). For every learned-codec

@@ -1,0 +1,14 @@
+split val, 100 images; area share %: background 60.2  tiny 0.1  small 0.3  medium 2.9  large 36.5
+model             bpp   backg%  dens    tiny%  dens   small%  dens   mediu%  dens   large%  dens
+mse_q3         0.3169     57.6  0.96      0.2  2.41      0.6  2.43      4.9  1.67     34.0  0.93
+v2_task_g00    0.2201     55.8  0.93      0.2  2.57      0.7  2.57      5.1  1.74     35.5  0.97
+v3_q3_rw05     0.2149     55.6  0.92      0.2  2.61      0.7  2.62      5.2  1.76     35.7  0.98
+v3_q3_rw02     0.2211     55.6  0.92      0.2  2.59      0.7  2.59      5.2  1.76     35.7  0.98
+
+v3_q3_rw05 vs v2_task_g00
+density B-A   background -0.00 [-0.01, -0.00]  tiny +0.04 [+0.01, +0.07]  small +0.05 [+0.02, +0.07]  medium +0.02 [+0.01, +0.03]  large +0.00 [+0.00, +0.01]
+extra bits %  background 66.5 [58.4, 73.9]  tiny 0.1 [0.0, 0.2]  small 0.2 [-0.1, 0.4]  medium 2.7 [1.5, 4.4]  large 28.2 [21.4, 36.7]  padding 2.3 [1.5, 3.4]
+
+v3_q3_rw02 vs v2_task_g00
+density B-A   background -0.00 [-0.01, -0.00]  tiny +0.02 [-0.01, +0.05]  small +0.01 [-0.00, +0.03]  medium +0.01 [+0.00, +0.02]  large +0.01 [+0.00, +0.01]
+extra bits %  background 3.0 [-154.4, 45.8]  tiny 0.5 [0.0, 2.3]  small 1.6 [0.5, 5.4]  medium 13.4 [6.3, 43.2]  large 80.7 [45.4, 204.5]  padding 0.9 [-7.6, 7.7]

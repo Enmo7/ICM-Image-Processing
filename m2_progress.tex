@@ -357,6 +357,20 @@ about 1\% of the rate, so their budget is not the limit; what is missing is a lo
 puts bits there. One limit of the measure: a tiny box is smaller than one latent cell,
 so its density is that of the cells around it.
 
+\textbf{A direct rate price, also negative.} We then priced the bits directly: in the
+rate term, bits of latent cells touched by a tiny or small box count $\rho<1$ (the
+reported rate stays the true one). Two runs at q3 on validation, $\rho=0.5$ and $0.2$,
+against the detection-loss $\gamma=0$ run above, with a rule committed before the runs:
+the density of tiny or small boxes must rise (interval above zero) \emph{and} the mean
+gain on AP\textsubscript{tiny} and AP\textsubscript{small} must beat the control's 0.0185
+by 0.010. With $\rho=0.5$ the density rises by about 2\% of its value ($+0.04$ tiny,
+$+0.05$ small, both intervals above zero) but the gain falls to 0.0055; with $\rho=0.2$
+neither moves (density intervals cross zero, gain 0.0145). Neither passes, so the test
+split is not used. The discounted cells hold about 3.6\% of the rate on the training
+crops, so even $\rho=0.2$ lowers the rate term by only 3\%: too weak a pull to reshape a
+pre-trained model in 6000 steps. Source: \texttt{results/coco/rate\_weight\_yolo11m.txt},
+\texttt{bits\_table\_rate\_weight\_val.txt}.
+
 \section{Updated Work Breakdown \& MVP Status}
 \label{sec:workbreakdown}
 \textbf{MVP status: reached in form, not in finding.} The M1 MVP asked for
@@ -366,10 +380,9 @@ per size bin, with an ablation over $\gamma$. All of it exists and is reproducib
 the repository. What it shows is that the size weight does not beat the size-blind
 loss, and the second look confirms it. The fine-tuned q5 and q6 are done and show that
 the saving of fine-tuning holds only at low rate, and the bit measurement explains both
-findings (Table~\ref{tab:bits}). Before M3 we will (a) test, on validation only, a loss
-that weights the rate itself inside small boxes, since the measurement says the loss
-weight does not reach the bits, and (b) reproduce the prior method of
-\citet{iino2024auxiliary}.
+findings (Table~\ref{tab:bits}). A direct price on the bits inside small boxes, tried on
+validation only, did not pass its rule either. Before M3 we will reproduce the prior
+method of \citet{iino2024auxiliary}, the reference any ICM claim must be measured against.
 
 \begin{table}[h]
 \centering
@@ -384,12 +397,12 @@ M2 (Wk 6) -- completed & MSE \texttt{cheng2020-attn} end to end with real coding
   training loop with the frozen detector and its weight check; size-weighted loss and its
   tests; $\lambda$ tuning on validation; fine-tuned curves q1--q4 for $\gamma\in\{0,1\}$
   and q5--q6 for $\gamma=0$; second look with the feature loss; bit measurement per
-  size bin.
+  size bin; rate price inside small boxes (validation).
   & Evaluation per size bin for both detectors; BD-rate with paired bootstrap; JPEG and
   bpp@90\% for the learned codecs; anchor-assignment check; figures; repository, READMEs,
   tests and fixed seeds. \\
-M3 (Wk 9) -- planned & Rate weight inside small boxes, decided on validation;
-  reproduce \citet{iino2024auxiliary}.
+M3 (Wk 9) -- planned & Reproduce \citet{iino2024auxiliary}; write up the three
+  negative results as one finding.
   & Final comparison with intervals on the test split; YOLO26m check of every model;
   Limitations section; demo. Report and talk are shared by both. \\
 \bottomrule
@@ -399,12 +412,10 @@ M3 (Wk 9) -- planned & Rate weight inside small boxes, decided on validation;
 \section{Next Steps}
 \label{sec:next}
 \begin{itemize}[nosep,leftmargin=*]
-  \item \textbf{Week 7.} A direct allocation: in the rate term, the bits of latent
-  positions inside tiny and small boxes count less, so the codec can afford more of them
-  there. Tried at q3 on validation only, with a decision rule written before the runs,
-  and checked with the bit measurement of Table~\ref{tab:bits}.
-  \item \textbf{Week 8.} Reproduce the auxiliary-loss method of
-  \citet{iino2024auxiliary} at the same rate points, as the prior ICM method.
+  \item \textbf{Weeks 7--8.} Reproduce the auxiliary-loss method of
+  \citet{iino2024auxiliary} at the same rate points, as the prior ICM method, and
+  measure where its bits go with the same tool, to see whether any of the methods
+  changes the allocation for small objects.
   \item \textbf{Week 9.} Final test-split tables with both detectors, figures,
   Limitations, report and demo.
 \end{itemize}
