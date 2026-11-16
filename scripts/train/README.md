@@ -20,6 +20,7 @@
 | `run_pool_sweep.sh` | Second round: the larger pool, pixel term kept or reduced |
 | `run_curves.sh` | Four qualities, with and without size weights, coded on the test split |
 | `run_iino_pilot.sh` | One Iino run at q3 on val against `v2_q3_task_g00`: checks that the reproduction trains before its full curve |
+| `run_iino_curve.sh` | Iino curve q1-q6 on test (best.pth), both detectors, against the MSE codec, x265 and our gamma 0 curve; bpp@90% and bits (label `iino`) |
 | `run_rate_weight.sh` | Val-only test of the rate weight (rho 0.5 and 0.2) against `v2_q3_task_g00`, with its decision rule fixed in the script before the runs |
 | `run_high_rates.sh` | q5 and q6 of the gamma 0 curve (same settings as `run_curves.sh`), coded on test, both detectors, BD-rate against MSE and x265 and bpp@90% (label `highq`) |
 | `run_second_look.sh` | Val-only second look at q3, all at `last.pth`: detection loss and feature loss, each with gamma 0 and 1, and a decision rule fixed before the runs |

@@ -6,6 +6,40 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-17 — Iino et al. (ICIP 2024) reproduction: pilot at q3 on val
+
+**What** (`scripts/train/aux_branch.py`, `aux_training.py`, `run_iino_pilot.sh`). The
+prior method promised in M1, from the paper (arXiv 2402.08267v2): a small detector on
+the decoder's input y_hat, used in training only, loss R + lambda_d D + lambda_t (task +
+0.5 aux). Same as the paper: position before the decoder, the residual stem (RB 128 up2,
+RB 128, RB 128 up2), one ResNeXt block per stage, alpha 0.5, one target for both terms.
+Ours: a YOLO head instead of Faster R-CNN (our detector is YOLO11m); GroupNorm (two crops
+per batch); the branch first trains alone for 4000 steps on the frozen codec, because
+the paper trains everything 80 epochs on COCO train2017 and our codec gets 6000 steps.
+The pilot is a check that the reproduction trains, not a gate on its AP: Iino is a
+baseline, and is not tuned.
+
+| Check | Result |
+|---|---|
+| branch loss during warm-up | 11.85 -> 10.03 (500 to 4000 steps) |
+| branch loss during joint training | 9.83 -> 9.14 (step 500 to 6000) |
+| detector unchanged | yes (finetune.py stops otherwise) |
+| val task term at step 6000 | 4.297 (control `v2_q3_task_g00`: 4.307) |
+
+Val, YOLO11m, last.pth (`results/coco/iino_pilot_yolo11m.txt`, `bits_table_iino_val.txt`):
+
+| Run | bpp | AP all | gain all | gain tiny | gain small | tiny density | small density |
+|---|---|---|---|---|---|---|---|
+| control, no branch | 0.222 | 0.477 | +0.037 | -0.001 | +0.038 | 2.57 | 2.57 |
+| Iino | 0.227 | 0.474 | +0.033 | -0.005 | +0.042 | 2.55 | 2.54 |
+
+(gain = AP minus the MSE val curve at the same bpp.) The reproduction trains and lands
+where the run without the branch lands, at one point on 100 images. Its bit allocation
+is the same (small density -0.03 [-0.06, -0.00], tiny -0.02 [-0.06, +0.01]). The branch
+stays a weak detector (loss 9.1 against 4.3 for YOLO11m on decoded crops), which limits
+how much it can teach the encoder in this budget. The full curve q1-q6 on test
+(`run_iino_curve.sh`, best.pth like the gamma 0 curve) decides.
+
 ## 2026-11-16 (later) — Rate weight inside small boxes (val only): does not pass
 
 **What** (`scripts/train/rate_weight.py`, `run_rate_weight.sh`). Next to the bit
