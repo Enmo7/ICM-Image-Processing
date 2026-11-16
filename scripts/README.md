@@ -16,6 +16,7 @@ Python after `pip install -e .[dev,detect]`.
 | `report_tables.py` | From a summary: the Markdown tables pasted into RESULTS.md and the report (never retype numbers) |
 | `codecs/x265.py`, `codecs/x265_roi.py` | HEVC anchor (QP or CRF) and the ROI oracle built from ground-truth boxes |
 | `report/curve_figure.py`, `report/qualitative.py` | Figures of the milestone reports, from files already written (see `report/README.md`) |
+| `analysis/where_bits_go.py`, `analysis/bits_table.py` | Where a learned codec spends its bits, per object size (see `analysis/README.md`) |
 
 ## Order on the real data
 

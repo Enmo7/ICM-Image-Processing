@@ -21,5 +21,6 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_size_weighted_loss.py` | `gamma = 0` equals Ultralytics' loss; the weight's cap and unit; gradients flow; a batch without boxes |
 | `test_feature_loss.py` | The feature loss's weight map cell by cell (a small box inside a large one keeps its weight); zero on identical images; gradients flow |
 | `test_report_boxes.py` | Tiny/small filter, IoU and greedy matching behind the qualitative figure |
+| `test_bit_map.py` | Bits spread from latents to pixels, padding kept, smallest box wins, region sums, density and extra-bit share |
 
 Run with `python -m pytest -q` from the project root.

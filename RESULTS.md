@@ -6,6 +6,60 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-16 — Where the bits go, per object size
+
+**What** (`scripts/analysis/`, run with `run_where_bits.sh`). For every learned-codec
+model, the bits of each latent position (the model's own estimate: 0.3169 bpp against
+0.3173 coded, MSE q3 on val) are spread over its 16x16 pixels, and each pixel is given to
+the smallest box that covers it. **Density** = bits per pixel inside a region / bits per
+pixel of the image; 1.0 = the region gets its area's share. A tiny box is smaller than one
+latent cell, so its density is that of the cells around it. Pure measurement, nothing
+chosen, so both splits are shown. Intervals: paired image bootstrap, 200 draws, seed 0.
+Full tables: `results/coco/bits_table_val.txt`, `bits_table_test.txt`.
+
+Tiny and small objects cover 0.4% of the pixels (val; test 0.5%) and receive 0.8–1.0%
+of the bits: about 2.2 to 2.8 times their area's share in every model.
+
+**1. The size weight does not move bits.** Density change, gamma 1 minus gamma 0:
+
+| Pair (val) | tiny | small | large |
+|---|---|---|---|
+| curve q3, best.pth | -0.02 [-0.04, +0.01] | -0.01 [-0.03, +0.01] | -0.01 [-0.01, -0.00] |
+| second look, detection loss, last.pth | -0.00 [-0.03, +0.02] | -0.01 [-0.02, +0.01] | +0.00 [-0.00, +0.01] |
+| second look, feature loss, last.pth | +0.02 [+0.01, +0.03] | +0.03 [+0.02, +0.04] | +0.00 [-0.00, +0.00] |
+
+Test gives the same picture. The gamma 1 models spend 3–12% more bits in all (curve q3:
+0.243 against 0.218 bpp), and of those extra bits 52–59% go to background and 33–38% to
+large objects; tiny and small get 0.8–1.0%, the same share they already had of all bits.
+Only the feature form moves anything, by about 1% of the density. This is the mechanism
+behind the negative result: the weight does reach the loss (97% of tiny boxes get an
+anchor, `scripts/train/assigned_share.py`) but it does not change where the codec puts
+its bits.
+
+**2. Fine-tuning itself does move bits a little.** Fine-tuned gamma 0 against MSE at q3:
+tiny +0.16 [+0.06, +0.25], small +0.13 [+0.06, +0.21], background -0.03 (val; test +0.12,
++0.12, -0.02). About 6% more density on small objects; the main saving is that the
+fine-tuned model spends fewer bits everywhere (0.218 against 0.317 bpp), 62% of the cut
+from background.
+
+**3. The extra bits of the high levels go where the area is.** From q4 to q6 (val):
+
+| Model | extra bits to background | large | medium | small + tiny | tiny density change |
+|---|---|---|---|---|---|
+| fine-tuned gamma 0 | 61% | 32% | 4% | 0.6% | -0.22 [-0.34, -0.10] |
+| MSE codec | 58% | 35% | 4% | 0.5% | -0.32 [-0.46, -0.19] |
+
+The density of small objects falls as the rate rises, in both codecs: the extra bits are
+pixel detail of the background and of large objects, which the detector does not need.
+This fits the flat fine-tuned curve from q4 to q6 (AP_all 0.503 to 0.519 on test).
+
+**Reading.** Small objects are cheap: doubling the bits of every tiny and small box would
+cost about 1% of the rate. So the limit for small objects is not the budget, it is that
+none of our losses tells the codec to spend there. A loss weight on the detector output
+does not; a direct allocation would (the x265 ROI oracle of 2026-11-01, or a rate weight
+per latent position from the boxes). Limit: the 16x16 cell blurs a tiny box with its
+surroundings, so "more bits near a tiny box" is what is measured.
+
 ## 2026-11-15 (later) — q5 and q6 of the fine-tuned codec (test split)
 
 **What and why** (`scripts/train/run_high_rates.sh`). The fine-tuned curve (gamma 0)
