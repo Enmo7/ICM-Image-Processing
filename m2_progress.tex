@@ -44,7 +44,9 @@ wider accuracy range, but it vanishes near 0.7~bpp, where the MSE codec catches 
 the fine-tuned codec stops short of the uncompressed AP. Our proposed extension, a size weight on the detection loss,
 did \emph{not} improve on the size-blind loss, neither in the first study nor in a
 second look decided on the validation split with a fairer selection and a second loss
-form, so we report it as a negative result.
+form, so we report it as a negative result. A measurement of where each model spends its
+bits shows why: the weight does not move bits towards small objects at all, although
+they hold under 1\% of the bits and would be cheap to serve.
 \end{abstract}
 
 \section{Recap}
@@ -245,8 +247,10 @@ not a competitor.
   weight never reaches the loss. It is false: 97\% of tiny boxes get an anchor on the
   original images and 92\% on MSE-coded ones. A second explanation, that the models
   were picked at different points of training (next item), is ruled out by the second
-  look below. One remains open: half of all crops are already centred on a small
-  object, which may do part of the weight's job.
+  look below. A third, that the weight cannot steer the rate, is what the bit
+  measurement at the end of this section shows (Table~\ref{tab:bits}). One remains open:
+  half of all crops are already centred on a small object, which may do part of the
+  weight's job.
   \item \textbf{Unequal model selection.} We kept the checkpoint with the lowest
   validation loss. The $\gamma=1$ runs were picked at steps 2000--3500 and the
   $\gamma=0$ runs at 1500--6000, while the rate was still falling, so the two were not
@@ -306,6 +310,53 @@ our setting. We therefore report it as a negative result and do not spend the te
 on it again. One observation, not a decision: the unweighted feature loss gains about as
 much over the MSE codec as the detection loss does, at a higher rate.
 
+\subsection*{Where the bits go}
+To see why, we measured where each model spends its bits. The bits of every latent
+position (the model's own likelihood estimate: 0.3169~bpp against 0.3173 coded, MSE q3
+on validation) are spread over its $16\times16$ pixels, and each pixel is given to the
+smallest box that covers it. The \emph{density} of a region is its bits per pixel
+divided by the bits per pixel of the image: 1.0 means the region gets its area's share,
+so models of different rate can be compared. Tiny and small boxes cover 0.4\% of the
+validation pixels and receive about 2.2--2.8 times their area's share in every model,
+under 1\% of all bits.
+
+\begin{table}[h]
+\centering
+\caption{Change in bit density (B minus A) and the share of the changed bits that falls
+on tiny and small boxes, validation split, with 95\% bootstrap intervals over images.
+The test split gives the same picture. Source:
+\texttt{results/coco/bits\_table\_val.txt} and \texttt{bits\_table\_test.txt}.}
+\label{tab:bits}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{A $\rightarrow$ B} & \textbf{Tiny density} & \textbf{Small density} & \textbf{Tiny+small share} \\
+\midrule
+Detection loss, $\gamma{=}0 \rightarrow 1$ (q3) & $-0.00$ [$-0.03$, $+0.02$] & $-0.01$ [$-0.02$, $+0.01$] & 0.8\% \\
+Feature loss, $\gamma{=}0 \rightarrow 1$ (q3) & $+0.02$ [$+0.01$, $+0.03$] & $+0.03$ [$+0.02$, $+0.04$] & 1.0\% \\
+MSE $\rightarrow$ fine-tuned $\gamma{=}0$ (q3) & $+0.16$ [$+0.06$, $+0.25$] & $+0.13$ [$+0.06$, $+0.21$] & 0.8\% \\
+Fine-tuned $\gamma{=}0$, q4 $\rightarrow$ q6 & $-0.22$ [$-0.34$, $-0.10$] & $-0.20$ [$-0.29$, $-0.12$] & 0.6\% \\
+MSE, q4 $\rightarrow$ q6 & $-0.32$ [$-0.46$, $-0.19$] & $-0.31$ [$-0.40$, $-0.22$] & 0.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:bits} explains both open findings. (1) The size weight does not move
+bits: with the detection loss the density of tiny and small boxes does not change, and
+with the feature loss it changes by about 1\% of its value (densities are near 2.5). The
+$\gamma=1$ models spend 3--12\% more bits in all, but those bits go where the area is:
+52--59\% to background and 33--38\% to large objects. The weight reaches the loss
+(97\% of tiny boxes get an anchor), yet it does not steer where the codec spends.
+(2) Fine-tuning itself moves bits a little towards small objects (about $+6\%$
+density), but its saving comes mostly from spending fewer bits everywhere (0.218 against
+0.317~bpp at q3), 62\% of the cut from background. (3) From q4 to q6 about 60\% of the
+added bits go to background and a third to large objects, and the density of small
+objects falls, in both codecs. This fits the flat fine-tuned curve at high rate. The
+lesson for the method: small objects are cheap, since doubling their bits would cost
+about 1\% of the rate, so their budget is not the limit; what is missing is a loss that
+puts bits there. One limit of the measure: a tiny box is smaller than one latent cell,
+so its density is that of the cells around it.
+
 \section{Updated Work Breakdown \& MVP Status}
 \label{sec:workbreakdown}
 \textbf{MVP status: reached in form, not in finding.} The M1 MVP asked for
@@ -314,9 +365,11 @@ compared with JPEG, x265 and the MSE codec by BD-rate and bitrate at 90\% of ref
 per size bin, with an ablation over $\gamma$. All of it exists and is reproducible from
 the repository. What it shows is that the size weight does not beat the size-blind
 loss, and the second look confirms it. The fine-tuned q5 and q6 are done and show that
-the saving of fine-tuning holds only at low rate. Before M3 we will (a) reproduce the
-prior method of \citet{iino2024auxiliary}, and (b) explain the negative result and the
-high-rate flattening rather than tune around them.
+the saving of fine-tuning holds only at low rate, and the bit measurement explains both
+findings (Table~\ref{tab:bits}). Before M3 we will (a) test, on validation only, a loss
+that weights the rate itself inside small boxes, since the measurement says the loss
+weight does not reach the bits, and (b) reproduce the prior method of
+\citet{iino2024auxiliary}.
 
 \begin{table}[h]
 \centering
@@ -330,13 +383,13 @@ reported numbers.}
 M2 (Wk 6) -- completed & MSE \texttt{cheng2020-attn} end to end with real coding;
   training loop with the frozen detector and its weight check; size-weighted loss and its
   tests; $\lambda$ tuning on validation; fine-tuned curves q1--q4 for $\gamma\in\{0,1\}$
-  and q5--q6 for $\gamma=0$; second look with the feature loss.
+  and q5--q6 for $\gamma=0$; second look with the feature loss; bit measurement per
+  size bin.
   & Evaluation per size bin for both detectors; BD-rate with paired bootstrap; JPEG and
   bpp@90\% for the learned codecs; anchor-assignment check; figures; repository, READMEs,
   tests and fixed seeds. \\
-M3 (Wk 9) -- planned & Reproduce \citet{iino2024auxiliary}; analysis of why the size
-  weight does not help (where the bits go, per size bin) and why the curve flattens at
-  high rate.
+M3 (Wk 9) -- planned & Rate weight inside small boxes, decided on validation;
+  reproduce \citet{iino2024auxiliary}.
   & Final comparison with intervals on the test split; YOLO26m check of every model;
   Limitations section; demo. Report and talk are shared by both. \\
 \bottomrule
@@ -346,10 +399,10 @@ M3 (Wk 9) -- planned & Reproduce \citet{iino2024auxiliary}; analysis of why the 
 \section{Next Steps}
 \label{sec:next}
 \begin{itemize}[nosep,leftmargin=*]
-  \item \textbf{Week 7.} Analyse the negative result: the share of bits each model spends
-  inside tiny, small and large boxes, from the rate estimate per latent position, to see
-  whether the weight moves bits at all. The same measure on q4--q6 shows where the extra
-  bits of the high levels go, now that they add little AP.
+  \item \textbf{Week 7.} A direct allocation: in the rate term, the bits of latent
+  positions inside tiny and small boxes count less, so the codec can afford more of them
+  there. Tried at q3 on validation only, with a decision rule written before the runs,
+  and checked with the bit measurement of Table~\ref{tab:bits}.
   \item \textbf{Week 8.} Reproduce the auxiliary-loss method of
   \citet{iino2024auxiliary} at the same rate points, as the prior ICM method.
   \item \textbf{Week 9.} Final test-split tables with both detectors, figures,
