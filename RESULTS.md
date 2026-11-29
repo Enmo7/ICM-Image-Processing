@@ -6,6 +6,63 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-29 (later) — Budget (3x steps) and seed noise at q3, val only
+
+`scripts/train/run_budget_seeds.sh`, rules committed before the runs (5f50790). All at
+last.pth, YOLO11m, val split; table from `compare_points.py`
+(`results/coco/budget_seeds_yolo11m.txt`). Score = mean of the AP_tiny and AP_small
+gains over the MSE val curve at equal bpp.
+
+| run | bpp | AP_all | gain all | gain tiny | gain small | score |
+| --- | --- | --- | --- | --- | --- | --- |
+| g00, seed 0, 6k (v2_q3_task_g00) | 0.222 | 0.477 | +0.037 | -0.001 | +0.038 | 0.0185 |
+| g00, seed 1, 6k | 0.218 | 0.456 | +0.017 | +0.000 | +0.019 | 0.0095 |
+| g00, seed 2, 6k | 0.219 | 0.449 | +0.010 | -0.022 | +0.014 | -0.0040 |
+| g00, 18k | 0.203 | 0.478 | +0.044 | -0.024 | +0.047 | 0.0115 |
+| Iino, 6k (v4_q3_iino) | 0.227 | 0.474 | +0.033 | -0.005 | +0.042 | 0.0185 |
+| Iino, 18k | 0.205 | 0.474 | +0.040 | -0.010 | +0.039 | 0.0145 |
+
+- **Seed noise is large.** SD of the score over 3 seeds 0.0113 (2 SD = 0.0226); SD of
+  the AP_all gain 0.014. Seed 0, the run every earlier val decision used as control,
+  was the luckiest of the three.
+- (B1) 18k vs 6k, plain: -0.007, needs > 0.0226: **fails**. More steps cut the rate
+  9% (0.222 -> 0.203 bpp) at the same AP_all, but do not help tiny/small objects.
+- (B2) Iino 18k vs plain 18k: +0.003, needs > 0.0226: **fails**. The missing Iino gain
+  is not explained by our smaller training budget (at least up to 3x).
+- (S) Every earlier val decision had a margin below 2 SD: the gamma 1 second look
+  (0.0180 vs 0.0185), the feature weight, both rate weights (0.0055, ~0.0185 - 0.01).
+  They are reported as "no gain above seed noise", not as "worse". The 0.010 margin of
+  those rules was itself smaller than the seed noise; we did not know it then.
+- The test-split BD-rate intervals resample images only, so they do not include this
+  seed variance: the fine-tuning gain over MSE (-33.6%) is a one-seed number.
+
+## 2026-11-29 — Detector-checked quality choice (new method): fails on val
+
+Idea: the encoder holds the original and the frozen detector, so per image it tries
+q1, q2, ... and keeps the first level whose decoded image the detector sees like the
+original (`icm/agreement.py`: F1 of confident boxes, conf 0.25, IoU 0.5; "small" adds
+min with small-object recall). Nothing trained; levels = the g00 test curve's
+checkpoints, coded on val. Rule (487a61f): AP_all BD-rate vs the same codec at fixed
+levels below -5% with the interval below zero.
+
+| variant (YOLO11m, val) | AP_all | AP_tiny | AP_small |
+| --- | --- | --- | --- |
+| all, fallback q6 | +56.8% [-8.1, +80.4] | +13.2% | +23.6% |
+| small, fallback q6 | +70.1% [+1.0, +96.8] | +33.3% | +48.3% |
+| PSNR target (ablation, no detector) | +120.2% [+38.2, +144.7] | +19.5% | +52.5% |
+| all, fallback best (second look, 6f92685) | +36.2% [-8.7, +46.7] | +4.3% | +6.4% |
+| small, fallback best (second look) | +33.4% [-7.0, +49.2] | -14.9% | +9.3% |
+
+Positive = MORE bits than fixed levels for the same AP. **Fails; not run on test.**
+Why, from the logs: (1) at tau >= 0.9 half the images agree fully at no level, since
+the detector's confident boxes flicker even at q6 (fixed by the second look, still
+fails); (2) the fixed val curve is not monotone (AP_all q3 0.526, q4 0.505, q5 0.507),
+so climbing a level often buys a worse model; (3) agreement of confident boxes is a
+poor proxy for dataset AP, which also counts low-score detections. The detector
+signal does beat PSNR-driven adaptation (+120%), so the detector is the better guide,
+but neither beats a fixed level here. The encoder, file format and service remain as
+the production path for the fixed-level codec (`service/`).
+
 ## 2026-11-17 (later) — Iino et al. reproduction: full curve on test
 
 **What** (`scripts/train/run_iino_curve.sh`). q1–q6 with the auxiliary branch, settings
