@@ -6,6 +6,32 @@ All numbers below were produced by the scripts in this repository (commands in
 `requirements.txt`; every result folder carries a `provenance*.json` with the commit,
 settings and weight hashes. Bootstrap: 200 paired cluster draws, seed 0.
 
+## 2026-11-29 (evening) — VisDrone zero-shot stress test
+
+60 VisDrone2019-DET val images (`scripts/visdrone/subset.py`, seed 0; 4,038 objects,
+1,045 tiny, 1,665 small), COCO classes only, vans/tricycles/ignored regions as ignore
+boxes. Nothing trained or tuned on VisDrone: same detectors (at 1280 px), same codecs and
+checkpoints (g00 test curve). `scripts/visdrone/run_visdrone.sh`; files
+`results/visdrone/curves_<tag>_vs_<anchor>_test_visdrone.txt`. The detector-checked
+choice failed on COCO val, so no adaptive curve is scored here.
+
+Uncompressed AP (YOLO11m): all 0.237, tiny 0.048, small 0.17: the COCO detector itself
+sees few of VisDrone's tiny objects, so the tiny bin is near the floor for every codec.
+
+| BD-rate (%) | YOLO11m all | tiny | small | YOLO26m all | tiny | small |
+| --- | --- | --- | --- | --- | --- | --- |
+| MSE vs x265 | -31.0 [-47.4, -12.7] | +18.6 [-22.4, +66.3] | -28.6 [-38.5, -8.2] | -34.3 [-45.1, -20.0] | -24.3 [-38.0, -1.1] | -22.7 [-41.4, -2.3] |
+| fine-tuned g00 vs x265 | -33.9 [-44.1, -19.2] | +30.5 [-23.3, +81.7] | -42.8 [-58.1, -20.9] | -30.4 [-41.8, -15.3] | -19.8 [-33.3, +2.5] | -15.2 [-47.6, +4.5] |
+| fine-tuned g00 vs MSE | -4.4 [-22.7, +28.6] | +2.0 [-9.5, +12.9] | -17.4 [-37.5, -3.3] | +6.4 [-5.5, +14.1] | -6.5 [-17.6, +2.1] | +9.8 [-35.3, +43.2] |
+
+- Learned codecs keep their lead over x265 on drone images (about a third fewer bits on
+  all objects, both detectors).
+- The COCO fine-tuning gain over the MSE codec mostly does not transfer: all objects
+  -4.4% (interval crosses zero) with YOLO11m, +6.4% with YOLO26m. Only small objects
+  with YOLO11m (the training detector) keep a significant gain, -17.4% [-37.5, -3.3].
+- The fine-tuned codec spends far fewer bits at the same level (q6 0.454 vs 0.699 bpp)
+  but loses AP in step, so the curve moves along, not left of, the MSE curve.
+
 ## 2026-11-29 (later) — Budget (3x steps) and seed noise at q3, val only
 
 `scripts/train/run_budget_seeds.sh`, rules committed before the runs (5f50790). All at

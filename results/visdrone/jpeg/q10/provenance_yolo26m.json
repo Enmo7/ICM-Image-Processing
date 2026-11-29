@@ -1,0 +1,53 @@
+{
+ "date": "2026-11-29T11:53:22+00:00",
+ "command": [
+  "scripts/detect_all.py",
+  "--weights",
+  "weights/yolo26m.pt",
+  "--gt",
+  "data/visdrone/gt_val60.json",
+  "--tag",
+  "yolo26m",
+  "--data",
+  "data/visdrone",
+  "--results",
+  "results/visdrone",
+  "--imgsz",
+  "1280",
+  "--device",
+  "0",
+  "--only",
+  "jpeg",
+  "x265_crf"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "git": {
+  "commit": "7272cb6c6f168fd5dd0c8c417648cb10c56a89a3",
+  "dirty": true
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": "1.2.8"
+ },
+ "settings": {
+  "detector": {
+   "weights": "weights/yolo26m.pt",
+   "imgsz": 1280,
+   "conf": 0.05,
+   "iou": 0.7,
+   "max_det": 500,
+   "seed": 0,
+   "weights_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+  },
+  "gt": "data/visdrone/gt_val60.json",
+  "tag": "yolo26m"
+ },
+ "hashes": {}
+}

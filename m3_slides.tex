@@ -102,7 +102,13 @@ Idea & What it changes & Result (val, rule fixed first) \\
 \end{frame}
 
 \begin{frame}{Stress test: VisDrone, zero-shot}
-\todo{VisDrone table: 60 images, 67\% tiny or small objects; BD-rates vs x265 and MSE.}
+\begin{itemize}
+  \item 60 drone images, 4,038 objects, 67\% tiny or small; nothing trained on them.
+  \item Learned codecs vs x265: about \textbf{a third fewer bits} (YOLO11m $-31$ / $-34\%$, YOLO26m $-34$ / $-30\%$).
+  \item Fine-tuned vs MSE: gain mostly gone ($-4.4\%$, $+6.4\%$, intervals cross zero);
+        small objects with YOLO11m keep $-17.4\%$ [$-37.5$, $-3.3$].
+  \item The COCO detector itself is weak here (tiny AP 0.048 uncompressed).
+\end{itemize}
 \end{frame}
 
 \begin{frame}{From research code to a service}

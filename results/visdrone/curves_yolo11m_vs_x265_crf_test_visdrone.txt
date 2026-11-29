@@ -1,0 +1,74 @@
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         1.215      0.237      0.048      0.179      0.135      0.358      0.721
+cheng2020_mse/q1       0.106      0.161      0.012      0.080      0.054      0.247      0.684
+cheng2020_mse/q2       0.157      0.186      0.021      0.102      0.071      0.288      0.701
+cheng2020_mse/q3       0.238      0.201      0.028      0.126      0.088      0.323      0.680
+cheng2020_mse/q4       0.371      0.224      0.033      0.164      0.119      0.343      0.710
+cheng2020_mse/q5       0.512      0.236      0.041      0.177      0.129      0.363      0.704
+cheng2020_mse/q6       0.699      0.238      0.043      0.177      0.130      0.369      0.704
+cheng2020_task_g00/q1  0.105      0.163      0.014      0.094      0.065      0.249      0.685
+cheng2020_task_g00/q2  0.134      0.178      0.018      0.106      0.074      0.278      0.692
+cheng2020_task_g00/q3  0.170      0.195      0.023      0.110      0.077      0.308      0.715
+cheng2020_task_g00/q4  0.243      0.207      0.027      0.151      0.109      0.318      0.702
+cheng2020_task_g00/q5  0.332      0.219      0.030      0.165      0.119      0.343      0.689
+cheng2020_task_g00/q6  0.454      0.232      0.033      0.170      0.122      0.360      0.699
+jpeg/q05               0.203      0.029      0.002      0.019      0.013      0.052      0.033
+jpeg/q10               0.298      0.077      0.006      0.054      0.036      0.127      0.462
+jpeg/q20               0.447      0.147      0.017      0.090      0.062      0.239      0.605
+jpeg/q30               0.604      0.198      0.023      0.128      0.091      0.302      0.716
+jpeg/q50               0.963      0.213      0.033      0.144      0.106      0.331      0.725
+jpeg/q70               1.180      0.233      0.048      0.178      0.134      0.353      0.724
+jpeg/q90               1.747      0.235      0.048      0.176      0.133      0.359      0.732
+x265_crf/crf47         0.080      0.097      0.006      0.050      0.033      0.139      0.533
+x265_crf/crf42         0.175      0.172      0.028      0.103      0.073      0.272      0.650
+x265_crf/crf37         0.356      0.204      0.032      0.128      0.092      0.332      0.687
+x265_crf/crf32         0.612      0.229      0.045      0.157      0.117      0.355      0.723
+x265_crf/crf27         0.936      0.239      0.046      0.179      0.134      0.367      0.725
+x265_crf/crf22         1.262      0.238      0.045      0.179      0.134      0.362      0.734
+BD-rate cheng2020_mse vs x265_crf on AP_all: -31.0% [-47.4, -12.7]  P(gain)=0.99  over 0.16-0.24; best x265_crf 0.24, cheng2020_mse 0.24
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_tiny: +18.6% [-22.4, +66.3]  P(gain)=0.32  over 0.01-0.04; best x265_crf 0.05, cheng2020_mse 0.04
+BD-rate cheng2020_mse vs x265_crf on AP_small: -28.6% [-38.5, -8.2]  P(gain)=0.99  over 0.08-0.18; best x265_crf 0.18, cheng2020_mse 0.18
+BD-rate cheng2020_mse vs x265_crf on AP_coco_small: -25.4% [-34.7, -6.8]  P(gain)=0.99  over 0.05-0.13; best x265_crf 0.13, cheng2020_mse 0.13
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_medium: -23.7% [-37.3, -3.3]  P(gain)=0.99  over 0.25-0.37; best x265_crf 0.37, cheng2020_mse 0.37
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 3
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs x265_crf on AP_large: -61.9% [-89.1, +22.0]  P(gain)=0.92  over 0.68-0.71; best x265_crf 0.73, cheng2020_mse 0.71
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_all: -33.9% [-44.1, -19.2]  P(gain)=1.00  over 0.16-0.23; best x265_crf 0.24, cheng2020_task_g00 0.23
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_tiny: +30.5% [-23.3, +81.7]  P(gain)=0.24  over 0.01-0.03; best x265_crf 0.05, cheng2020_task_g00 0.03
+BD-rate cheng2020_task_g00 vs x265_crf on AP_small: -42.8% [-58.1, -20.9]  P(gain)=1.00  over 0.09-0.17; best x265_crf 0.18, cheng2020_task_g00 0.17
+BD-rate cheng2020_task_g00 vs x265_crf on AP_coco_small: -39.9% [-55.2, -14.3]  P(gain)=1.00  over 0.06-0.12; best x265_crf 0.13, cheng2020_task_g00 0.12
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_medium: -26.5% [-39.2, -8.0]  P(gain)=0.99  over 0.25-0.36; best x265_crf 0.37, cheng2020_task_g00 0.36
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 3
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_task_g00 vs x265_crf on AP_large: -64.4% [-85.0, -23.2]  P(gain)=1.00  over 0.68-0.71; best x265_crf 0.73, cheng2020_task_g00 0.71
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs x265_crf on AP_all: +192.9% [+150.4, +239.3]  P(gain)=0.00  over 0.10-0.24; best x265_crf 0.24, jpeg 0.24
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs x265_crf on AP_tiny: +232.2% [+177.9, +311.0]  P(gain)=0.00  over 0.01-0.05; best x265_crf 0.05, jpeg 0.05
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs x265_crf on AP_small: +142.1% [+106.3, +198.4]  P(gain)=0.00  over 0.05-0.18; best x265_crf 0.18, jpeg 0.18
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs x265_crf on AP_coco_small: +140.6% [+105.1, +200.0]  P(gain)=0.00  over 0.03-0.13; best x265_crf 0.13, jpeg 0.13
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs x265_crf on AP_medium: +215.6% [+171.5, +313.0]  P(gain)=0.00  over 0.14-0.36; best x265_crf 0.37, jpeg 0.36
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs x265_crf on AP_large: +172.1% [+91.5, +281.4]  P(gain)=0.00  over 0.53-0.73; best x265_crf 0.73, jpeg 0.73
+-> results\visdrone\summary_yolo11m_vs_x265_crf_test_visdrone.json

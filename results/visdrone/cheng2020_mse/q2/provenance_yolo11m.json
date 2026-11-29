@@ -1,0 +1,53 @@
+{
+ "date": "2026-11-29T14:51:41+00:00",
+ "command": [
+  "scripts/detect_all.py",
+  "--weights",
+  "F:/New Try Uniface/yolo11m.pt",
+  "--gt",
+  "data/visdrone/gt_val60.json",
+  "--tag",
+  "yolo11m",
+  "--data",
+  "data/visdrone",
+  "--results",
+  "results/visdrone",
+  "--imgsz",
+  "1280",
+  "--device",
+  "0",
+  "--only",
+  "cheng2020_mse",
+  "cheng2020_task_g00"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "git": {
+  "commit": "460ce5add69751b1b7eaa71c43e70409dfe1ef86",
+  "dirty": false
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": "1.2.8"
+ },
+ "settings": {
+  "detector": {
+   "weights": "F:/New Try Uniface/yolo11m.pt",
+   "imgsz": 1280,
+   "conf": 0.05,
+   "iou": 0.7,
+   "max_det": 500,
+   "seed": 0,
+   "weights_sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95"
+  },
+  "gt": "data/visdrone/gt_val60.json",
+  "tag": "yolo11m"
+ },
+ "hashes": {}
+}

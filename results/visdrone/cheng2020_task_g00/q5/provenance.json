@@ -1,0 +1,47 @@
+{
+ "date": "2026-11-29T14:33:20+00:00",
+ "command": [
+  "scripts/codecs/cheng2020.py",
+  "--manifest",
+  "data/visdrone/manifest_val60.json",
+  "--results",
+  "results/visdrone",
+  "--workers",
+  "6",
+  "--qualities",
+  "5",
+  "--codec",
+  "cheng2020_task_g00",
+  "--checkpoint",
+  "runs/finetune/curve_q5_g00/best.pth"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "git": {
+  "commit": "460ce5add69751b1b7eaa71c43e70409dfe1ef86",
+  "dirty": false
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": "1.2.8"
+ },
+ "settings": {
+  "codec": "cheng2020_task_g00",
+  "quality": 5,
+  "manifest": "data/visdrone/manifest_val60.json",
+  "results": "results/visdrone",
+  "qualities": [
+   5
+  ],
+  "checkpoint": "runs/finetune/curve_q5_g00/best.pth",
+  "split": null,
+  "workers": 6
+ },
+ "hashes": {}
+}

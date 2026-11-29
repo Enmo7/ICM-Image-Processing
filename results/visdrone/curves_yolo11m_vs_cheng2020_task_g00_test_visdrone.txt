@@ -1,0 +1,42 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none         1.215      0.237      0.048      0.179      0.135      0.358      0.721
+cheng2020_mse/q1       0.106      0.161      0.012      0.080      0.054      0.247      0.684
+cheng2020_mse/q2       0.157      0.186      0.021      0.102      0.071      0.288      0.701
+cheng2020_mse/q3       0.238      0.201      0.028      0.126      0.088      0.323      0.680
+cheng2020_mse/q4       0.371      0.224      0.033      0.164      0.119      0.343      0.710
+cheng2020_mse/q5       0.512      0.236      0.041      0.177      0.129      0.363      0.704
+cheng2020_mse/q6       0.699      0.238      0.043      0.177      0.130      0.369      0.704
+cheng2020_task_g00/q1  0.105      0.163      0.014      0.094      0.065      0.249      0.685
+cheng2020_task_g00/q2  0.134      0.178      0.018      0.106      0.074      0.278      0.692
+cheng2020_task_g00/q3  0.170      0.195      0.023      0.110      0.077      0.308      0.715
+cheng2020_task_g00/q4  0.243      0.207      0.027      0.151      0.109      0.318      0.702
+cheng2020_task_g00/q5  0.332      0.219      0.030      0.165      0.119      0.343      0.689
+cheng2020_task_g00/q6  0.454      0.232      0.033      0.170      0.122      0.360      0.699
+jpeg/q05               0.203      0.029      0.002      0.019      0.013      0.052      0.033
+jpeg/q10               0.298      0.077      0.006      0.054      0.036      0.127      0.462
+jpeg/q20               0.447      0.147      0.017      0.090      0.062      0.239      0.605
+jpeg/q30               0.604      0.198      0.023      0.128      0.091      0.302      0.716
+jpeg/q50               0.963      0.213      0.033      0.144      0.106      0.331      0.725
+jpeg/q70               1.180      0.233      0.048      0.178      0.134      0.353      0.724
+jpeg/q90               1.747      0.235      0.048      0.176      0.133      0.359      0.732
+BD-rate cheng2020_mse vs cheng2020_task_g00 on AP_all: +4.7% [-22.2, +29.4]  P(gain)=0.34  over 0.16-0.23; best cheng2020_task_g00 0.23, cheng2020_mse 0.24
+BD-rate cheng2020_mse vs cheng2020_task_g00 on AP_tiny: -2.0% [-11.4, +10.5]  P(gain)=0.58  over 0.01-0.03; best cheng2020_task_g00 0.03, cheng2020_mse 0.04
+BD-rate cheng2020_mse vs cheng2020_task_g00 on AP_small: +21.0% [+3.4, +59.9]  P(gain)=0.01  over 0.09-0.17; best cheng2020_task_g00 0.17, cheng2020_mse 0.18
+BD-rate cheng2020_mse vs cheng2020_task_g00 on AP_coco_small: +20.9% [+1.3, +56.0]  P(gain)=0.01  over 0.06-0.12; best cheng2020_task_g00 0.12, cheng2020_mse 0.13
+BD-rate cheng2020_mse vs cheng2020_task_g00 on AP_medium: +5.0% [-15.7, +35.1]  P(gain)=0.31  over 0.25-0.36; best cheng2020_task_g00 0.36, cheng2020_mse 0.37
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 3, test 3
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate cheng2020_mse vs cheng2020_task_g00 on AP_large: +8.2% [-59.7, +176.5]  P(gain)=0.32  over 0.68-0.71; best cheng2020_task_g00 0.71, cheng2020_mse 0.71
+BD-rate jpeg vs cheng2020_task_g00 on AP_all: +241.8% [+181.4, +308.1]  P(gain)=0.00  over 0.16-0.23; best cheng2020_task_g00 0.23, jpeg 0.24
+BD-rate jpeg vs cheng2020_task_g00 on AP_tiny: +218.0% [+171.2, +302.4]  P(gain)=0.00  over 0.01-0.03; best cheng2020_task_g00 0.03, jpeg 0.05
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs cheng2020_task_g00 on AP_small: +256.4% [+199.2, +362.0]  P(gain)=0.00  over 0.09-0.17; best cheng2020_task_g00 0.17, jpeg 0.18
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs cheng2020_task_g00 on AP_coco_small: +247.7% [+195.0, +329.5]  P(gain)=0.00  over 0.06-0.12; best cheng2020_task_g00 0.12, jpeg 0.13
+BD-rate jpeg vs cheng2020_task_g00 on AP_medium: +263.7% [+189.0, +407.7]  P(gain)=0.00  over 0.25-0.36; best cheng2020_task_g00 0.36, jpeg 0.36
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 3, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate jpeg vs cheng2020_task_g00 on AP_large: +276.6% [+157.3, +717.4]  P(gain)=0.00  over 0.68-0.71; best cheng2020_task_g00 0.71, jpeg 0.73
+-> results\visdrone\summary_yolo11m_vs_cheng2020_task_g00_test_visdrone.json

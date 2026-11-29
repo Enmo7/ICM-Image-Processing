@@ -47,7 +47,7 @@ rule written before its runs. A measurement of where each model spends its bits 
 why the training-side attempts fail: small objects hold under 1\% of the bits, so they
 are cheap, yet no loss we tried moves bits towards them. Three seeds show that the
 validation noise (SD 0.011 AP) is larger than every margin we decided on, and three
-times the training steps change neither conclusion. \todo{VisDrone sentence.} The
+times the training steps change neither conclusion. On 60 VisDrone drone images, never seen in training, the learned codecs still save about a third of x265's bits, but the fine-tuning gain over the MSE codec mostly does not transfer. The
 codec ships as a tested file format, command-line tool and authenticated HTTP service.
 \end{abstract}
 
@@ -75,7 +75,7 @@ gain. (3) A per-size bit measurement explains the training-side failures: small 
 are cheap (under 1\% of the bits) but no loss we tried moves bits to them. (4) The
 noise between training seeds is larger than the margins of all our validation
 decisions, which future ICM work at this scale should budget for.
-(5) \todo{VisDrone finding.} The negative results are the main contribution; they are
+(5) On VisDrone, zero-shot, learned codecs keep their lead over x265, but the COCO fine-tuning gain shrinks to a significant one on small objects with the training detector only. The negative results are the main contribution; they are
 reported with their decision rules, intervals and the code to rerun them.
 
 \section{Related Work}
@@ -258,7 +258,7 @@ Figure~\ref{fig:curves} shows the curves.
 \includegraphics[width=\linewidth]{figures/m3_curves.png}
 \caption{Rate-accuracy curves, 100 COCO test images, YOLO11m. Dashed: uncompressed.
 The fine-tuned curves sit left of the MSE curve below about 0.4~bpp and meet it near
-0.7~bpp; the Iino et al.\ reproduction lies between the two. On tiny and small objects
+0.7~bpp; the Iino et al.\ reproduction reaches lower rates but lies on or below the $\gamma=0$ curve. On tiny and small objects
 single points move by a few AP from one level to the next (170 and 199 objects).}
 \label{fig:curves}
 \end{figure}
@@ -278,7 +278,34 @@ images give 12, 14 and 9, so there is room no codec recovers here.}
 \label{fig:qual}
 \end{figure}
 
-\textbf{VisDrone, zero-shot.} \todo{VisDrone table and paragraph.}
+\textbf{VisDrone, zero-shot.} Table~\ref{tab:visdrone} applies every codec and checkpoint
+unchanged to 60 drone images (67\% of the objects tiny or small); the detectors run at
+1280~px. The COCO detector itself is weak here (uncompressed AP 0.237, tiny only 0.048),
+so the tiny bin sits near the floor for every codec. Learned codecs keep about a third
+fewer bits than x265 with both detectors. The fine-tuning gain over the MSE codec mostly
+does not transfer ($-4.4\%$ on all objects with YOLO11m, $+6.4\%$ with YOLO26m,
+intervals crossing zero); only small objects with the training detector keep a
+significant gain ($-17.4\%$). At the same level the fine-tuned codec spends far fewer
+bits (0.454 against 0.699~bpp at q6) but loses AP in step, so its curve moves
+\emph{along} the MSE curve rather than left of it: what it learned to drop on COCO is
+partly what drone images need.
+
+\begin{table}[h]
+\centering
+\caption{VisDrone zero-shot (60 images), BD-rate (\%) with 95\% interval. Source:
+\texttt{results/visdrone/curves\_*\_test\_visdrone.txt}.}
+\label{tab:visdrone}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Comparison} & \textbf{YOLO11m all} & \textbf{YOLO11m small} & \textbf{YOLO26m all} & \textbf{YOLO26m small} \
+\midrule
+MSE vs x265 & $-31.0$ [$-47.4$, $-12.7$] & $-28.6$ [$-38.5$, $-8.2$] & $-34.3$ [$-45.1$, $-20.0$] & $-22.7$ [$-41.4$, $-2.3$] \
+Fine-tuned vs x265 & $-33.9$ [$-44.1$, $-19.2$] & $-42.8$ [$-58.1$, $-20.9$] & $-30.4$ [$-41.8$, $-15.3$] & $-15.2$ [$-47.6$, $+4.5$] \
+Fine-tuned vs MSE & $-4.4$ [$-22.7$, $+28.6$] & $-17.4$ [$-37.5$, $-3.3$] & $+6.4$ [$-5.5$, $+14.1$] & $+9.8$ [$-35.3$, $+43.2$] \
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Ablation Studies}
 \label{sec:ablation}
@@ -337,7 +364,7 @@ run on test. The detector signal is still a better guide than PSNR (+33--70\% ag
 \section{Discussion \& Limitations}
 \label{sec:discussion}
 \textbf{What worked.} Training the codec against the frozen detector: a large, robust
-saving at low rate, confirmed by a second detector and, \todo{VisDrone}. The tooling: real
+saving at low rate, confirmed by a second detector, and a lead over x265 that survives on drone images. The tooling: real
 bits, per-size intervals, the bit measurement, and the decision rules made five negative
 results interpretable instead of anecdotal.
 
@@ -374,6 +401,8 @@ range.
   \item \emph{Speed.} The learned codec takes seconds per image on CPU; it is a research
   codec. The service has no TLS or per-client rate limits (a reverse proxy should add
   them), and the Docker image was written but not built on our machine.
+  \item \emph{VisDrone} is a 60-image zero-shot test with a COCO detector that is itself
+  weak there (tiny AP 0.048 uncompressed); it tests transfer, not a drone codec.
   \item \emph{Not done:} VVC/VTM as the classical anchor; a VisDrone-trained detector;
   the site-camera videos stay private (people in them) and are not reported here.
 \end{itemize}
@@ -481,6 +510,6 @@ format with a 19-byte header that is fully validated before decoding
 the measured codec (\texttt{icm/machine\_codec.py}); a command-line tool and a live demo
 (\texttt{scripts/demo/}); and an HTTP service with API-key authentication, upload and
 image-size limits and bounded concurrency (\texttt{service/}, Dockerfile). The test
-suite (\texttt{pytest}) has \todo{N} tests.
+suite (\texttt{pytest -q}) has 109 tests.
 
 \end{document}

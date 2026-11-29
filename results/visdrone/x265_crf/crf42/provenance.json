@@ -1,0 +1,63 @@
+{
+ "date": "2026-11-29T11:50:49+00:00",
+ "command": [
+  "scripts/codecs/x265.py",
+  "--manifest",
+  "data/visdrone/manifest_val60.json",
+  "--results",
+  "results/visdrone",
+  "--crfs",
+  "22",
+  "27",
+  "32",
+  "37",
+  "42",
+  "47"
+ ],
+ "python": "3.13.15",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "git": {
+  "commit": "487a61f410b45e09817f2bd59b64f3958e030345",
+  "dirty": true
+ },
+ "packages": {
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "opencv-python": "5.0.0.93",
+  "pycocotools": "2.0.11",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.189",
+  "compressai": "1.2.8"
+ },
+ "settings": {
+  "codec": "x265_crf",
+  "rate": "crf=42",
+  "ffmpeg": "F:\\image processing\\.venv\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+  "manifest": "data/visdrone/manifest_val60.json",
+  "results": "results/visdrone",
+  "qps": [
+   22,
+   27,
+   32,
+   37,
+   42,
+   47,
+   51
+  ],
+  "crfs": [
+   22,
+   27,
+   32,
+   37,
+   42,
+   47
+  ],
+  "chroma": "420",
+  "preset": "medium",
+  "scale": 1.0,
+  "down": "area",
+  "up": "linear"
+ },
+ "hashes": {}
+}
