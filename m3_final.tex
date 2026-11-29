@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Milestone 3 -- Final Report
+% CSE 681 Team Project #8: image coding for machines, small objects
+% ============================================================
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{\LARGE Size-Aware Image Coding for Machines: \\ What Keeps Small Objects Detectable at Low Bitrates, and What Does Not \\[4pt]
+\large Final Report}
+\author{
+  \todo{Student A Full Name} \and
+  \todo{Student B Full Name}
+}
+\date{Milestone 3 --- \todo{Date} \\{} CSE 681 --- Digital Image \& Video Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compress images for a frozen object detector and ask how many bits can be saved at
+equal detection accuracy, with a focus on tiny and small objects. A pre-trained
+\texttt{cheng2020-attn} codec, fine-tuned on rate plus the loss of a frozen YOLO11m and
+coded with a real entropy coder, saves 33.6\% of the bits of the same codec trained for
+pixel error (95\% interval 17.7--45.8\%) and 53.6\% of the bits of x265 at equal COCO AP,
+on 100 held-out images of a seeded COCO val2017 subset; the saving holds with a second,
+unseen detector (17.8\%) and is a low-rate effect that vanishes near 0.7~bpp. We then
+tested five ways to favour small objects: a size weight on the detection loss, a size
+weight on a feature loss, a direct price on the bits inside small boxes, the auxiliary
+branch of \citet{iino2024auxiliary}, and a new training-free encoder that picks each
+image's quality level by checking the frozen detector's output. None passes a decision
+rule written before its runs. A measurement of where each model spends its bits shows
+why the training-side attempts fail: small objects hold under 1\% of the bits, so they
+are cheap, yet no loss we tried moves bits towards them. Three seeds show that the
+validation noise (SD 0.011 AP) is larger than every margin we decided on, and three
+times the training steps change neither conclusion. \todo{VisDrone sentence.} The
+codec ships as a tested file format, command-line tool and authenticated HTTP service.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+More and more images are never looked at by a person: a detector reads them on a
+server, and the camera has to send them over a limited link. A codec built for human
+eyes spends bits on texture the detector does not need, and at low bitrate it blurs away
+what the detector does need, first of all small objects, which cover few pixels and
+lose their edges first. Image coding for machines (ICM) trains the codec for the
+machine instead \citep{le2021icm}.
+
+The course project asks whether a codec can keep small objects detectable at low
+bitrate with the detector frozen. We fine-tuned a learned codec against a frozen
+YOLO11m, measured the bits saved per object size with confidence intervals, and then
+tried to push the saving towards small objects in five different ways, each with a
+decision rule fixed before its runs.
+
+\textbf{Findings.} (1) Fine-tuning the codec against the detector saves about a third of
+the bits of the same codec trained for pixels, and half the bits of HEVC intra, on every
+size bin; the gain transfers to a detector never used in training, and it is a low-rate
+effect. (2) None of the five ways to favour small objects beats plain fine-tuning; we
+reproduce the auxiliary branch of \citet{iino2024auxiliary} but not its reported 27.7\%
+gain. (3) A per-size bit measurement explains the training-side failures: small objects
+are cheap (under 1\% of the bits) but no loss we tried moves bits to them. (4) The
+noise between training seeds is larger than the margins of all our validation
+decisions, which future ICM work at this scale should budget for.
+(5) \todo{VisDrone finding.} The negative results are the main contribution; they are
+reported with their decision rules, intervals and the code to rerun them.
+
+\section{Related Work}
+\label{sec:related}
+\textbf{Learned codecs for machines.} End-to-end learned codecs with a hyperprior and a
+context model \citep{cheng2020learned}, available in CompressAI
+\citep{begaint2020compressai}, beat HEVC intra on pixel metrics. \citet{le2021icm}
+trained such a codec on rate plus a task loss and showed large savings for detection
+at equal accuracy; our fine-tuning is this recipe applied to a frozen YOLO11m.
+\citet{feng2023prompt} adapt one codec to several tasks with prompts, and
+\citet{fernandez2025idse} keep the codec pixel-oriented but replace its distortion by a
+feature-preserving one, the idea behind our feature-loss variant.
+
+\textbf{Helping the encoder learn.} \citet{iino2024auxiliary} argue that with a deep
+detector the task gradient reaching the encoder is weak, and add an auxiliary detector on
+the latent (27.7\% BD-rate gain on COCO detection). \citet{shindo2024saicm} add edge
+information from Segment Anything. Both target accuracy in general, not object size; we
+reproduce the first as our prior-method baseline.
+
+\textbf{Where to spend bits.} Quality-constrained ICM \citep{phamdinh2026enough} stops
+spending bits once the machine's output is good enough, and just-recognisable-distortion
+models \citep{xie2026firing} predict the coarsest quality at which the machine still
+recognises the content. Our detector-checked quality choice is the simplest form of this
+idea: no model of the threshold, only the frozen detector run at the encoder. Small
+objects have their own benchmarks, such as VisDrone \citep{zhu2022visdrone}, which we use
+as a zero-shot stress test. To our knowledge no prior ICM study reports per-size-bin
+BD-rates with intervals or measures where a codec spends its bits per object size.
+
+\section{Method}
+\label{sec:method}
+\textbf{Codec and fine-tuning.} Image $\rightarrow$ \texttt{cheng2020-attn} encoder
+$\rightarrow$ quantised latent $\rightarrow$ real entropy coder $\rightarrow$ decoder
+$\rightarrow$ frozen YOLO11m at 640~px. One model per quality level q1--q6, initialised
+from the CompressAI MSE weights and trained on
+\[
+\mathcal{L} = R + \lambda_d\, D(x,\hat{x}) + \lambda_t\, \ell_{\text{det}}^{w}(\hat{x}),
+\qquad w(a)=\min\!\big(8,\ (96^2/a)^{\gamma}\big),
+\]
+where $R$ is the rate from the entropy model, $D$ the MSE, and $\ell_{\text{det}}^{w}$ the
+YOLO detection loss with each anchor weighted by the area $a$ of the ground-truth box
+it is assigned to ($\gamma=0$: the stock loss). The detector stays in evaluation mode and
+a copy of all its weights and batch-norm statistics is checked at every validation, so a
+run that changed it would stop. Settings: 6000 steps, batch 2, $256\times256$ crops (half
+centred on a tiny or small object), Adam at $10^{-5}$, $\lambda_d$ = CompressAI's value
+of the level $\times 0.25$, $\lambda_t=0.2$ (both chosen on validation).
+
+\textbf{Five ways to favour small objects.} (a) \emph{Size weight} $\gamma=1$ on the
+detection loss. (b) The same weight on a \emph{feature loss} on the detector's stride-8
+features ($\lambda_f=80$). (c) A \emph{rate price}: bits in latent cells touched by a
+tiny or small box count $\rho\in\{0.5,0.2\}$ in $R$ (the reported rate is the true one).
+(d) The \emph{auxiliary branch} of \citet{iino2024auxiliary}: a ResNeXt-style detector on
+the quantised latent with a YOLO head, loss $\alpha\,\ell_{\text{aux}}$, $\alpha=0.5$
+from the paper, warmed up 4000 steps on the frozen codec. (e) The \emph{detector-checked
+quality choice} (Figure~\ref{fig:arch}), which needs no training: for each image the
+encoder codes at q1, q2, \dots, runs the frozen detector on the decoded image and keeps
+the first level whose confident boxes (score $\ge 0.25$) agree with those on the
+original by at least $\tau$, as F1 of a one-to-one same-class matching at IoU $\ge 0.5$
+(variant ``small'': the minimum of that F1 and the recall of small reference boxes).
+The level travels in a one-byte header, counted in the rate. Sweeping $\tau$ gives a
+rate-accuracy curve. As an ablation, the same choice driven by a PSNR target instead of
+the detector.
+
+\textbf{Where the bits go.} The bits of each latent position (the entropy model's own
+estimate, within 0.2\% of the coded size) are spread over its pixels, each pixel is
+given to the smallest box covering it, and the \emph{density} of a region is its bits
+per pixel divided by the image's. This tells whether a change of loss moves bits
+towards small objects or only changes the total.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/m3_method.png}
+\caption{Detector-checked quality choice (method (e)). Top: the encoder tries levels
+from the lowest up and keeps the first whose decoded image the frozen detector sees like
+the original. Bottom: the receiver runs the unchanged decoder of that level. Methods
+(a)--(d) change the training loss instead and use the fixed-level pipeline of the
+bottom row.}
+\label{fig:arch}
+\end{figure}
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Dataset}
+\textbf{COCO (official protocol).} 500 images of COCO val2017 \citep{lin2014coco}: all
+image ids sorted, 500 drawn without replacement with \texttt{numpy.default\_rng(0)}, and
+assigned in draw order to train/val/test 300/100/100. Nothing about content is used, so
+the subset is an unbiased sample. The 100 test images hold 170 tiny ($<16^2$~px) and 199
+small ($16^2$--$32^2$) objects. Codecs train on the 4,800 val2017 images outside our
+val and test splits (the detector never trained on val2017). License: COCO annotations
+CC BY 4.0, images under their Flickr terms; we commit no image content.
+\textbf{VisDrone (stress test).} 60 images of VisDrone2019-DET val \citep{zhu2022visdrone}
+drawn with seed 0, 4,038 objects of which 67\% tiny or small, mapped to the six COCO
+classes the detector knows (pedestrian and people $\rightarrow$ person, bicycle, car,
+motor $\rightarrow$ motorcycle, bus, truck); vans, tricycles and ignored regions become
+ignore boxes. Nothing is trained or tuned on it. Academic-use license.
+
+\subsection{Baselines}
+JPEG (OpenCV, 7 quality settings), x265 HEVC intra (CRF 22--47, preset medium), and
+\texttt{cheng2020-attn} with the CompressAI MSE weights, all coded for real (bits are
+file bytes). \textbf{Reproduction checks.} The frozen YOLO11m scores AP 0.521 on the 500
+uncompressed images, in line with its published 51.5 mAP. The MSE codec saves 28.0\% of
+x265's bits at equal AP, consistent with the published lead of this codec over HEVC
+intra. The prior method \citep{iino2024auxiliary} is reproduced at q1--q6 with the
+paper's $\alpha$; it saves 19.3\% against the MSE codec, not the 27.7\% the paper reports
+against its own baseline. Our setting differs in ways their argument depends on
+(a shallower detector, a YOLO head, about 10k instead of 80 epochs of training), and
+three times our training budget does not change it (Table~\ref{tab:ablation}).
+
+\subsection{Metrics \& Protocol}
+COCO AP@[.5:.95] per size bin: tiny, small, COCO-small, medium, large. Bits per
+\emph{original} pixel. BD-rate \citep{bjontegaard2001} with monotone PCHIP over the
+shared AP range, and a 95\% interval and P(gain) from a paired bootstrap over images
+(200 draws, seed 0, the same draws for every codec). bpp@90\%: bits needed to reach 90\%
+of the uncompressed AP. Learned codecs are compared on the test split only. After the
+first test run, every new choice was made on the validation split with a written rule,
+committed before its runs; the test split was used once per method that passed, and
+none of the later ones passed. \textbf{Seeds:} each reported curve is one training seed;
+the seed noise was measured on validation with three seeds (Table~\ref{tab:ablation}).
+Second detector: YOLO26m, never used in training, scores every decoded image.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[h]
+\centering
+\caption{Main comparison, 100 COCO test images, YOLO11m unless stated. BD-rate: \% bits
+at equal AP (negative = saving), 95\% bootstrap interval. bpp@90: bits per pixel to
+reach 90\% of the uncompressed AP on all objects. Time: mean seconds per image to encode
+/ decode on one CPU core of a shared machine (learned codecs: the autoregressive entropy
+coder). Sources: \texttt{results/coco/curves\_*\_test\_*.txt},
+\texttt{fixed\_points\_*.txt}, \texttt{extras.json}.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Codec} & \textbf{vs x265, all} & \textbf{vs MSE, all} & \textbf{bpp@90} & \textbf{Enc / dec (s)} \\
+\midrule
+JPEG & -- (x265 vs JPEG: $-58.6$) & -- & 1.271 & 0.001 / 0.001 \\
+x265 (HEVC intra) & 0 & -- & 0.724 & 0.25 / 0.09 \\
+MSE \texttt{cheng2020-attn} & $-28.0$ [$-42.2$, $-15.2$] & 0 & 0.634 & 10.5 / 17.1 \\
+Fine-tuned, ours ($\gamma{=}0$, q1--q4) & $-53.6$ [$-63.3$, $-46.0$] & $-33.6$ [$-45.8$, $-17.7$] & never & 8.5 / 15.6 \\
+Fine-tuned, ours ($\gamma{=}0$, q1--q6) & $-49.6$ [$-61.2$, $-37.3$] & $-30.5$ [$-43.3$, $-14.9$] & 0.626 & 8.5 / 15.6 \\
+Iino et al., reproduced (q1--q6) & -- & $-19.3$ [$-34.2$, $-1.9$] & -- & 6.0 / 11.8 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{YOLO26m, not used in training}} \\
+Fine-tuned, ours ($\gamma{=}0$, q1--q6) & $-40.6$ [$-50.4$, $-32.1$] & $-19.4$ [$-35.0$, $-6.3$] & 0.425 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{The same comparisons per size bin (YOLO11m, test). Small objects carry the
+widest intervals: about 170 tiny and 199 small objects.}
+\label{tab:bins}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Comparison} & \textbf{All} & \textbf{Tiny} & \textbf{Small} \\
+\midrule
+MSE vs x265 & $-28.0$ [$-42.2$, $-15.2$] & $-44.8$ [$-64.0$, $-28.8$] & $-33.9$ [$-49.7$, $-22.6$] \\
+Fine-tuned $\gamma{=}0$ vs x265 & $-53.6$ [$-63.3$, $-46.0$] & $-74.1$ [$-77.9$, $-45.3$] & $-59.4$ [$-67.9$, $-46.5$] \\
+Fine-tuned $\gamma{=}0$ vs MSE & $-33.6$ [$-45.8$, $-17.7$] & $-44.1$ [$-60.3$, $-3.9$] & $-22.6$ [$-46.4$, $+3.6$] \\
+$\gamma{=}1$ vs $\gamma{=}0$ & $+1.0$ [$-4.1$, $+17.5$] & $+31.2$ [$-20.1$, $+49.7$] & $+11.5$ [$-4.8$, $+37.5$] \\
+Iino et al.\ vs fine-tuned $\gamma{=}0$ & $+15.2$ [$-5.0$, $+36.0$] & $+17.4$ [$-47.0$, $+88.5$] & $+12.2$ [$-7.7$, $+41.6$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fine-tuning against the frozen detector is the one change that works: a third fewer bits
+than the same codec trained for pixels, half fewer than x265, and the direction holds
+with YOLO26m. The saving is concentrated at low rate. With q5 and q6 added, the
+fine-tuned curve flattens (AP 0.503, 0.505, 0.519 at q4--q6) while the MSE curve keeps
+rising, so both need about 0.63~bpp for 90\% of the uncompressed AP, and on small
+objects neither learned codec reaches it at all (only x265 and JPEG do, above 1~bpp).
+Figure~\ref{fig:curves} shows the curves.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/m3_curves.png}
+\caption{Rate-accuracy curves, 100 COCO test images, YOLO11m. Dashed: uncompressed.
+The fine-tuned curves sit left of the MSE curve below about 0.4~bpp and meet it near
+0.7~bpp; the Iino et al.\ reproduction lies between the two. On tiny and small objects
+single points move by a few AP from one level to the next (170 and 199 objects).}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/m2_qualitative.png}
+\caption{The same tiny and small objects through x265, the MSE codec and the fine-tuned
+codec at about the same rate. Green: ground-truth tiny/small boxes found by YOLO11m
+(IoU $\geq 0.5$, same class, score $\geq 0.25$); red: missed. The three images were
+chosen by a fixed rule (the test images with the most tiny and small objects), not by
+hand. Both learned codecs find clearly more than x265 (7, 12, 5 against 3, 5, 3), but
+on these crowded scenes the fine-tuned codec finds \emph{no more} than the MSE codec
+(7, 10, 4 against 7, 12, 5): a failure case. The average gain of
+Table~\ref{tab:main} does not show up on these three images, and the uncompressed
+images give 12, 14 and 9, so there is room no codec recovers here.}
+\label{fig:qual}
+\end{figure}
+
+\textbf{VisDrone, zero-shot.} \todo{VisDrone table and paragraph.}
+
+\subsection{Ablation Studies}
+\label{sec:ablation}
+Every way to favour small objects was decided on the validation split, against the
+plain fine-tuned model at q3, with a rule committed before its runs.
+Table~\ref{tab:ablation} collects them with the seed noise measured afterwards.
+
+\begin{table}[h]
+\centering
+\caption{Ablations, validation split (100 images), YOLO11m, q3, scored at the last
+training step. Gain: AP minus the MSE codec's AP at the same bpp; score = mean of the
+tiny and small gains (the decision variable). Bottom block: BD-rate of the
+detector-checked choice against the same codec at fixed levels (positive = more bits).
+Sources: \texttt{second\_look\_yolo11m.txt}, \texttt{rate\_weight\_yolo11m.txt},
+\texttt{budget\_seeds\_yolo11m.txt}, \texttt{adaptive\_*\_yolo11m*.txt}.}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Variant} & \textbf{bpp} & \textbf{Gain all} & \textbf{Gain tiny} & \textbf{Gain small} & \textbf{Score} \\
+\midrule
+Plain fine-tuning, seed 0 (control) & 0.222 & $+0.037$ & $-0.001$ & $+0.038$ & $0.0185$ \\
+\quad seed 1 & 0.218 & $+0.017$ & $+0.000$ & $+0.019$ & $0.0095$ \\
+\quad seed 2 & 0.219 & $+0.010$ & $-0.022$ & $+0.014$ & $-0.0040$ \\
+\quad 3$\times$ steps (18k) & 0.203 & $+0.044$ & $-0.024$ & $+0.047$ & $0.0115$ \\
+(a) size weight $\gamma{=}1$ & 0.238 & $+0.021$ & $+0.012$ & $+0.024$ & $0.0180$ \\
+(b) feature loss $\gamma{=}0$ / $\gamma{=}1$ & 0.365 / 0.376 & $+0.043$ / $+0.037$ & $+0.026$ / $+0.013$ & $+0.024$ / $+0.015$ & $0.0250$ / $0.0140$ \\
+(c) rate price $\rho{=}0.5$ / $0.2$ & 0.217 / 0.223 & $+0.016$ / $+0.026$ & $-0.012$ / $-0.006$ & $+0.023$ / $+0.035$ & $0.0055$ / $0.0145$ \\
+(d) Iino branch, 6k / 18k & 0.227 / 0.205 & $+0.033$ / $+0.040$ & $-0.005$ / $-0.010$ & $+0.042$ / $+0.039$ & $0.0185$ / $0.0145$ \\
+\midrule
+\multicolumn{6}{@{}l}{Seed SD of the score: 0.0113 (2 SD = 0.0226); of the all-objects gain: 0.014.} \\
+\midrule
+\textbf{(e) Detector-checked choice} & \multicolumn{2}{c}{\textbf{BD all}} & \textbf{BD tiny} & \textbf{BD small} & \\
+\quad ``all'', fallback q6 & \multicolumn{2}{c}{$+56.8$ [$-8.1$, $+80.4$]} & $+13.2$ & $+23.6$ & \\
+\quad ``small'', fallback q6 & \multicolumn{2}{c}{$+70.1$ [$+1.0$, $+96.8$]} & $+33.3$ & $+48.3$ & \\
+\quad ``all'', best-agreement fallback & \multicolumn{2}{c}{$+36.2$ [$-8.7$, $+46.7$]} & $+4.3$ & $+6.4$ & \\
+\quad ``small'', best-agreement fallback & \multicolumn{2}{c}{$+33.4$ [$-7.0$, $+49.2$]} & $-14.9$ & $+9.3$ & \\
+\quad PSNR target (no detector) & \multicolumn{2}{c}{$+120.2$ [$+38.2$, $+144.7$]} & $+19.5$ & $+52.5$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reading Table~\ref{tab:ablation}.} No variant beats the control by more than
+the seed noise, and no variant passes its rule. (a) and (b): the size weight ties or
+loses in both loss forms; the bit measurement shows it does not move bits to small
+objects at all (density change $-0.00$ [$-0.03$, $+0.02$] for tiny boxes), while the
+extra rate of $\gamma=1$ goes by area to background and large objects. (c): the rate
+price moves the density of small boxes by 2\% (interval above zero) but costs accuracy.
+(d): the Iino branch ties plain fine-tuning at 6k and 18k steps; its allocation per
+size is unchanged. Budget: three times the steps cut the rate by 9\% at the same
+all-objects AP but do not help tiny and small objects. (e): the detector-checked choice
+spends \emph{more} bits than fixed levels at equal AP, in all four variants; it is not
+run on test. The detector signal is still a better guide than PSNR (+33--70\% against
++120\%).
+
+\section{Discussion \& Limitations}
+\label{sec:discussion}
+\textbf{What worked.} Training the codec against the frozen detector: a large, robust
+saving at low rate, confirmed by a second detector and, \todo{VisDrone}. The tooling: real
+bits, per-size intervals, the bit measurement, and the decision rules made five negative
+results interpretable instead of anecdotal.
+
+\textbf{What did not, and our best explanation.} Training-side: small objects hold under
+1\% of the bits and doubling their bits would cost about 1\% of the rate, so the budget
+is not the limit; the limit is that a loss computed through the detector does not tell
+the entropy model where to put bits, and a direct price on those bits is too weak a pull
+(the priced cells hold 3.6\% of the rate) to reshape a pre-trained model in our budget.
+Encoder-side: the detector-checked choice fails for three measurable reasons.
+(1) The detector's confident boxes flicker: at $\tau\ge0.9$ half the images agree fully
+at no level, even q6. (2) The fixed-level curve is not monotone on validation (AP 0.526
+at q3, 0.505 at q4): the six levels are separately trained models, so ``one level up''
+can mean a worse model. (3) Agreement of confident boxes is a poor proxy for dataset AP,
+which also counts low-score detections. A per-image choice would need levels that are
+monotone in quality and an agreement measure that tracks AP, e.g.\ over the full score
+range.
+
+\textbf{Limitations.}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \emph{Seeds.} Each test curve is one training seed. On validation the seed SD
+  (0.011) is larger than the 0.010 margin of our earlier rules, so ``no gain'' means
+  ``no gain above noise'', not ``worse''. The bootstrap intervals resample images, not
+  seeds, so they understate the uncertainty of the $-33.6\%$.
+  \item \emph{Scale.} 100 test images with 170 tiny and 199 small objects; intervals on
+  those bins are wide. Training is 6000 steps from pre-trained weights on one 8~GB GPU
+  shared with other work; three times that changes nothing, but 80 epochs (Iino et al.)
+  were out of reach.
+  \item \emph{One detector family in training} (YOLO11m at 640~px). The 640~px input
+  itself shrinks tiny objects before any codec acts.
+  \item \emph{Fixed $\lambda_t$ for every level}, the likely reason the saving vanishes at
+  high rate (the validation task loss stops falling from q4 to q6). Untested.
+  \item \emph{Validation reuse.} Five methods were decided on the same 100 validation
+  images, so passing a rule would have needed confirmation; failing does not.
+  \item \emph{Speed.} The learned codec takes seconds per image on CPU; it is a research
+  codec. The service has no TLS or per-client rate limits (a reverse proxy should add
+  them), and the Docker image was written but not built on our machine.
+  \item \emph{Not done:} VVC/VTM as the classical anchor; a VisDrone-trained detector;
+  the site-camera videos stay private (people in them) and are not reported here.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+We built an ICM pipeline with real entropy coding, per-size evaluation with intervals,
+and a bit-allocation measurement, and shipped the codec as a tested service.
+Fine-tuning against the frozen detector saves a third of the bits at low rate; none of
+five ways to favour small objects, including a prior method and a new detector-checked
+encoder, does better than plain fine-tuning, and the bit measurement shows why: small
+objects are cheap but no loss we tried sends bits to them. With more time we would
+train with a rate-dependent task weight, an explicit spatial bit map in the codec
+(gain units driven by predicted boxes), and several seeds per point.
+
+\section*{Individual Contributions}
+\label{sec:contributions}
+\todo{Student A}: learned codec end to end with real coding; training loop with the
+frozen-detector check; size-weighted, feature and rate-price losses; fine-tuned curves;
+bit measurement; Iino reproduction; budget and seed runs.
+\todo{Student B}: evaluation per size bin with both detectors; BD-rate with paired
+bootstrap; JPEG, x265 and bpp@90\%; detector-checked choice; VisDrone study; production
+codec, service and tests; figures, repository and READMEs. Report and talk are shared.
+\todo{check against the peer-evaluation form.}
+
+\section*{AI Disclosure}
+Parts of this report and of the code were drafted with an LLM (Claude) and reviewed by
+the authors. All reported numbers come from running the scripts in our repository, and
+the authors re-ran and verified them.
+
+% The references live in this file, so no .bib file or BibTeX run is needed.
+\begin{thebibliography}{12}
+
+\bibitem[B{\'e}gaint et~al.(2020)B{\'e}gaint, Racap{\'e}, Feltman, and Pushparaja]{begaint2020compressai}
+J.~B{\'e}gaint, F.~Racap{\'e}, S.~Feltman, and A.~Pushparaja.
+\newblock CompressAI: a PyTorch library and evaluation platform for end-to-end compression research.
+\newblock arXiv:2011.03029, 2020.
+
+\bibitem[Bj{\o}ntegaard(2001)]{bjontegaard2001}
+G.~Bj{\o}ntegaard.
+\newblock Calculation of average PSNR differences between RD-curves.
+\newblock ITU-T SG16 Q.6 VCEG document VCEG-M33, Austin, TX, April 2001.
+
+\bibitem[Cheng et~al.(2020)Cheng, Sun, Takeuchi, and Katto]{cheng2020learned}
+Z.~Cheng, H.~Sun, M.~Takeuchi, and J.~Katto.
+\newblock Learned image compression with discretized Gaussian mixture likelihoods and attention modules.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pages 7939--7948, 2020.
+
+\bibitem[Feng et~al.(2023)Feng, Liu, Jin, Pan, Sun, and Chen]{feng2023prompt}
+R.~Feng, J.~Liu, X.~Jin, X.~Pan, H.~Sun, and Z.~Chen.
+\newblock Prompt-ICM: a unified framework towards image coding for machines with task-driven prompts.
+\newblock arXiv:2305.02578, 2023.
+
+\bibitem[Fern{\'a}ndez-Mendui{\~n}a et~al.(2025)Fern{\'a}ndez-Mendui{\~n}a, Pavez, and Ortega]{fernandez2025idse}
+S.~Fern{\'a}ndez-Mendui{\~n}a, E.~Pavez, and A.~Ortega.
+\newblock Image coding for machines via feature-preserving rate-distortion optimization.
+\newblock arXiv:2504.02216v2, 2025.
+
+\bibitem[Iino et~al.(2024)Iino, Akamatsu, Watanabe, Enomoto, Sakamoto, and Eda]{iino2024auxiliary}
+K.~Iino, S.~Akamatsu, H.~Watanabe, S.~Enomoto, A.~Sakamoto, and T.~Eda.
+\newblock Improving image coding for machines through optimizing encoder via auxiliary loss.
+\newblock In \emph{IEEE International Conference on Image Processing (ICIP)}, 2024.
+
+\bibitem[Le et~al.(2021)Le, Zhang, Cricri, Ghaznavi-Youvalari, and Rahtu]{le2021icm}
+N.~Le, H.~Zhang, F.~Cricri, R.~Ghaznavi-Youvalari, and E.~Rahtu.
+\newblock Image coding for machines: an end-to-end learned approach.
+\newblock In \emph{IEEE ICASSP}, pages 1590--1594, 2021.
+
+\bibitem[Lin et~al.(2014)Lin, Maire, Belongie, Hays, Perona, Ramanan, Doll{\'a}r, and Zitnick]{lin2014coco}
+T.-Y.~Lin, M.~Maire, S.~Belongie, J.~Hays, P.~Perona, D.~Ramanan, P.~Doll{\'a}r, and C.~L.~Zitnick.
+\newblock Microsoft COCO: common objects in context.
+\newblock In \emph{European Conference on Computer Vision (ECCV)}, pages 740--755, 2014.
+
+\bibitem[Pham-Dinh et~al.(2026)Pham-Dinh, Nami, Tavakoli, Gabbouj, and Pakdaman]{phamdinh2026enough}
+K.~Pham-Dinh, S.~Nami, H.~R.~Tavakoli, M.~Gabbouj, and F.~Pakdaman.
+\newblock You've seen enough: quality-constrained image coding for machines.
+\newblock arXiv:2609.25108v2, 2026.
+
+\bibitem[Shindo et~al.(2024)Shindo, Yamada, Watanabe, and Watanabe]{shindo2024saicm}
+T.~Shindo, K.~Yamada, T.~Watanabe, and H.~Watanabe.
+\newblock Image coding for machines with edge information learning using Segment Anything.
+\newblock In \emph{IEEE International Conference on Image Processing (ICIP)}, 2024.
+
+\bibitem[Xie et~al.(2026)Xie, Li, Lu, Lin, Song, and Wang]{xie2026firing}
+W.~Xie, Z.~Li, Y.~Lu, D.~Lin, Y.~Song, and M.~Wang.
+\newblock Firing bits where it matters: spiking-guided just recognizable distortion modeling for machine-centric video coding.
+\newblock In \emph{AAAI Conference on Artificial Intelligence}, 2026.
+
+\bibitem[Zhu et~al.(2022)Zhu, Wen, Du, Bian, Fan, Hu, and Ling]{zhu2022visdrone}
+P.~Zhu, L.~Wen, D.~Du, X.~Bian, H.~Fan, Q.~Hu, and H.~Ling.
+\newblock Detection and tracking meet drones challenge.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 44(11):7380--7399, 2022.
+
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility and the production codec}
+\label{sec:appendix}
+Every number comes from a script in the repository; each result folder holds a
+provenance record (commit, settings, weight hashes). The decision rule of every
+validation study is in the header of its run script and was committed before the runs
+(\texttt{git log} shows the order). The codec ships as: a versioned \texttt{.icm} file
+format with a 19-byte header that is fully validated before decoding
+(\texttt{icm/bitstream.py}); an encoder/decoder whose output is tested bit-identical to
+the measured codec (\texttt{icm/machine\_codec.py}); a command-line tool and a live demo
+(\texttt{scripts/demo/}); and an HTTP service with API-key authentication, upload and
+image-size limits and bounded concurrency (\texttt{service/}, Dockerfile). The test
+suite (\texttt{pytest}) has \todo{N} tests.
+
+\end{document}

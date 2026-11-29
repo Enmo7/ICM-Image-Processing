@@ -7,19 +7,29 @@ than existing methods at the same bitrate, with a **frozen** detector?
 Course context: project 8 of **CSE 681, Digital Image & Video Processing (F26)**:
 "a codec or bit allocation optimised for a frozen detector; report the bitrate saved at
 equal accuracy against a codec built for human viewing". Official dataset: a seeded
-subset of **COCO val2017**. Small-object stress tests on top of that: VisDrone (planned)
-and the project's own **site videos** (pseudo-labelled, local only).
+subset of **COCO val2017**. Small-object stress tests on top of that: 60 **VisDrone**
+images (zero-shot, nothing trained on them) and the project's own **site videos**
+(pseudo-labelled, local only, never published).
+
+**Main findings** (details in `RESULTS.md`, write-up in `m3_final.tex`): fine-tuning a
+learned codec against the frozen detector saves 33.6% of the bits of the same codec
+trained for pixels at equal AP; five ways to favour small objects (size weight on the
+detection loss and on a feature loss, a rate price, Iino et al.'s auxiliary branch, a
+detector-checked per-image quality choice) do not beat it, each judged by a rule
+committed before its runs; seed noise (SD 0.011 AP on val) exceeds those margins.
 
 ## Layout
 
 | Folder | What it holds |
 | --- | --- |
-| `icm/` | Evaluation library: size bins, COCO evaluation, BD-rate, bootstrap, provenance |
+| `icm/` | Evaluation library (size bins, COCO evaluation, BD-rate, bootstrap, provenance) and the production codec (`bitstream.py`, `machine_codec.py`, `agreement.py`) |
+| `service/` | HTTP service around the codec (auth, limits); `Dockerfile` at the root |
 | `scripts/` | Command-line steps: COCO subset, frames, pseudo-labels, codecs, detector runs, curves |
-| `tests/` | 35 unit tests on synthetic data with known answers (run in CI) |
+| `tests/` | Unit tests on synthetic data with known answers, plus codec and service round trips (`pytest -q`) |
 | `data/` | Local only (git-ignored) except the COCO subset definitions; see `data/README.md` |
 | `results/` | Numbers only: `bpp.json`, `extras.json`, `summary_*.json`, provenance records |
-| `RESULTS.md` | Findings so far, with the commands that reproduce them |
+| `RESULTS.md` | Findings, newest first, with the commands that reproduce them |
+| `m1_proposal.tex`, `m2_progress.tex`, `m3_final.tex` | The three milestone reports |
 
 ## Setup (Windows, RTX GPU; Linux is the same without the backslashes)
 
@@ -53,10 +63,20 @@ each codec's best accuracy so a saturating codec cannot hide behind a low-rate "
 | B | Baselines that reviewers expect: x265 4:2:0 / 4:4:4, Lanczos downscale 0.75/0.5/0.25, PSNR/MS-SSIM, timing, bpp at 90% AP | done |
 | C | Oracle ROI (x265 `addroi` from the true boxes): the ceiling of any size-aware method | done, gate passed on COCO |
 | D / E | COCO val2017 subset as the official protocol; 100 human-labelled site frames | COCO done; site frames open |
-| F | Freeze the detector (COCO: YOLO11m pretrained; YOLO26m as second-detector check; VisDrone: fine-tune at 1280) | COCO done, awaiting instructor's approval |
+| F | Freeze the detector (YOLO11m pretrained; YOLO26m as second-detector check) | done; VisDrone scored zero-shot with the COCO detector at 1280 px (no VisDrone fine-tune) |
 | G | Learned baseline: CompressAI cheng2020-attn; fine-tuning against the frozen detector with size weights | done: 33.6% fewer bits than the MSE codec on test (YOLO11m); size weights did not help, also not in a val-only second look with a feature loss (RESULTS 2026-11-15) |
-| H | Contribution: size-weighted task loss, ablations over loss weights | |
-| I | Report (LaTeX, mandatory Limitations), demo, repo release | |
+| H | Ways to favour small objects, each decided on val by a pre-committed rule: size weights, rate price, Iino et al. branch, detector-checked quality choice; bit measurement per size; budget (3x steps) and 3 seeds | done: all negative, see `RESULTS.md` |
+| I | Final report, demo (`scripts/demo/`), production codec and service, repo release | done |
+
+## Try it
+
+```
+python scripts/demo/export_weights.py                       # fine-tuned weights -> weights/codec
+python scripts/demo/icm_cli.py encode photo.jpg a.icm --quality 2
+python scripts/demo/icm_cli.py decode a.icm a.png
+python scripts/demo/demo.py photo.jpg --detector yolo11m.pt  # side-by-side with boxes
+```
+The service: see `service/README.md`.
 
 ## AI disclosure
 

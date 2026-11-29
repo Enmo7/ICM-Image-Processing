@@ -1,0 +1,138 @@
+% Final talk, 8-10 minutes, about 1 minute per slide. Compile on Overleaf (pdfLaTeX).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{dove}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{booktabs}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{Size-Aware Image Coding for Machines}
+\subtitle{What keeps small objects detectable at low bitrates, and what does not}
+\author{\todo{Student A} \and \todo{Student B}}
+\institute{CSE 681 --- Digital Image \& Video Processing --- Project 8}
+\date{\todo{Date}}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{The problem}
+\begin{itemize}
+  \item Many images are read only by a detector, after crossing a limited link.
+  \item Human-oriented codecs blur fine detail at low rate: \textbf{small objects go first}.
+  \item Question: with the detector \textbf{frozen}, how many bits can a codec save at
+        equal AP, \emph{per object size}?
+  \item Data: 500 COCO val2017 images, seed 0, split 300/100/100; learned codecs scored on
+        the 100 test images (170 tiny, 199 small objects).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pipeline and protocol}
+\begin{itemize}
+  \item \texttt{cheng2020-attn} $\rightarrow$ real entropy coder (bits = bytes)
+        $\rightarrow$ decoder $\rightarrow$ frozen YOLO11m (YOLO26m as an unseen check).
+  \item Fine-tune: $\mathcal{L} = R + \lambda_d D + \lambda_t\,\ell_{\text{det}}$; detector
+        weights checked at every validation.
+  \item BD-rate per size bin with a paired bootstrap 95\% interval.
+  \item After the first test run: every new idea decided on \textbf{val}, with a rule
+        \textbf{committed before} its runs.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Result 1: training for the detector works}
+\centering
+\includegraphics[width=\linewidth]{figures/m3_curves.png}
+\begin{itemize}
+  \item $-33.6\%$ bits vs the same codec trained for MSE, $-53.6\%$ vs x265 (YOLO11m).
+  \item Holds with unseen YOLO26m ($-19.4\%$); a \textbf{low-rate} effect, gone near 0.7 bpp.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Five ways to favour small objects: none works}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Idea & What it changes & Result (val, rule fixed first) \\
+\midrule
+(a) size weight $\gamma=1$ & detection loss & tie (0.0180 vs 0.0185) \\
+(b) size-weighted feature loss & loss form & worse (0.0140 vs 0.0250) \\
+(c) rate price $\rho$ in small boxes & rate term & density $+2\%$, accuracy down \\
+(d) Iino et al.\ auxiliary branch & encoder gradient & tie at 6k and 18k steps \\
+(e) \textbf{new}: detector-checked level & per-image level & \textbf{$+33$ to $+70\%$ bits} \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\begin{itemize}
+  \item Iino et al.\ reproduced at q1--q6: $-19.3\%$ vs MSE, but $+15.2\%$ vs our plain
+        fine-tuning; their 27.7\% gain not reproduced.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The new idea: let the encoder ask the detector}
+\centering
+\includegraphics[width=0.9\linewidth]{figures/m3_method.png}
+\begin{itemize}
+  \item No training. Each image gets the lowest level the detector still agrees with.
+  \item Fails: confident boxes flicker even at q6; the six levels are not monotone
+        (q3 beats q4, q5 on val); box agreement $\neq$ dataset AP.
+  \item Still: the detector is a better guide than PSNR ($+33\%$ vs $+120\%$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why: where the bits go}
+\begin{itemize}
+  \item Bits of each latent cell spread over its pixels; each pixel to the smallest box.
+  \item Tiny + small boxes: 0.4\% of pixels, about 2.5$\times$ their share,
+        \textbf{under 1\% of all bits}: cheap to serve.
+  \item Size weight: density change $-0.00$ [$-0.03$, $+0.02$]; its extra bits go by area
+        to background and large objects.
+  \item q4 $\rightarrow$ q6: 60\% of the added bits go to background, $<1\%$ to small objects.
+  \item \textbf{The budget is not the limit; no loss we tried sends bits to small objects.}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How sure are we? Seeds and budget}
+\begin{itemize}
+  \item Three seeds of the control: score SD \textbf{0.011}, larger than the 0.010 margin
+        of our earlier rules. ``No gain'' = no gain above noise.
+  \item 3$\times$ the steps: 9\% fewer bits at the same AP, no help for small objects;
+        Iino still ties.
+  \item Test intervals resample images, not seeds: $-33.6\%$ is a one-seed number.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Stress test: VisDrone, zero-shot}
+\todo{VisDrone table: 60 images, 67\% tiny or small objects; BD-rates vs x265 and MSE.}
+\end{frame}
+
+\begin{frame}{From research code to a service}
+\begin{itemize}
+  \item \texttt{.icm} file: 19-byte versioned header, validated before decoding.
+  \item Deployed decoder tested \textbf{bit-identical} to the measured one.
+  \item CLI + HTTP service: API key (constant-time), upload and size caps, bounded
+        concurrency, nothing written to disk; Dockerfile (non-root, weight checksums).
+  \item Honest limit: seconds per image on CPU; a research codec, not real-time.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and next steps}
+\begin{itemize}
+  \item One seed per test curve; 100 test images; 6000 training steps on a shared 8 GB GPU.
+  \item One training detector (YOLO11m at 640 px, which already shrinks tiny objects).
+  \item Next: a task weight that grows with the rate; an explicit spatial bit map in the
+        codec driven by predicted boxes; several seeds per point.
+\end{itemize}
+\vspace{1em}
+\centering\textbf{Take-away:} train the codec for the detector; making it favour small
+objects needs more than a loss weight.
+\end{frame}
+
+\begin{frame}{Demo (under 5 minutes)}
+\begin{itemize}
+  \item \texttt{python scripts/demo/demo.py photo.jpg --detector yolo11m.pt}
+  \item Shows: original boxes, fixed level, detector-checked level; bytes, bpp, boxes found.
+  \item \texttt{icm\_cli.py encode / decode} and the HTTP service live.
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -31,6 +31,7 @@ CODECS = {
     "cheng2020_mse": ("cheng2020, MSE (baseline)", "#1baf7a", "o"),
     "cheng2020_task_g00": ("fine-tuned, $\\gamma=0$", "#eda100", "D"),
     "cheng2020_task_g10": ("fine-tuned, $\\gamma=1$", "#e87ba4", "v"),
+    "cheng2020_iino": ("Iino et al., reproduced", "#7d5bd0", "P"),
 }
 METRICS = [("AP_all", "AP, all objects"), ("AP_tiny", "AP, tiny (< 16$^2$ px)"),
            ("AP_small", "AP, small (16$^2$ to 32$^2$ px)")]
