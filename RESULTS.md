@@ -86,7 +86,10 @@ fails); (2) the fixed val curve is not monotone (AP_all q3 0.526, q4 0.505, q5 0
 so climbing a level often buys a worse model; (3) agreement of confident boxes is a
 poor proxy for dataset AP, which also counts low-score detections. The detector
 signal does beat PSNR-driven adaptation (+120%), so the detector is the better guide,
-but neither beats a fixed level here. The encoder, file format and service remain as
+but neither beats a fixed level here. Outside the rule (which named the g00 codec): on
+the MSE codec, whose levels are monotone, "all" gives -16.4% [-37.8, +12.1], P(gain)
+0.92, "small" -8.2%, PSNR +41.2%: the non-monotone fine-tuned levels are the main
+obstacle. The encoder, file format and service remain as
 the production path for the fixed-level codec (`service/`).
 
 ## 2026-11-17 (later) — Iino et al. reproduction: full curve on test

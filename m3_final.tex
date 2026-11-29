@@ -378,9 +378,12 @@ Encoder-side: the detector-checked choice fails for three measurable reasons.
 at no level, even q6. (2) The fixed-level curve is not monotone on validation (AP 0.526
 at q3, 0.505 at q4): the six levels are separately trained models, so ``one level up''
 can mean a worse model. (3) Agreement of confident boxes is a poor proxy for dataset AP,
-which also counts low-score detections. A per-image choice would need levels that are
-monotone in quality and an agreement measure that tracks AP, e.g.\ over the full score
-range.
+which also counts low-score detections. A check of reason (2), outside the rule: on the
+MSE codec, whose levels are one pretrained family and monotone on validation, the same
+choice (``all'') gives $-16.4\%$ [$-37.8$, $+12.1$], P(gain) 0.92, a saving that does not
+reach significance on 100 images. A per-image choice therefore needs levels that are
+monotone in quality, and an agreement measure that tracks AP, e.g.\ over the full score
+range; fine-tuning each level separately breaks the first.
 
 \textbf{Limitations.}
 \begin{itemize}[nosep,leftmargin=*]
