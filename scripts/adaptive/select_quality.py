@@ -17,6 +17,7 @@ Each tau becomes one setting of a new codec, results/<dataset>/<out>/t<tau>/, wi
 bpp.json and dets_<tag>.json for EVERY detector the source has (the chosen level's
 detections), so evaluate_curves.py scores it like any codec, and a codec selected with
 one detector can be scored with another. choice.json keeps the level of every image.
+--fallback best (second look): an image no level passes gets its best-agreeing level.
 """
 import argparse
 import json
@@ -44,12 +45,11 @@ def load_settings(src):
     return sorted(out, key=lambda s: sum(s[1].values()) / len(s[1]))
 
 
-def accepts(a, setting, ref, img, tau):
-    """Does this setting's decoded image pass the criterion for this image?"""
-    _, _, extras, dets = setting
+def agree(a, setting, ref, img):
+    """This level's value of the criterion for this image (PSNR in dB, or agreement)."""
     if a.criterion == "psnr":
-        return extras[img]["psnr"] >= tau
-    return score(ref.get(img, []), dets[a.select_tag].get(img, []), a.criterion) >= tau
+        return setting[2][img]["psnr"]
+    return score(ref.get(img, []), setting[3][a.select_tag].get(img, []), a.criterion)
 
 
 def main():
@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--taus", type=float, nargs="+", required=True)
     ap.add_argument("--select-tag", default="yolo11m", help="detector of the encoder")
     ap.add_argument("--out", default=None, help="name of the new codec")
+    ap.add_argument("--fallback", default="top", choices=["top", "best"],
+                    help="no level passes: the highest (top) or the best-agreeing (best)")
     a = ap.parse_args()
     res = Path(a.results)
     out_codec = a.out or f"{a.codec}_adapt_{a.criterion}"
@@ -76,8 +78,9 @@ def main():
     for tau in a.taus:
         pick = {}
         for img in images:
-            chosen = next((s for s in settings if accepts(a, s, ref, img, tau)), settings[-1])
-            pick[img] = chosen
+            chosen = next((s for s in settings if agree(a, s, ref, img) >= tau), None)
+            pick[img] = chosen or (settings[-1] if a.fallback == "top" else
+                                   max(settings, key=lambda s: agree(a, s, ref, img)))
         d = res / out_codec / f"t{tau:g}"
         d.mkdir(parents=True, exist_ok=True)
         bpp = {i: s[1][i] + HEADER_BITS / size[i] for i, s in pick.items()}
