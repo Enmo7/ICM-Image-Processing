@@ -1,0 +1,11 @@
+.venv
+.git
+data
+runs
+results
+figures
+tests
+Image processing
+*.rar
+*.log
+**/__pycache__

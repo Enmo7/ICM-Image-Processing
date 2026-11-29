@@ -1,0 +1,482 @@
+[
+{
+"id": 1,
+"file": "VisDrone2019-DET-val/images/0000001_03499_d_0000006.jpg",
+"width": 1920,
+"height": 1080,
+"group": 1,
+"split": "test"
+},
+{
+"id": 2,
+"file": "VisDrone2019-DET-val/images/0000001_03999_d_0000007.jpg",
+"width": 1920,
+"height": 1080,
+"group": 2,
+"split": "test"
+},
+{
+"id": 3,
+"file": "VisDrone2019-DET-val/images/0000001_05249_d_0000009.jpg",
+"width": 1920,
+"height": 1080,
+"group": 3,
+"split": "test"
+},
+{
+"id": 4,
+"file": "VisDrone2019-DET-val/images/0000001_08414_d_0000013.jpg",
+"width": 1920,
+"height": 1080,
+"group": 4,
+"split": "test"
+},
+{
+"id": 5,
+"file": "VisDrone2019-DET-val/images/0000021_00800_d_0000003.jpg",
+"width": 960,
+"height": 540,
+"group": 5,
+"split": "test"
+},
+{
+"id": 6,
+"file": "VisDrone2019-DET-val/images/0000022_01251_d_0000007.jpg",
+"width": 960,
+"height": 540,
+"group": 6,
+"split": "test"
+},
+{
+"id": 7,
+"file": "VisDrone2019-DET-val/images/0000023_00300_d_0000009.jpg",
+"width": 960,
+"height": 540,
+"group": 7,
+"split": "test"
+},
+{
+"id": 8,
+"file": "VisDrone2019-DET-val/images/0000024_00000_d_0000012.jpg",
+"width": 960,
+"height": 540,
+"group": 8,
+"split": "test"
+},
+{
+"id": 9,
+"file": "VisDrone2019-DET-val/images/0000069_00001_d_0000001.jpg",
+"width": 1360,
+"height": 765,
+"group": 9,
+"split": "test"
+},
+{
+"id": 10,
+"file": "VisDrone2019-DET-val/images/0000069_02163_d_0000006.jpg",
+"width": 1360,
+"height": 765,
+"group": 10,
+"split": "test"
+},
+{
+"id": 11,
+"file": "VisDrone2019-DET-val/images/0000081_00000_d_0000001.jpg",
+"width": 960,
+"height": 540,
+"group": 11,
+"split": "test"
+},
+{
+"id": 12,
+"file": "VisDrone2019-DET-val/images/0000116_00819_d_0000084.jpg",
+"width": 960,
+"height": 540,
+"group": 12,
+"split": "test"
+},
+{
+"id": 13,
+"file": "VisDrone2019-DET-val/images/0000155_00001_d_0000001.jpg",
+"width": 960,
+"height": 540,
+"group": 13,
+"split": "test"
+},
+{
+"id": 14,
+"file": "VisDrone2019-DET-val/images/0000155_01601_d_0000001.jpg",
+"width": 960,
+"height": 540,
+"group": 14,
+"split": "test"
+},
+{
+"id": 15,
+"file": "VisDrone2019-DET-val/images/0000215_02319_d_0000261.jpg",
+"width": 1360,
+"height": 765,
+"group": 15,
+"split": "test"
+},
+{
+"id": 16,
+"file": "VisDrone2019-DET-val/images/0000223_01802_d_0000005.jpg",
+"width": 1920,
+"height": 1080,
+"group": 16,
+"split": "test"
+},
+{
+"id": 17,
+"file": "VisDrone2019-DET-val/images/0000242_00500_d_0000002.jpg",
+"width": 960,
+"height": 540,
+"group": 17,
+"split": "test"
+},
+{
+"id": 18,
+"file": "VisDrone2019-DET-val/images/0000242_03668_d_0000012.jpg",
+"width": 960,
+"height": 540,
+"group": 18,
+"split": "test"
+},
+{
+"id": 19,
+"file": "VisDrone2019-DET-val/images/0000242_06452_d_0000018.jpg",
+"width": 960,
+"height": 540,
+"group": 19,
+"split": "test"
+},
+{
+"id": 20,
+"file": "VisDrone2019-DET-val/images/0000271_04401_d_0000394.jpg",
+"width": 1360,
+"height": 765,
+"group": 20,
+"split": "test"
+},
+{
+"id": 21,
+"file": "VisDrone2019-DET-val/images/0000271_05401_d_0000399.jpg",
+"width": 1360,
+"height": 765,
+"group": 21,
+"split": "test"
+},
+{
+"id": 22,
+"file": "VisDrone2019-DET-val/images/0000271_05601_d_0000400.jpg",
+"width": 1360,
+"height": 765,
+"group": 22,
+"split": "test"
+},
+{
+"id": 23,
+"file": "VisDrone2019-DET-val/images/0000271_06801_d_0000406.jpg",
+"width": 1360,
+"height": 765,
+"group": 23,
+"split": "test"
+},
+{
+"id": 24,
+"file": "VisDrone2019-DET-val/images/0000276_01401_d_0000514.jpg",
+"width": 1360,
+"height": 765,
+"group": 24,
+"split": "test"
+},
+{
+"id": 25,
+"file": "VisDrone2019-DET-val/images/0000277_01601_d_0000547.jpg",
+"width": 1360,
+"height": 765,
+"group": 25,
+"split": "test"
+},
+{
+"id": 26,
+"file": "VisDrone2019-DET-val/images/0000277_01801_d_0000548.jpg",
+"width": 1360,
+"height": 765,
+"group": 26,
+"split": "test"
+},
+{
+"id": 27,
+"file": "VisDrone2019-DET-val/images/0000277_02201_d_0000550.jpg",
+"width": 1360,
+"height": 765,
+"group": 27,
+"split": "test"
+},
+{
+"id": 28,
+"file": "VisDrone2019-DET-val/images/0000277_02401_d_0000551.jpg",
+"width": 1360,
+"height": 765,
+"group": 28,
+"split": "test"
+},
+{
+"id": 29,
+"file": "VisDrone2019-DET-val/images/0000280_02401_d_0000624.jpg",
+"width": 1360,
+"height": 765,
+"group": 29,
+"split": "test"
+},
+{
+"id": 30,
+"file": "VisDrone2019-DET-val/images/0000283_00401_d_0000676.jpg",
+"width": 1920,
+"height": 1080,
+"group": 30,
+"split": "test"
+},
+{
+"id": 31,
+"file": "VisDrone2019-DET-val/images/0000283_00801_d_0000678.jpg",
+"width": 1920,
+"height": 1080,
+"group": 31,
+"split": "test"
+},
+{
+"id": 32,
+"file": "VisDrone2019-DET-val/images/0000287_00001_d_0000759.jpg",
+"width": 1360,
+"height": 765,
+"group": 32,
+"split": "test"
+},
+{
+"id": 33,
+"file": "VisDrone2019-DET-val/images/0000287_05001_d_0000782.jpg",
+"width": 1360,
+"height": 765,
+"group": 33,
+"split": "test"
+},
+{
+"id": 34,
+"file": "VisDrone2019-DET-val/images/0000289_01401_d_0000818.jpg",
+"width": 1360,
+"height": 765,
+"group": 34,
+"split": "test"
+},
+{
+"id": 35,
+"file": "VisDrone2019-DET-val/images/0000289_03201_d_0000827.jpg",
+"width": 1360,
+"height": 765,
+"group": 35,
+"split": "test"
+},
+{
+"id": 36,
+"file": "VisDrone2019-DET-val/images/0000289_04201_d_0000832.jpg",
+"width": 1360,
+"height": 765,
+"group": 36,
+"split": "test"
+},
+{
+"id": 37,
+"file": "VisDrone2019-DET-val/images/0000289_05601_d_0000839.jpg",
+"width": 1360,
+"height": 765,
+"group": 37,
+"split": "test"
+},
+{
+"id": 38,
+"file": "VisDrone2019-DET-val/images/0000291_00201_d_0000869.jpg",
+"width": 1360,
+"height": 765,
+"group": 38,
+"split": "test"
+},
+{
+"id": 39,
+"file": "VisDrone2019-DET-val/images/0000291_01201_d_0000874.jpg",
+"width": 1360,
+"height": 765,
+"group": 39,
+"split": "test"
+},
+{
+"id": 40,
+"file": "VisDrone2019-DET-val/images/0000291_03801_d_0000887.jpg",
+"width": 1360,
+"height": 765,
+"group": 40,
+"split": "test"
+},
+{
+"id": 41,
+"file": "VisDrone2019-DET-val/images/0000291_04201_d_0000889.jpg",
+"width": 1360,
+"height": 765,
+"group": 41,
+"split": "test"
+},
+{
+"id": 42,
+"file": "VisDrone2019-DET-val/images/0000295_01000_d_0000026.jpg",
+"width": 1360,
+"height": 765,
+"group": 42,
+"split": "test"
+},
+{
+"id": 43,
+"file": "VisDrone2019-DET-val/images/0000295_02400_d_0000033.jpg",
+"width": 1360,
+"height": 765,
+"group": 43,
+"split": "test"
+},
+{
+"id": 44,
+"file": "VisDrone2019-DET-val/images/0000296_01001_d_0000040.jpg",
+"width": 1360,
+"height": 765,
+"group": 44,
+"split": "test"
+},
+{
+"id": 45,
+"file": "VisDrone2019-DET-val/images/0000313_07001_d_0000471.jpg",
+"width": 1360,
+"height": 765,
+"group": 45,
+"split": "test"
+},
+{
+"id": 46,
+"file": "VisDrone2019-DET-val/images/0000316_01601_d_0000527.jpg",
+"width": 1360,
+"height": 765,
+"group": 46,
+"split": "test"
+},
+{
+"id": 47,
+"file": "VisDrone2019-DET-val/images/0000327_00201_d_0000712.jpg",
+"width": 1360,
+"height": 765,
+"group": 47,
+"split": "test"
+},
+{
+"id": 48,
+"file": "VisDrone2019-DET-val/images/0000327_01001_d_0000716.jpg",
+"width": 1360,
+"height": 765,
+"group": 48,
+"split": "test"
+},
+{
+"id": 49,
+"file": "VisDrone2019-DET-val/images/0000327_01201_d_0000717.jpg",
+"width": 1360,
+"height": 765,
+"group": 49,
+"split": "test"
+},
+{
+"id": 50,
+"file": "VisDrone2019-DET-val/images/0000330_01801_d_0000809.jpg",
+"width": 1360,
+"height": 765,
+"group": 50,
+"split": "test"
+},
+{
+"id": 51,
+"file": "VisDrone2019-DET-val/images/0000330_02201_d_0000811.jpg",
+"width": 1360,
+"height": 765,
+"group": 51,
+"split": "test"
+},
+{
+"id": 52,
+"file": "VisDrone2019-DET-val/images/0000330_02801_d_0000814.jpg",
+"width": 1360,
+"height": 765,
+"group": 52,
+"split": "test"
+},
+{
+"id": 53,
+"file": "VisDrone2019-DET-val/images/0000333_02157_d_0000012.jpg",
+"width": 1360,
+"height": 765,
+"group": 53,
+"split": "test"
+},
+{
+"id": 54,
+"file": "VisDrone2019-DET-val/images/0000333_03333_d_0000018.jpg",
+"width": 1360,
+"height": 765,
+"group": 54,
+"split": "test"
+},
+{
+"id": 55,
+"file": "VisDrone2019-DET-val/images/0000335_04313_d_0000065.jpg",
+"width": 1360,
+"height": 765,
+"group": 55,
+"split": "test"
+},
+{
+"id": 56,
+"file": "VisDrone2019-DET-val/images/0000348_00589_d_0000409.jpg",
+"width": 1360,
+"height": 765,
+"group": 56,
+"split": "test"
+},
+{
+"id": 57,
+"file": "VisDrone2019-DET-val/images/0000359_03529_d_0000712.jpg",
+"width": 1360,
+"height": 765,
+"group": 57,
+"split": "test"
+},
+{
+"id": 58,
+"file": "VisDrone2019-DET-val/images/0000360_00589_d_0000716.jpg",
+"width": 1360,
+"height": 765,
+"group": 58,
+"split": "test"
+},
+{
+"id": 59,
+"file": "VisDrone2019-DET-val/images/0000360_04117_d_0000734.jpg",
+"width": 1360,
+"height": 765,
+"group": 59,
+"split": "test"
+},
+{
+"id": 60,
+"file": "VisDrone2019-DET-val/images/0000360_07057_d_0000749.jpg",
+"width": 1360,
+"height": 765,
+"group": 60,
+"split": "test"
+}
+]

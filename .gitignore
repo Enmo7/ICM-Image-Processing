@@ -8,6 +8,8 @@ data/**
 !data/real/gt_*.json
 !data/coco/manifest_*.json
 !data/coco/gt_*.json
+!data/visdrone/manifest_*.json
+!data/visdrone/gt_*.json
 
 # Papers (copyrighted PDFs, ~30 MB) stay local; the review report links to them.
 Image processing/
@@ -29,6 +31,8 @@ __pycache__/
 runs/
 *.log
 *.pt
+*.pth
+weights/
 *.engine
 data/coco/gt_pool.json
 

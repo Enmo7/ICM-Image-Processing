@@ -8,18 +8,15 @@ Why the CPU: the autoregressive context model codes one latent at a time, so the
 gains nothing, and CompressAI warns that entropy coding across devices can break. One
 core takes 14-19 s per 640x480 image; cheng2020.py runs many cores side by side.
 
-Why padding: the analysis transform divides the size by 64, so an image is padded on
-the right and bottom by repeating its edge, then cropped after decoding. The padded
-pixels are coded, so their bits are counted over the ORIGINAL pixels, as for any codec.
+Padding and conversions live in icm/tensors.py, shared with the production codec.
 """
 import time
 
-import numpy as np
 import torch
-import torch.nn.functional as F
 from compressai.zoo import cheng2020_attn
 
-STRIDE = 64                     # total downscale of the analysis transform
+from icm.tensors import STRIDE, pad, to_image, to_tensor  # noqa: F401 (one shared copy)
+
 HEADER_BYTES = 8                # height, width (2 bytes each), length of the first string
 
 
@@ -31,23 +28,6 @@ def load_codec(quality, checkpoint=None):
     model.eval()
     model.update(force=True)    # builds the CDF tables the entropy coder needs
     return model
-
-
-def pad(x):
-    """Pad a 1x3xHxW tensor to multiples of STRIDE (right and bottom, edge repeated)."""
-    h, w = x.shape[2:]
-    return F.pad(x, (0, -w % STRIDE, 0, -h % STRIDE), mode="replicate")
-
-
-def to_tensor(bgr):
-    """uint8 BGR HxWx3 -> float RGB 1x3xHxW in [0, 1], the model's input."""
-    return torch.from_numpy(bgr[:, :, ::-1].copy()).permute(2, 0, 1)[None].float() / 255
-
-
-def to_image(x):
-    """float RGB 1x3xHxW -> uint8 BGR HxWx3, rounded as an 8-bit decoder output would be."""
-    rgb = x[0].clamp(0, 1).permute(1, 2, 0).numpy()
-    return (rgb[:, :, ::-1] * 255).round().astype(np.uint8)
 
 
 def code_one(model, bgr):

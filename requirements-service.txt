@@ -1,0 +1,13 @@
+# Runtime of the codec service (Dockerfile). torch/torchvision come from the CPU index
+# first, compressai last with --no-deps (it pins numpy<2 but runs on numpy 2).
+numpy==2.5.2
+scipy==1.18.1
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+ultralytics==8.4.189
+einops==0.8.2
+pytorch-msssim==1.0.0
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.55.0
+python-multipart==0.0.34
