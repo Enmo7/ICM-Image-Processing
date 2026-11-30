@@ -1,0 +1,59 @@
+# Decision rules for week 2 (edge pipeline on fixed cameras), committed BEFORE any run.
+#
+# Data (local only, never published; only numbers are committed, under short aliases):
+#   public webcams (YouTube re-uploads, H.264): pub_bkk11, pub_bkk19, pub_dvo_market,
+#     pub_dvo_barber, pub_dvo_fbangoy, pub_hermanus, pub_reus   (whole clip, <= 180 s)
+#   Hikvision site camera exports (native HEVC 2592x1520 25 fps ~3.15 Mbit/s, show
+#     employees): hik_sos2, hik_sos1, hik_exit                   (first 180 s each)
+# Encoder-side detector: yolo26s (light, multi-stream). Judges (independent of it):
+#   YOLO11m (primary), YOLO26m (second), both imgsz 1280, on 1 frame per second.
+#   Pseudo-labels = judge on the SOURCE frame (conf >= 0.5); AP convention as week 1.
+# Bytes: HEVC payload (segments remuxed to an elementary stream), whole clip.
+# Statistics: paired cluster bootstrap, 10-s groups within a video, 2000 draws, seed 0;
+#   leave-one-video-out (LOVO) over the 10 videos.
+# Encoding: hevc_nvenc, 10-s GOP (adopted in week 1), offline deterministic mode
+#   (detection every N frames in the loop, no wall-clock dependence) for the curves.
+# CQ grids: ROI {26,30,34,38,42}; plain {26,30,34,38,42,46,50}.
+
+q1_roi_vs_plain:
+  question: at equal payload rate, does background smoothing outside persons (edge ROI)
+            keep persons better than plain hevc_nvenc at a lower quality (higher CQ)?
+  adopt_roi_if_all:
+    - persons AP_all BD-rate (YOLO11m) < -10% with 95% upper bound < 0, pooled 10 videos
+    - negative in >= 7 of 10 LOVO estimates
+    - persons AP_small BD-rate (YOLO11m) 95% upper bound < +10%
+    - YOLO26m persons AP_all BD-rate point estimate < 0
+    - Hikvision subset (3 videos) persons AP_all point estimate < 0
+  drop_roi_if_any:
+    - persons AP_all BD-rate 95% lower bound > 0
+    - persons AP_small BD-rate 95% lower bound > +10%
+  otherwise: inconclusive -> default profile = plain hevc_nvenc (simpler, no detector
+             dependence); ROI stays an option
+  helmets: Hikvision only, hardhat judge (coverall.pt), only if >= 30 helmet boxes in the
+           pseudo-labels: AP_all BD-rate 95% upper bound must be < +10% for adoption
+  report_only: vehicles AP (car, motorcycle, bicycle, bus, truck; YOLO11m) per arm,
+               public and Hikvision subsets separately
+
+q2_idle_gate:
+  compare: ROI + idle gate (no person for >= 2 s -> background shrink x16 instead of x8,
+           back at the first detection) vs ROI, same CQ grid, same frames
+  adopt_if_all:
+    - persons AP_all BD-rate < -5% with 95% upper bound < 0
+    - negative in >= 7 of 10 LOVO estimates
+    - recall of persons in the 2 s after each idle->active switch drops <= 2 points
+  report: idle fraction per video
+
+realtime_e1_week2:
+  single_stream: one 10-min run (looped Hikvision clip, real speed) passes week-1 E1:
+                 0 dropped frames, p95 close->written <= 2.0 s, CPU <= 60%
+  multi_stream:  one process, one shared batched detector, K replayed streams at real speed
+  pass_if_all_for_10_min:
+    - every stream 0 dropped frames
+    - every stream p95 close->written <= 2.0 s
+    - CPU <= 60% of the machine; total added VRAM <= 1.5 GB (GPU shared with Uniface)
+  report: max K for 1080p streams and for 2592x1520 streams, NVENC session count
+
+viewing:
+  folder: data/compare_w2/<alias>/ (git-ignored): source cut, ROI at CQ 38, plain at the
+          same average bitrate (VBR target), side-by-side, sizes and persons kept.
+  not a measurement: the decision uses only q1 numbers above.
