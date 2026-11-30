@@ -1008,3 +1008,29 @@ numbers lean on Rig_wide_view (176 of 207 small boxes). JPEG collapses below ~0.
 
 Same setup with NMS IoU 0.6 and the q75 point; BD-rates: helmets tiny -24.1 / small
 -35.3 / medium -42.1; persons small -50.1 / medium -45.3 / large -60.5.
+
+## Week 1 (2026-11-30): site video, real time, service security
+
+Rules committed before any run: `rules/video_v2.yaml` (d4a5ddf). Development clips only
+(7 local site clips); production claims still need the pilot camera days.
+
+**Long GOP (keyframe every 10 s instead of 1 s), x265 + predicted-box ROI d6-b6**
+(`results/real/long_gop_decision.txt`):
+- Step 0: median keyframe share 0.338 at CRF 26 (>= 0.25) -> arm kept.
+- Persons (YOLO11m) AP_all BD-rate **-35.6% [-41.4, -30.4]**, small -32.0%; 7/7 clips negative.
+- Helmets AP_all **-29.7% [-36.6, -22.8]**, tiny -29.7%; 7/7 clips negative.
+- Decision: **ADOPT** (all three conditions met).
+
+**Real-time edge pipeline** (`edge/`, GPU decode + YOLO fp16 + NVENC HEVC, 10-s GOP,
+background smoothing outside persons with a head band; NVENC ignores addroi):
+3-minute replay of a site clip at real speed, 0 of 5400 frames dropped, 30.0 fps,
+segment written p95 0.116 s after it closes, detection p95 39.5 ms, own GPU 605 MiB, CPU ~1%.
+Payload vs plain NVENC at the same CQ: -64.5% (CQ 30), -61.3% (CQ 38), persons kept
+421-422/423 (YOLO11m). At equal rate vs a lower plain CQ the difference is 2-6 persons
+of 443: **not decided**, needs the camera's own footage. Not yet run: 10-minute test,
+several streams, the live camera (not reachable from this machine).
+
+**Service security**: signed `.icm` v2 (HMAC-SHA256 + weights digest; forged files decoded
+silently before), pixel budget 2.1 MP, key and size checked before the body is read,
+image size read from the header before decoding, weights hash-checked at load,
+deadlines + `Retry-After`, `/readyz`. 179 tests pass.

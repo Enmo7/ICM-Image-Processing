@@ -12,6 +12,7 @@ Python after `pip install -e .[dev,detect]`.
 | `detect_all.py` | Frozen detector on the reference and on every decoded setting not yet done |
 | `evaluate_curves.py` | Rate-accuracy table per size bin + BD-rates with bootstrap intervals |
 | `per_video.py` | The same accuracy per video, to see whether a finding holds across clips |
+| `gpu_capped.py` | Runs another script with torch's GPU memory share capped (shared GPU) |
 | `fixed_points.py` | From a summary: bpp needed for 90% of the reference AP, and AP at a fixed bpp |
 | `report_tables.py` | From a summary: the Markdown tables pasted into RESULTS.md and the report (never retype numbers) |
 | `codecs/x265.py`, `codecs/x265_roi.py` | HEVC anchor (QP or CRF) and the ROI oracle built from ground-truth boxes |

@@ -1,72 +1,50 @@
 """x265 as a real video stream, plain and with ROI boxes from a light detector.
 
     python scripts/codecs/x265_video.py --manifest data/real/manifest.json
-        --results results/real --crfs 24 28 32 36 40 44
+        --results results/real --crfs 22 26 30 34 38 42
         --chunks data/real/chunks/manifest.json
         --boxes data/real/chunks/boxes_yolo26s_640.json --rois 6:0 6:6
+    ... --rois 6:6 --no-anchor --gop-seconds 10 --workers 6 --threads 4   (long GOP)
 
 What it answers: x265_roi.py codes each frame alone, at bitrates far above what the
 site videos actually use (about 0.08 bits per pixel per frame). This codes the videos
 with motion prediction, so the anchor and the ROI codec meet at real bitrates.
 
 The plain anchor `x265v_crf` and each ROI setting (`d:b`, QP drop inside the boxes and
-rise outside) are coded in one run from the same chunks (video_chunks.py). Rate of a
-sampled frame = bits of its whole chunk / pixels of its whole chunk, so a predicted
-frame is charged its share of the intra frame. Only the sampled frames are saved and
-scored, so scripts/detect_all.py and the existing labels work unchanged.
+rise outside) are coded from the same chunks (video_job.py). Only the sampled frames
+are saved and scored, so scripts/detect_all.py and the existing labels work unchanged.
+
+--gop-seconds: keyframe distance (frames = seconds x 30; the clips run at 29.95-30.01
+fps). When given, every codec name ends in `-gop<N>s`, so a 1-s rerun never overwrites
+the 2026-11-02 results (those ran with x265 on every core; the capped 1-s rerun of d6-b6
+gave identical per-frame rates on 363/363 frames at all 6 CRFs, checked 2026-11-30, but
+the names stay apart in case another setting differs). --workers x --threads caps the
+x265 threads in use.
 """
 import argparse
 import sys
-from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import cv2
-
-from common import load_manifest, save_setting, write_decoded
-from quality import ms_ssim, psnr
-from video_chunks import chunk_index, code_chunk, plan_chunks
-from video_roi import chunk_boxes, regions
+from common import load_manifest, save_setting
+from video_job import code_video
+from video_roi import chunk_boxes
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "real"))
 from videos import video_paths                            # noqa: E402
 
-GOP = 30
+FPS = 30
 
 
 def codecs_of(a):
     """{codec name: None or (delta, background)}; the plain anchor comes first."""
     tag = Path(a.boxes).stem.removeprefix("boxes_") if a.boxes else ""
-    out = {"x265v_crf": None}
+    end = f"-gop{a.gop_seconds:g}s" if a.gop_seconds else ""
+    out = {} if a.no_anchor else {"x265v_crf" + end: None}
     for spec in a.rois:
         d, b = (float(x) for x in spec.split(":"))
-        out[f"x265v_crf_roi-{tag}-d{d:g}-b{b:g}-" + "-".join(a.bins)] = (d, b)
+        out[f"x265v_crf_roi-{tag}-d{d:g}-b{b:g}-" + "-".join(a.bins) + end] = (d, b)
     return out
-
-
-def code_video(a, path, rows, boxes, codecs, bpp, extras, data_dir):
-    """Code every chunk that holds a sampled frame, at every CRF and codec."""
-    cap = cv2.VideoCapture(str(path))
-    plan = plan_chunks(int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), GOP)
-    by_chunk = {chunk_index(r["frame"], GOP): r for r in rows}
-    for k, (start, end) in enumerate(plan):
-        frames = [f for f in (cap.read()[1] for _ in range(end - start)) if f is not None]
-        row = by_chunk.get(k)
-        if row is None:
-            continue
-        at = row["frame"] - start
-        for crf in a.crfs:
-            for codec, setting in codecs.items():
-                roi = regions(boxes.get((row["video"], start), []), row, setting)
-                dec, bits, enc_s, dec_s = code_chunk(frames, crf, a.preset, roi, GOP)
-                out = dec[at].copy()
-                key = (codec, f"crf{crf:02d}")
-                write_decoded(data_dir, *key, row, out)
-                bpp[key][row["id"]] = len(bits) * 8.0 / (
-                    row["width"] * row["height"] * len(frames))
-                extras[key][row["id"]] = {"psnr": psnr(frames[at], out),
-                                          "ms_ssim": ms_ssim(frames[at], out),
-                                          "enc_s": enc_s, "dec_s": dec_s}
-    cap.release()
 
 
 def main():
@@ -78,20 +56,31 @@ def main():
     ap.add_argument("--bins", nargs="+", default=["tiny", "small", "medium"])
     ap.add_argument("--margin", type=float, default=8.0)
     ap.add_argument("--preset", default="medium")
+    ap.add_argument("--gop-seconds", type=float, default=None, help="default 1, old names")
+    ap.add_argument("--no-anchor", action="store_true", help="ROI settings only")
+    ap.add_argument("--workers", type=int, default=1, help="videos x CRFs in parallel")
+    ap.add_argument("--threads", type=int, default=None, help="x265 pool per worker")
     ap.add_argument("--source", default=None, help="folder of the videos")
     a = ap.parse_args()
     rows, data_dir = load_manifest(a.manifest)
     boxes = chunk_boxes(a.chunks, a.boxes, a.bins, a.margin)
     codecs = codecs_of(a)
-    bpp, extras = defaultdict(dict), defaultdict(dict)
-    for name, path in video_paths(a.source):
-        code_video(a, path, [r for r in rows if r["video"] == name], boxes, codecs,
-                   bpp, extras, data_dir)
-        print(name, "done", flush=True)
-    for (codec, setting), values in bpp.items():
-        save_setting(a.results, codec, setting, values, extras[codec, setting],
-                     {"codec": codec, "gop": GOP, **vars(a)})
-        print(f"{codec} {setting}: {sum(values.values()) / len(values):.4f} bpp")
+    gop = round((a.gop_seconds or 1) * FPS)
+    jobs = [(str(path), [r for r in rows if r["video"] == name], crf, codecs,
+             {k: v for k, v in boxes.items() if k[0] == name}, gop, a.preset, a.threads,
+             data_dir)
+            for name, path in video_paths(a.source) for crf in a.crfs]
+    bpp, extras = {}, {}
+    with ProcessPoolExecutor(a.workers) as pool:
+        for crf, b, e in pool.map(code_video, jobs):
+            for codec in b:
+                bpp.setdefault((codec, crf), {}).update(b[codec])
+                extras.setdefault((codec, crf), {}).update(e[codec])
+            print(f"crf {crf}: a video done", flush=True)
+    for (codec, crf), values in sorted(bpp.items()):
+        save_setting(a.results, codec, f"crf{crf:02d}", values, extras[codec, crf],
+                     {"codec": codec, "gop": gop, **vars(a)})
+        print(f"{codec} crf{crf:02d}: {sum(values.values()) / len(values):.4f} bpp")
 
 
 if __name__ == "__main__":

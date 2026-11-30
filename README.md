@@ -25,6 +25,7 @@ committed before its runs; seed noise (SD 0.011 AP on val) exceeds those margins
 | `icm/` | Evaluation library (size bins, COCO evaluation, BD-rate, bootstrap, provenance) and the production codec (`bitstream.py`, `machine_codec.py`, `agreement.py`) |
 | `service/` | HTTP service around the codec (auth, limits); `Dockerfile` at the root |
 | `scripts/` | Command-line steps: COCO subset, frames, pseudo-labels, codecs, detector runs, curves |
+| `edge/` | Real-time pipeline for one site camera: NVDEC ingest, YOLO every 0.5 s, GPU background smoothing, hevc_nvenc 10-s GOP segments; see `edge/README.md` |
 | `tests/` | Unit tests on synthetic data with known answers, plus codec and service round trips (`pytest -q`) |
 | `data/` | Local only (git-ignored) except the COCO subset definitions; see `data/README.md` |
 | `results/` | Numbers only: `bpp.json`, `extras.json`, `summary_*.json`, provenance records |

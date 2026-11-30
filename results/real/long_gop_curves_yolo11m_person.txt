@@ -1,0 +1,21 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+reference/none        12.156      1.000       n/a       1.000      1.000      1.000      1.000
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s/crf42 0.002      0.606       n/a       0.667      0.667      0.627      0.510
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s/crf38 0.004      0.740       n/a       0.747      0.746      0.727      0.771
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s/crf34 0.008      0.820       n/a       0.800      0.800      0.800      0.883
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s/crf30 0.016      0.865       n/a       0.842      0.842      0.857      0.909
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s/crf26 0.033      0.907       n/a       0.899      0.899      0.902      0.932
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s/crf22 0.066      0.936       n/a       0.943      0.943      0.936      0.947
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s/crf42 0.004      0.612       n/a       0.662      0.661      0.648      0.495
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s/crf38 0.007      0.742       n/a       0.742      0.741      0.731      0.776
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s/crf34 0.013      0.816       n/a       0.797      0.797      0.795      0.874
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s/crf30 0.023      0.868       n/a       0.859      0.859      0.857      0.903
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s/crf26 0.042      0.911       n/a       0.906      0.906      0.899      0.946
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s/crf22 0.077      0.936       n/a       0.938      0.938      0.934      0.957
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s vs x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s on AP_all: -35.6% [-41.4, -30.4]  P(gain)=1.00  over 0.61-0.94; best x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s 0.94, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s 0.94
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s on AP_tiny: skipped, no such objects in gt
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s vs x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s on AP_small: -32.0% [-40.9, -22.0]  P(gain)=1.00  over 0.67-0.94; best x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s 0.94, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s 0.94
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s vs x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s on AP_coco_small: -32.1% [-40.8, -21.9]  P(gain)=1.00  over 0.67-0.94; best x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s 0.94, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s 0.94
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s vs x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s on AP_medium: -34.9% [-41.6, -28.8]  P(gain)=1.00  over 0.65-0.93; best x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s 0.93, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s 0.94
+BD-rate x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s vs x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s on AP_large: -38.8% [-45.4, -31.1]  P(gain)=1.00  over 0.51-0.95; best x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s 0.96, x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s 0.95
+-> results\real\summary_yolo11m_person_vs_x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s_long_gop.json

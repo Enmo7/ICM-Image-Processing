@@ -1,0 +1,42 @@
+Long-GOP study on the 7 local site clips, rules/video_v2.yaml (committed d4a5ddf), 2026-11-30.
+Every number below is copied from the files named next to it.
+
+STEP 0  step0_iframe_share  (long_gop_step0_iframe_share.txt, scripts/codecs/iframe_share.py)
+  plain x265v_crf, 1-s closed GOP, preset medium, 363 chunks holding a sampled frame
+  CRF of the anchor's 90%-AP point: persons AP_all 90% at 0.091 bpp (RESULTS.md) -> crf 26
+  (0.0849 bpp; the rerun reproduces the stored x265v_crf rates 0.1495/0.0849/0.0460 exactly)
+  median keyframe share: crf 26 0.338 (pooled 0.324); crf 22 0.266; crf 30 0.429
+  lowest clip at crf 26: Plant_gate 0.186; the other six 0.330-0.368
+  RULE: median 0.338 >= 0.25 -> KEEP the long-GOP arm
+
+CHANGE 1  change1_long_gop  (scripts/real/run_long_gop.sh)
+  anchor: x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s  (= the published d6-b6
+          codec: per-frame rates identical 363/363 at all 6 CRFs; helmet detections identical)
+  test:   the same with a keyframe every 10 s (-gop10s); boxes still updated every 1 s
+  CRFs 22 26 30 34 38 42; paired cluster bootstrap 2000 draws, seed 0, 10-s groups
+  persons (YOLO11m, batch 2 both arms), long_gop_curves_yolo11m_person.txt:
+    AP_all    -35.6% [-41.4, -30.4]  P(gain)=1.00  over AP 0.61-0.94
+    AP_small  -32.0% [-40.9, -22.0];  AP_medium -34.9% [-41.6, -28.8];  AP_large -38.8% [-45.4, -31.1]
+  helmets (coverall.pt hardhat, batch 8 both arms), long_gop_curves_hardhat.txt:
+    AP_all    -29.7% [-36.6, -22.8]  P(gain)=1.00  over AP 0.44-0.90
+    AP_tiny   -29.7% [-36.4, -21.5];  AP_small -33.8% [-48.5, -25.4];  AP_medium -32.0% [-41.5, -21.9]
+  leave-one-clip-out, persons AP_all (long_gop_loco_yolo11m_person.txt):
+    -40.6 -35.2 -33.9 -34.8 -35.4 -35.2 -35.3 (%) -> negative in 7 of 7
+    (helmets AP_all, long_gop_loco_hardhat.txt: negative in 7 of 7, -26.4% to -35.6%)
+  whole-stream rate 10-s / 1-s at the same CRF (long_gop_stream_rates.txt):
+    crf22 0.857  crf26 0.777  crf30 0.678  crf34 0.601  crf38 0.568  crf42 0.581
+    keyframe share of the ROI stream: 1-s 0.315-0.577, 10-s 0.047-0.125
+
+  adopt_if_all:
+    persons AP_all BD-rate < -10% with 95% upper bound < 0 : -35.6%, upper -30.4  -> met
+    negative in >= 5 of 7 leave-one-clip-out estimates      : 7 of 7             -> met
+    helmets AP_all BD-rate upper bound < +10%               : upper -22.8%       -> met
+  DECISION: ADOPT (on the 7 development clips; the production claim still needs the pilot
+  camera days, rules/video_v2.yaml `claims`)
+
+REVIEW CHECK (2026-11-30)  harness vs a live 1-s encoder (long_gop_harness_check_crf26.txt,
+  _crf38.txt, scripts/real/gop_harness_check.py; 4 clips, 160 sampled frames, d6-b6 pieces)
+  one live-style run with keyint 30 vs the harness's separate 1-s runs: bytes x1.033 at
+  crf 26 (PSNR +0.06 dB), x1.097 at crf 38 (PSNR +0.36 dB). 10-s run vs live 1-s: x0.762
+  (crf 26), x0.545 (crf 38). So the per-chunk 1-s arm is not inflated in bytes; the
+  live 1-s encoder sits at a different PSNR point, and its AP was not measured.

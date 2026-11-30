@@ -1,0 +1,38 @@
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s vs x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop1s, tag yolo11m_person, 7 clips, 363 frames
+AP_all: pooled -35.6%
+  without Plant_gate         ( 29 frames):  -40.6%   this clip alone:  -20.3%
+  without Rig_far_view       ( 36 frames):  -35.2%   this clip alone:  -39.2%
+  without Rig_floor_closeup  ( 44 frames):  -33.9%   this clip alone:  -45.5%
+  without Rig_video_2        ( 55 frames):  -34.8%   this clip alone:  -38.0%
+  without Rig_video_3        ( 16 frames):  -35.4%   this clip alone:   +nan%
+  without Rig_video_5        ( 15 frames):  -35.2%   this clip alone:   +nan%
+  without Rig_wide_view      (168 frames):  -35.3%   this clip alone:  -37.6%
+  AP_all: negative in 7 of 7 leave-one-clip-out estimates
+AP_tiny: skipped, no such objects in gt
+AP_small: pooled -32.0%
+  without Plant_gate         ( 29 frames):  -37.2%   this clip alone:  -18.7%
+  without Rig_far_view       ( 36 frames):  -31.5%   this clip alone:  -18.2%
+  without Rig_floor_closeup  ( 44 frames):  -31.1%   this clip alone:   +nan%
+  without Rig_video_2        ( 55 frames):  -30.9%   this clip alone:   +nan%
+  without Rig_video_3        ( 16 frames):  -31.8%   this clip alone:   +nan%
+  without Rig_video_5        ( 15 frames):  -31.6%   this clip alone:   +nan%
+  without Rig_wide_view      (168 frames):  -36.6%   this clip alone:  -35.7%
+  AP_small: negative in 7 of 7 leave-one-clip-out estimates
+AP_medium: pooled -34.9%
+  without Plant_gate         ( 29 frames):  -39.3%   this clip alone:  -20.3%
+  without Rig_far_view       ( 36 frames):  -34.1%   this clip alone:  -39.3%
+  without Rig_floor_closeup  ( 44 frames):  -33.9%   this clip alone:  -73.8%
+  without Rig_video_2        ( 55 frames):  -33.7%   this clip alone:   +nan%
+  without Rig_video_3        ( 16 frames):  -34.6%   this clip alone:   +nan%
+  without Rig_video_5        ( 15 frames):  -34.5%   this clip alone:   +nan%
+  without Rig_wide_view      (168 frames):  -36.3%   this clip alone:  -38.0%
+  AP_medium: negative in 7 of 7 leave-one-clip-out estimates
+AP_large: pooled -38.8%
+  without Plant_gate         ( 29 frames):  -43.1%   this clip alone:  -23.5%
+  without Rig_far_view       ( 36 frames):  -38.5%   this clip alone:   +nan%
+  without Rig_floor_closeup  ( 44 frames):  -38.6%   this clip alone:  -46.0%
+  without Rig_video_2        ( 55 frames):  -39.6%   this clip alone:  -37.4%
+  without Rig_video_3        ( 16 frames):  -38.6%   this clip alone:   +nan%
+  without Rig_video_5        ( 15 frames):  -38.4%   this clip alone:   +nan%
+  without Rig_wide_view      (168 frames):  -35.4%   this clip alone:  -61.7%
+  AP_large: negative in 7 of 7 leave-one-clip-out estimates

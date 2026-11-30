@@ -1,0 +1,26 @@
+iframe_share.py --manifest ../../data/real/manifest.json --out ../../results/real/long_gop_step0_iframe_share.txt --crfs 26 22 30 --rule-crf 26 --workers 6 --threads 4
+crf 22: chunks 363  median share 0.266  pooled 0.258  mean chunk bpp 0.1495
+    Plant_gate         chunks   29  median 0.148
+    Rig_far_view       chunks   36  median 0.268
+    Rig_floor_closeup  chunks   44  median 0.264
+    Rig_video_2        chunks   55  median 0.269
+    Rig_video_3        chunks   16  median 0.266
+    Rig_video_5        chunks   15  median 0.274
+    Rig_wide_view      chunks  168  median 0.275
+crf 26: chunks 363  median share 0.338  pooled 0.324  mean chunk bpp 0.0849
+    Plant_gate         chunks   29  median 0.186
+    Rig_far_view       chunks   36  median 0.362
+    Rig_floor_closeup  chunks   44  median 0.330
+    Rig_video_2        chunks   55  median 0.341
+    Rig_video_3        chunks   16  median 0.342
+    Rig_video_5        chunks   15  median 0.368
+    Rig_wide_view      chunks  168  median 0.341
+crf 30: chunks 363  median share 0.429  pooled 0.412  mean chunk bpp 0.0460
+    Plant_gate         chunks   29  median 0.246
+    Rig_far_view       chunks   36  median 0.477
+    Rig_floor_closeup  chunks   44  median 0.413
+    Rig_video_2        chunks   55  median 0.435
+    Rig_video_3        chunks   16  median 0.447
+    Rig_video_5        chunks   15  median 0.496
+    Rig_wide_view      chunks  168  median 0.424
+RULE step0_iframe_share at crf 26: median 0.338 vs threshold 0.25 -> KEEP the long-GOP arm

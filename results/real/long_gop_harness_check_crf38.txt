@@ -1,0 +1,7 @@
+python scripts/real/gop_harness_check.py --crf 38 --videos Rig_far_view Plant_gate Rig_video_2 Rig_floor_closeup
+Rig_floor_closeup {'sep1s': 680147, 'cont1s': 760145, 'cont10s': 335143}
+Rig_video_2 {'sep1s': 1367495, 'cont1s': 1530726, 'cont10s': 658768}
+Rig_far_view {'sep1s': 1846501, 'cont1s': 2068653, 'cont10s': 923251}
+Plant_gate {'sep1s': 2667809, 'cont1s': 2926883, 'cont10s': 1596324}
+crf 38, 160 sampled frames: bytes cont1s/sep1s 1.097, cont10s/sep1s 0.598, cont10s/cont1s 0.545
+mean PSNR at sampled frames (dB): sep1s 24.347, cont1s 24.710, cont10s 24.161

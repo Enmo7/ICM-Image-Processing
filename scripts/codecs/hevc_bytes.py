@@ -38,3 +38,33 @@ def split_hevc(buf):
         else:
             payload += end - begin
     return header + starts[0][0], payload        # leading junk, if any, counts as header
+
+
+# IRAP = intra random access point (BLA 16-18, IDR 19-20, CRA 21, reserved 22-23): the
+# NAL types of a keyframe. x265 runs here use scenecut=0 and a fixed keyint, so the only
+# intra pictures are these keyframes and the NAL type alone tells them apart.
+IRAP_TYPES = set(range(16, 24))
+
+
+def irap_split(buf):
+    """(keyframe bytes, total bytes) of an Annex-B HEVC buffer.
+
+    Why parameter sets count as keyframe bytes: they precede every keyframe, and a live
+    stream repeats them there, so they are part of what a keyframe costs. Rule: header NAL
+    units (and leading junk) are charged to the next slice; any after the last slice go
+    with that last slice. Step 0 of rules/video_v2.yaml uses the ratio of the two."""
+    data = bytes(buf)
+    starts = _nal_starts(data)
+    if not starts:
+        raise ValueError("not an Annex-B HEVC stream: no start code")
+    irap, pending, last_is_irap = 0, starts[0][0], False
+    for k, (begin, body) in enumerate(starts):
+        end = starts[k + 1][0] if k + 1 < len(starts) else len(data)
+        nal_type = (data[body] >> 1) & 0x3F
+        if nal_type in HEADER_TYPES:
+            pending += end - begin
+            continue
+        last_is_irap = nal_type in IRAP_TYPES
+        irap += (end - begin + pending) if last_is_irap else 0
+        pending = 0
+    return irap + (pending if last_is_irap else 0), len(data)

@@ -1,60 +1,76 @@
-"""Production encoder/decoder: .icm files, fixed level or detector-checked level.
+"""Production encoder/decoder: signed .icm files, fixed level or detector-checked level.
 
-    codec = MachineCodec("weights/codec", detector="F:/.../yolo11m.pt")
+    codec = MachineCodec("weights/codec", detector="F:/.../yolo11m.pt")   # $ICM_FILE_KEY
     data, info = codec.encode_adaptive(bgr, tau=0.9)     # the detector picks the level
     bgr2 = codec.decode(data)
 
-Checkpoints: <dir>/<model>_q<k>.pth (state dicts of cheng2020-attn); the MSE model
-needs none (CompressAI's pretrained weights). Models load on first use and stay cached.
+Checkpoints: <dir>/<model>_q<k>.pth (state dicts of cheng2020-attn), each checked
+against <dir>/SHA256SUMS before torch.load (icm/weights.py); the MSE model needs none
+(CompressAI's pretrained weights). Models load on first use and stay cached.
 CPU only, like the measured codec (cheng_model.py): the autoregressive entropy coder
 gains nothing from a GPU and CompressAI warns against coding across devices.
 
+Safety order in decode(): tag and fields (bitstream.unpack), then the weights digest,
+and only then the entropy decoder, which cannot tell a forged string from a real one.
+encode() checks the pixel budget before compressing, not after.
+
 encode_adaptive() is exactly the rule scored in scripts/adaptive/: levels from 1 up,
 first one whose decoded image the detector sees like the original (agreement >= tau
-under the criterion), else level 6. The detector runs with the evaluation settings
-(imgsz 640, conf 0.05), so the deployed choice is the measured one.
+under the criterion), else level 6. It FAILED its validation rule on COCO val
+(RESULTS.md), so the service keeps it off unless ICM_ENABLE_ADAPTIVE=1.
 """
 from pathlib import Path
 
 import torch
-from compressai.zoo import cheng2020_attn
 
+from . import weights
 from .agreement import score
-from .bitstream import Coded, pack, unpack
+from .bitstream import Coded, check, pack, unpack
+from .integrity import checked_key, key_from_env
 from .tensors import pad, to_image, to_tensor
 
 
 class MachineCodec:
     def __init__(self, checkpoint_dir="weights/codec", model="cheng2020_task_g00",
-                 detector=None, imgsz=640, conf=0.05):
+                 detector=None, imgsz=640, conf=0.05, file_key=None, allow_legacy=False):
         self.dir, self.model_name = Path(checkpoint_dir), model
         self.detector_path, self.imgsz, self.conf = detector, imgsz, conf
+        # Key from the argument, else $ICM_FILE_KEY; missing only fails when coding,
+        # so tools that never code (e.g. listing levels) still construct a codec.
+        self.key = checked_key(file_key) if file_key else key_from_env(required=False)
+        self.allow_legacy = allow_legacy            # v1 files: own trusted files only
         self._models, self._detector = {}, None
 
+    def _key(self):
+        if self.key is None:
+            raise RuntimeError("no file key: set ICM_FILE_KEY or pass file_key=")
+        return self.key
+
     def _model(self, name, q):
+        """(model, weights digest), loaded once; WeightsError if a checkpoint is wrong."""
         if (name, q) not in self._models:
-            pretrained = name == "cheng2020_mse"
-            m = cheng2020_attn(quality=q, metric="mse", pretrained=pretrained)
-            if not pretrained:
-                path = self.dir / f"{name}_q{q}.pth"
-                m.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
-            m.eval().update(force=True)
-            self._models[(name, q)] = m
+            self._models[(name, q)] = weights.load(name, q, self.dir)
         return self._models[(name, q)]
 
     def encode(self, bgr, quality):
-        """BGR uint8 image -> .icm bytes at a fixed level."""
+        """BGR uint8 image -> signed .icm bytes at a fixed level."""
         h, w = bgr.shape[:2]
+        check(self.model_name, quality, h, w)       # budget BEFORE the costly part
+        key = self._key()
+        m, digest = self._model(self.model_name, quality)
         with torch.no_grad():
-            out = self._model(self.model_name, quality).compress(pad(to_tensor(bgr)))
+            out = m.compress(pad(to_tensor(bgr)))
         (y,), (z,) = out["strings"]
-        return pack(Coded(self.model_name, quality, h, w, y, z))
+        return pack(Coded(self.model_name, quality, h, w, y, z, digest), key)
 
     def decode(self, data):
-        """.icm bytes -> BGR uint8 image at the original size (ValueError if malformed)."""
-        c = unpack(data)
+        """.icm bytes -> BGR uint8 image at the original size (ValueError if refused)."""
+        c = unpack(data, self._key(), self.allow_legacy)
+        m, digest = self._model(c.model, c.quality)
+        if c.weights is not None and c.weights != digest:
+            raise ValueError("file was encoded by other weights than this server's")
         with torch.no_grad():
-            out = self._model(c.model, c.quality).decompress([[c.y], [c.z]], c.z_shape())
+            out = m.decompress([[c.y], [c.z]], c.z_shape())
         return to_image(out["x_hat"][:, :, :c.height, :c.width])
 
     def detect(self, bgr):

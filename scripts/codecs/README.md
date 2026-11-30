@@ -10,16 +10,19 @@ needs codec-specific code.
 | `common.py` | Manifest loading, reading/writing frames, `bpp` bookkeeping, `save_setting` |
 | `resize.py` | Downscale / upscale with explicit filters, and the codec-name suffix |
 | `jpeg_bytes.py` | Splits a JPEG into header bytes and entropy-coded payload |
-| `hevc_bytes.py` | Splits an HEVC Annex-B stream into parameter-set bytes and slice bytes |
+| `hevc_bytes.py` | Splits an HEVC Annex-B stream into parameter-set bytes and slice bytes, and into keyframe (IRAP) bytes and the rest |
 | `quality.py` | PSNR (RGB, 8-bit) and MS-SSIM against the reference frame |
 | `jpeg.py` | JPEG via OpenCV/libjpeg; `--scale`, `--down`, `--up`, `--chroma` |
 | `x265.py` | HEVC intra via ffmpeg/libx265 (bundled by `imageio-ffmpeg`); `--qps` (constant QP) or `--crfs`, `--chroma 420/444`, `--preset`, same scale flags |
 | `x265_run.py` | The manifest loop shared by `x265.py` and `x265_roi.py` |
 | `x265_roi.py` | **Oracle**: ground-truth boxes of chosen size bins get QP−delta, the rest QP+background, through ffmpeg `addroi` (CRF mode only); anchor = `x265.py --crfs` |
 
-| `video_chunks.py` | One-second closed-GOP chunks: the chunk plan and one x265 round trip |
-| `video_roi.py` | Regions of one chunk, from a light detector's boxes |
-| `x265_video.py` | Whole videos with motion prediction: plain anchor `x265v_crf` and ROI settings, at real stream bitrates |
+| `video_chunks.py` | Closed-GOP chunks: the chunk plan, encode (x265 thread cap), selective decode, reading a video chunk by chunk |
+| `ffmpeg_pipe.py` | ffmpeg with frames streamed into stdin (a 10-s GOP is ~530 MB of BGR; no extra copies) |
+| `video_roi.py` | Regions of one chunk from a light detector's boxes; `roi_args` gives each 1-s piece of a long GOP its own regions (split/trim/addroi/concat, `fps=30` restated) |
+| `video_job.py` | One video at one CRF for every codec: the parallel unit of `x265_video.py` |
+| `x265_video.py` | Whole videos with motion prediction: plain anchor `x265v_crf` and ROI settings, at real stream bitrates; `--gop-seconds N` (names end in `-gopNs`), `--no-anchor`, `--workers`, `--threads` |
+| `iframe_share.py` | Step 0 of `rules/video_v2.yaml`: share of a 1-s-GOP stream's bytes spent on keyframes (`hevc_bytes.irap_split`) |
 
 | `cheng_model.py` | cheng2020-attn: load (pre-trained or checkpoint), pad to stride 64, one real compress + decompress |
 | `cheng2020.py` | Learned codec over a manifest with the real entropy coder, on several CPU cores; resumes after a stop |

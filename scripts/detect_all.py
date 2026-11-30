@@ -23,7 +23,7 @@ from icm.layout import decoded_path, dets_file, reference_path, setting_dir
 from icm.provenance import sha256, write_provenance
 
 
-def detect_into(det, gt, path_of, out_file):
+def detect_into(det, gt, path_of, out_file, batch=8):
     """Detections on path_of(image) for every gt image -> out_file (COCO results)."""
     cats = {c["id"] for c in gt["categories"]}
     scheme = scheme_of(gt)
@@ -33,7 +33,7 @@ def detect_into(det, gt, path_of, out_file):
         raise FileNotFoundError(f"{len(missing)} missing, e.g. {missing[0]}")
     results = [{"image_id": by_path[path], "category_id": category_id(c, scheme),
                 "bbox": [x, y, w, h], "score": s}
-               for path, boxes in det(list(by_path))
+               for path, boxes in det(list(by_path), batch)
                for x, y, w, h, s, c in boxes if category_id(c, scheme) in cats]
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(json.dumps(results))
@@ -65,6 +65,7 @@ def main():
     ap.add_argument("--imgsz", type=int, default=1280, help="used if gt stores none")
     ap.add_argument("--device", default="0")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--batch", type=int, default=8, help="smaller fits a GPU memory cap")
     ap.add_argument("--only", nargs="*", default=None,
                     help="these codecs; needed when others cover a different split")
     a = ap.parse_args()
@@ -86,7 +87,7 @@ def main():
         if out.is_file() or codec == "reference" or (a.only and codec not in a.only):
             continue
         detect_into(det, gt, lambda im: decoded_path(a.data, codec, setting,
-                                                     im["file_name"]), out)
+                                                     im["file_name"]), out, a.batch)
         write_provenance(out.parent / f"provenance_{a.tag}.json", record)
 
 

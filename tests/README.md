@@ -23,6 +23,16 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_feature_loss.py` | The feature loss's weight map cell by cell (a small box inside a large one keeps its weight); zero on identical images; gradients flow |
 | `test_report_boxes.py` | Tiny/small filter, IoU and greedy matching behind the qualitative figure |
 | `test_aux_branch.py` | Iino branch: output strides 8/16/32, its loss reaches the latent, the hook sees the decoder's input, the warm-up leaves the codec unchanged |
+| `test_long_gop.py` | Keyframe byte split; a GOP split into pieces with the same regions is bit-exact, other regions change it; one keyframe per long GOP; selective decode; 1-s pieces tile a 10-s GOP; 300 frames in 10 pieces with different regions decode as 300 frames in order (fails without `fps=30`) |
+| `test_loco.py` | Clips from group ids for the leave-one-clip-out BD-rate |
 | `test_bit_map.py` | Bits spread from latents to pixels, padding kept, smallest box wins, region sums, density and extra-bit share |
+| `test_edge_boxes.py` | `edge/boxes.py`: margin growth and clipping, head band = top 30 %, keep-map cells, large person body at `body_keep` with the head at 1, overlaps take the maximum |
+| `test_edge_logic.py` | Drop-oldest queue counts and never blocks; camera URL masking (password with `@`/`:`); env file parsing; one-to-one IoU matching and recall per size bin; per-pid GPU counter sum |
+| `test_edge_smooth.py` | GPU smoothing run on the CPU: all-kept frame untouched, kept block exact, background loses its texture |
+| `test_edge_review.py` | Review fixes in `edge/`: a probe timeout never prints the camera password; stream rate = tbr; detector failure or stale boxes -> no smoothing (fail open), errors kept; Matroska segments by default; sidecars carry wall-clock times |
+| `test_forged_icm.py` | The defect (compressai decodes a forged latent string without error); every forged, re-keyed, flipped, legacy, over-budget or other-weights `.icm` refused before the entropy decoder |
+| `test_weights.py` | `SHA256SUMS` check: match accepted, swapped/missing/unlisted/malformed refused, loaded bytes are the hashed bytes |
+| `test_service_limits.py` | Service: legacy/forged files 400, pixel budget 413, adaptive switch, busy and deadline 503 + `Retry-After`, oversize request 413/401 |
+| `test_service_gate.py` | `service/gate.py` refuses no-key and oversize POSTs without reading the body; `service/upload.py` refuses PNG bomb headers before decoding, unlisted formats |
 
 Run with `python -m pytest -q` from the project root.

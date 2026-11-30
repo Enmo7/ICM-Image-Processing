@@ -1,0 +1,48 @@
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+crf 22: a video done
+crf 26: a video done
+crf 30: a video done
+crf 34: a video done
+crf 38: a video done
+crf 42: a video done
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s crf22: 0.0660 bpp
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s crf26: 0.0330 bpp
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s crf30: 0.0157 bpp
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s crf34: 0.0078 bpp
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s crf38: 0.0042 bpp
+x265v_crf_roi-yolo26s_640-d6-b6-tiny-small-medium-gop10s crf42: 0.0025 bpp
