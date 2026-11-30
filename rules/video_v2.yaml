@@ -1,0 +1,30 @@
+# Decision rules for the site-video work (week 1), committed BEFORE any of these runs.
+# Data: the 7 local site clips (data/real, never published) until the live camera is
+# reachable; then pilot recordings of the camera, days 1-4 dev, later days test once.
+# Judge: persons AP_all with YOLO11m pseudo-labels; helmets with coverall.pt.
+# Statistics: 10-s-group paired bootstrap, 2000 draws, seed 0.
+
+step0_iframe_share:
+  what: median share of bytes in I-frames, x265 CRF at the plain anchor's 90%-AP point, 1-s GOP
+  rule: if median < 25% -> drop the long-GOP arm (bits only, no detector)
+
+change1_long_gop:
+  compare: x265 + ROI d6-b6 at 10-s GOP  vs  the same at 1-s GOP (same frames, paired)
+  adopt_if_all:
+    - persons AP_all BD-rate < -10% with 95% upper bound < 0
+    - negative in >= 5 of 7 leave-one-clip-out estimates
+    - helmets AP_all BD-rate upper bound < +10%
+  otherwise: inconclusive -> decide on pilot camera days
+
+realtime_e1:
+  what: live pipeline (ingest -> GPU detect -> ROI encode -> segment) on one stream
+  pass_if_all:
+    - sustained input fps == source fps for 10 min (0 dropped frames)
+    - p95 time from chunk close to segment written <= 2.0 s
+    - CPU <= 60% of the machine, added VRAM <= 1 GB (GPU is shared)
+  report: max number of parallel streams K that still passes
+
+claims:
+  - no saving is claimed from frame-rate cuts or event mode (operational, reported apart)
+  - a production claim needs >= 20% fewer bytes than the camera's own native stream at
+    equal persons AP on pilot test days, with the ratio's 95% upper bound < 1.0

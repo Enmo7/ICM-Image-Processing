@@ -43,3 +43,6 @@ figures/m2_qualitative.png
 *.log
 *.out
 *.pdf
+
+# Camera credentials: local only
+config/*.local.*
