@@ -1,0 +1,34 @@
+# Week 2, q3: edge ROI with a higher-resolution encoder-side detector. Committed BEFORE any
+# q3 encode. Written AFTER q1 was seen (q1 dropped ROI; results/w2/q1_diagnosis.txt: the
+# yolo26s detector at imgsz 640 covered 35% of small persons, at 1280 96%). Same 10 videos
+# as q1, so this is a second look on the same data: stricter intervals for the secondary
+# arms, and a fresh holdout (live camera recordings) reported next to it.
+#
+# Everything else exactly as q1 in rules/video_w2.yaml: plain hevc_nvenc CQ grid reused
+# (same files), 10-s GOP, offline deterministic mode, payload bytes, 1 frame/s, judges
+# YOLO11m and YOLO26m at imgsz 1280 on the source (conf >= 0.5), 10-s cluster bootstrap,
+# 2000 draws, seed 0, leave-one-video-out, ROI CQ grid {26,30,34,38,42}.
+
+arms:
+  A_primary:  yolo26s, imgsz 1280, conf 0.25     # primary judge YOLO11m (other family)
+  B_secondary: yolo11s, imgsz 1280, conf 0.25    # primary judge YOLO26m (other family)
+  C_secondary: yolo26s, imgsz 1280, conf 0.10    # primary judge YOLO11m
+
+adopt_A_if_all:          # 95% intervals
+  - persons AP_all BD-rate vs plain (primary judge) < -10% with upper bound < 0, pooled
+  - negative in >= 7 of 10 leave-one-video-out estimates
+  - persons AP_small BD-rate (primary judge) upper bound < +10%
+  - the other judge: persons AP_all BD-rate point estimate < 0
+  - Hikvision subset (3 videos): persons AP_all point estimate < 0
+adopt_B_or_C_if: the same list with 98.3% intervals (Bonferroni over 3 arms); if A and
+  others pass, A is the profile; if only B and C pass, the lower primary-judge BD-rate wins
+drop_if_none_pass: default profile stays plain hevc_nvenc (q1)
+
+report_only:
+  - share of judge persons inside the keep map, by size, per arm (as q1_diagnosis)
+  - kept share of the frame; bytes vs plain at equal CQ
+  - holdout: 3 live camera recordings (NVR sub-streams 102/402/502, 640x360, recorded
+    2026-12-01, never looked at before this commit): arm A vs plain, same method; a point
+    estimate only, not a gate (low resolution, unknown person count)
+  - detector cost: batched yolo26s/yolo11s latency at imgsz 1280 (p50/p95 per frame);
+    real-time feasibility is decided by the timing run, not here
