@@ -1,0 +1,29 @@
+# Pilot v2: a fresh hour with the setting FIXED in advance. Committed BEFORE the recording.
+#
+# Why: pilot v1 (results/pilot/claim.txt) chose CQ 44, the top of its grid, on dev; on test
+#   persons AP_all was 0.939 < 0.95, so "no claim". Seen from v1 (dev and test): CQ 42 test
+#   0.958 [0.946, 0.969]; CQ 40 dev 0.975. To leave a margin against drift we fix CQ 40.
+# Data: a NEW 60-min stream-copy recording of the 4 NVR main streams (101/201/401/501),
+#   started after this commit; all 60 min are test (no choice is made on it). Local only.
+# Everything else exactly as rules/pilot_v1.yaml (profile plain hevc_nvenc 10-s GOP, judges,
+#   imgsz 1280, 1 frame/s, conf >= 0.5 pseudo-labels on the camera's own frames, payload
+#   bytes, 1-min cluster bootstrap, 2000 draws, seed 0).
+
+setting: plain hevc_nvenc, CQ 40, 10-s GOP
+
+claim (all must hold):
+  - pooled bytes ratio ours/camera <= 0.80 with 95% upper bound < 1.0
+  - persons AP_all (YOLO11m) >= 0.95 with 95% lower bound >= 0.93
+  - YOLO26m persons AP_all >= 0.93 (point estimate)
+  - if >= 50 small-person labels: AP_small (YOLO11m) >= 0.90 (point estimate); otherwise the
+    claim says "no small persons in view" and makes no small-object statement
+  - ratio < 1.0 on every camera (point estimate)
+  result: "pilot-hour claim (v2): X% fewer bytes than the camera at persons AP >= 0.95"
+
+live (separate verdict): CQ 40 on the 4 main streams for 10 min, after the recording ends,
+  with the v1 live drops fixed beforehand (cause found and stated): week-1/2 E1 criteria
+  (0 dropped frames, p95 close->written <= 2 s, CPU <= 60%, own VRAM <= 1.5 GB); also our
+  live payload bitrate vs the camera's, measured over the same minutes.
+
+limits stated with any claim: one hour of one site; daytime only; no small persons unless
+  counted; "equal accuracy" = AP against the camera's own frames.
