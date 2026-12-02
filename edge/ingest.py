@@ -48,8 +48,8 @@ def probe(source, timeout=30):
     return got
 
 
-def decoder_cmd(source, hwaccel=True, seconds=None, loop=False):
-    """ffmpeg arguments: live -> low-delay RTSP/TCP; file -> -re (real speed)."""
+def decoder_cmd(source, hwaccel=True, seconds=None, loop=False, pix_fmt="bgr24"):
+    """ffmpeg args: live -> low-delay RTSP/TCP; file -> -re; yuv420p = half the bytes."""
     cmd = [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin"]
     if is_live(source):
         cmd += ["-fflags", "nobuffer", "-flags", "low_delay"]
@@ -58,7 +58,7 @@ def decoder_cmd(source, hwaccel=True, seconds=None, loop=False):
         cmd += ["-re"] + (["-stream_loop", "-1"] if loop else [])
     cmd += ["-hwaccel", "cuda"] if hwaccel else []
     cmd += ["-i", str(source)] + (["-t", f"{seconds}"] if seconds else [])
-    return cmd + ["-an", "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1"]
+    return cmd + ["-an", "-f", "rawvideo", "-pix_fmt", pix_fmt, "pipe:1"]
 
 
 class Ingest(threading.Thread):

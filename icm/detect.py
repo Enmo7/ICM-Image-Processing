@@ -53,9 +53,13 @@ class Detector:
         self.names = self.model.names       # {class_index: class_name}
 
     def __call__(self, image_paths, batch=8):
-        """Yield (path, [(x, y, w, h, score, class_index), ...]) for each image."""
+        """Yield (path, [(x, y, w, h, score, class_index), ...]) for each image.
+
+        An item may also be an HxWx3 BGR uint8 array (what cv2.imread returns for a
+        path): scripts/w2/judge.py decodes video frames straight to arrays (checked
+        pixel-identical to the PNG route) to skip writing and re-reading PNGs."""
         for i in range(0, len(image_paths), batch):
-            chunk = [str(p) for p in image_paths[i:i + batch]]
+            chunk = [p if hasattr(p, "shape") else str(p) for p in image_paths[i:i + batch]]
             results = self.model.predict(chunk, imgsz=self.cfg.imgsz, conf=self.cfg.conf,
                                          iou=self.cfg.iou, max_det=self.cfg.max_det,
                                          device=self.cfg.device, quantize=32,

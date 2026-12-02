@@ -1,0 +1,12 @@
+Alignment: mean PSNR (dB) of decoded roi CQ 26 vs the reference frame n
+  video            frames    n - 1   same n    n + 1  verdict
+  pub_reus             45    33.12    38.22    37.02  aligned
+  pub_hermanus         98    25.97    35.87    30.16  aligned
+  pub_bkk11            62    25.10    36.28    24.24  aligned
+  pub_bkk19           103    22.98    35.78    25.90  aligned
+  pub_dvo_market      139    23.57    30.93    24.58  aligned
+  pub_dvo_barber      167    24.46    30.20    28.22  aligned
+  pub_dvo_fbangoy     118    21.06    36.54    23.64  aligned
+  hik_exit            177    22.03    35.12    22.11  aligned
+  hik_sos1            179    21.35    36.46    21.63  aligned
+  hik_sos2            179    22.33    35.88    22.35  aligned

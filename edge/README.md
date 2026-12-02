@@ -1,100 +1,150 @@
-# edge/ - real-time ROI video pipeline for one site camera
+# edge/ - real-time ROI video pipeline: one site camera, or K streams in one process
 
-Goal: fewer bytes per second from a fixed site camera **and** keep up in real time on
+Goal: fewer bytes per second from fixed site cameras **and** keep up in real time on
 one shared GPU, without losing the people the downstream detector must see.
 
 ```
 camera (RTSP) or file -re ──► ffmpeg NVDEC ──► DropQueue ──► YOLO every 0.5 s (thread)
-                                (raw BGR pipe)  (never blocks)        │ newest boxes
-                                                                      ▼
+                                (raw pipe)     (never blocks)        │ newest boxes
+                                                                     ▼
           data/camera/out/<run>/seg_*.mkv + .json  ◄── hevc_nvenc ◄── GPU smoothing
           (2-s Matroska segments, 10-s GOP, constant quality)         outside people
 ```
+Multi-stream (`multi.py`): K copies of this chain (own decoder, queue, smoother, encoder,
+sidecars) in one process, ONE detector batching every stream's newest frame each 0.5 s.
+Since week 2 dropped the ROI (results/w2/q1, q3 decisions) the DEFAULT profile is plain
+(`--no-roi`): no detector, no smoothing, and since 2026-12-02 one ffmpeg process per stream
+(`plainproc.py`: file/camera -> CPU decode -> hevc_nvenc -> segments), because relaying raw
+frames through Python capped K (below). `edge.multi_cli` decodes on the CPU by default
+(`--nvdec` for NVDEC: a second CUDA context per stream, +200-280 MiB, and it fell behind first).
 
 | File | Role |
 | --- | --- |
-| `camera.py` | Reads `ICM_CAMERA_URL` from `config/camera.local.env`; `mask()` hides user:password |
-| `cli.py` | Command line, defaults, and the settings block of `run.json` / sidecars |
-| `run.py` | Main loop: smooth + write; unknown boxes -> frame sent sharp (fail open) |
-| `ingest.py` | Probe (rate = tbr, masked errors) and the decoder process (NVDEC, RTSP/TCP, `-re`) |
+| `camera.py` | Reads `ICM_CAMERA_URL` from `config/camera.local.env`; `mask()` hides user:password; `channel_url()` swaps the NVR channel |
+| `cli.py`, `run.py` | Single stream: command line / main loop; unknown boxes -> frame sent sharp |
+| `ingest.py` | Probe (rate = tbr, masked errors), decoder command (NVDEC, RTSP/TCP, `-re`) |
 | `dropqueue.py` | Bounded queue that drops the oldest frame and counts it instead of blocking |
-| `detect.py` | YOLO thread: persons every Nth frame; failures recorded, stale boxes -> None |
+| `detect.py` | YOLO thread (single stream); `pick_weights` (yolo26s first) |
 | `boxes.py` | Keep map: person boxes + margin; large persons keep the head band sharp, body half |
-| `smooth.py` | GPU (torch) background smoothing through the keep map; VRAM cap |
-| `encode.py` | hevc_nvenc settings and the segmenting encoder (Matroska default, MPEG-TS option) |
-| `segments.py` | Segment-close watcher: sidecar (boxes, wall-clock times), close->written latency |
+| `smooth.py`, `smooth420.py` | GPU background smoothing in BGR / in I420 (half the pipe bytes); VRAM cap |
+| `encode.py`, `segments.py` | hevc_nvenc segmenting encoder; sidecars, close->written, reconnect gaps |
 | `metrics.py`, `gpumem.py` | Percentiles, own-process GPU memory and CPU, end-of-run summary |
-| `roi_probe.py` | Test: does hevc_nvenc honour ffmpeg `addroi`? (it does not) |
-| `baselines.py` | Same replayed input: hevc_nvenc without ROI, libx265 1-s GOP |
+| `roi_probe.py`, `baselines.py` | Does NVENC honour `addroi`? (no); plain NVENC / libx265 baselines |
 | `agreement.py`, `match.py` | Judge detector on original vs decoded frames: matched recall, IoU 0.5 |
+| `multi_cli.py`, `multi.py` | Multi-stream command line (aliases, copies, offsets, `--clip-s`) / start, wait, stop, write |
+| `multi_sources.py` | Stream ids: aliases, files, URLs, `--camera`, `--cams 102 402` (NVR channels via `camera.channel_url`) |
+| `nodetect.py` | Plain profile (`--no-roi`): no detector, no smoother, no torch CUDA context |
+| `plainproc.py`, `plainstream.py`, `plainstats.py` | Plain profile path: ONE ffmpeg per stream (decode -> hevc_nvenc -> segments, no frame through Python), progress -> `SourceClock`, restarts, run.json keys |
+| `clipcut.py` | Every looped file loops a video-only stream copy, cut to `--clip-s` (`data/camera/cuts/<alias>_first180s.mkv`, or `<alias>_video.mkv` without a limit): looping the original .mp4 (audio track) dropped a frame at some wraps |
+| `streams.py`, `streamio.py`, `loopinput.py` | One stream's loop; pipe, seek (looped: rotated concat list stream-copied once into a .mkv, then looped), redact |
+| `batchdetect.py` | Shared detector: one batched YOLO call per period; per-stream fail-open views |
+| `reconnect.py`, `resilient.py`, `killtest.py`, `breakers.py` | Backoff, retry, one gap per outage, stall watchdog; real kill tests |
+| `multi_metrics.py`, `multi_report.py`, `nvenc_count.py` | Per-stream + aggregate run.json, E1 flags, text, NVENC sessions |
+| `offline.py`, `offline_cli.py`, `offline_io.py`, `offline_multi.py` | Offline deterministic mode for rate-accuracy curves (below) |
+| `idle.py` | Idle gate: no person for >= 2 s of media -> background x16 instead of x8 |
+
+## Offline deterministic mode (week 2 curves, `scripts/w2/`)
+
+`python -m edge.offline --file CLIP --out DIR --arm roi:cq30,cq38 --arm idle:cq38
+--arm plain:cq38 [--boxes CACHE.json]`: the same keep map, GPU smoothing and NVENC
+settings as `run.py`, but no `-re`, no drop queue and no wall clock: yolo26s runs
+synchronously on every N = round(0.5 s x fps) frames and its boxes hold from that frame
+on (the live pipeline's ideal, zero detection lag). Every decoded frame is coded once
+(`-fps_mode passthrough`), to elementary `.hevc` (= payload bytes). Two separate runs on
+pub_bkk11 gave identical boxes and identical bytes (`results/w2/checks.txt`). `idle`
+= ROI + the idle gate of `idle.py` (media time; unknown boxes count as a person).
+`--weights W.pt --imgsz 1280 --conf 0.10` change only the encoder detector (defaults:
+yolo26s, 640, 0.25, as q1); q3 (`rules/video_w2_q3.yaml`) codes its arms this way.
 
 ## Run
 
 ```
-.venv/Scripts/python -m edge.run --camera --name day1             # live camera
 .venv/Scripts/python -m edge.run --file CLIP --loop --seconds 180 --cq 38 --name test
-.venv/Scripts/python -m edge.baselines --clip CLIP --cq 44 --x265-crfs --out data/camera/out/b44
-.venv/Scripts/python -m edge.agreement --clip CLIP --test edge=data/camera/out/test \
-    b=data/camera/out/b44/nvenc_noroi_cq44.hevc --judge "F:/New Try Uniface/yolo11m.pt" \
-    weights/yolo26m.pt --out data/camera/out/agree.json
+.venv/Scripts/python -m edge.multi_cli --no-roi --alias hik_sos1 hik_sos2 hik_exit --loop --clip-s 180 --offset-s 37 --seconds 600 --name k3
+.venv/Scripts/python -m edge.multi_cli --no-roi --cams 102 402 502 --seconds 600 --name live   # NVR sub-streams
+bash scripts/w2/e1_timing.sh NAME -- <multi_cli args>     # + nvidia-smi log (scripts/w2/README.md)
+.venv/Scripts/python -m edge.killtest --mode server --alias pub_bkk11 --name kt   # or decoder / stall
 ```
+Aliases in `data/w2_sources.local.json`; output `data/camera/out/<name>/<sid>/` + aggregate.
 
-## Why smoothing, not encoder ROI
+## Multi-stream: what is measured (rules/video_w2.yaml realtime_e1_week2)
 
-`roi_probe.py` (20 s, CQ/QP 30): hevc_nvenc gave identical bytes with and without a
-whole-frame `addroi` of +0.5 / -0.5 (vbr, vbr + spatial AQ, constqp), while the libx265
-control moved -81.9 % / +2194.7 %. So the background texture is removed before NVENC.
+Per stream: frames in/out, `dropped` + `drop_events`, in/out fps, `input_lag_s`, container
+kbit/s, close->written p50/p95, `smooth_ms` / `write_ms` p50/p95/max (GPU smoothing vs NVENC
+wait), detection latency, `unsmoothed`, `reconnects`, `gaps`, `ended`. Aggregate: detector
+batch ms + overruns, CPU % of the machine (python + ffmpeg children), own VRAM peak (Windows
+counter, python + every ffmpeg), torch peak, card idle/peak, NVENC sessions (ours = K; card
+peak includes other programs). `e1`: zero_drops, p95_close_ok (every stream), cpu_ok (<= 60
+%), vram_ok (1.5 GB strictly = 1430.5 MiB; `vram_ok_gib_reading` 1536), `valid` (time limit
+reached, every input <= 2 s behind the source clock: with `-re` a starved reader makes
+ffmpeg wait, so 0 drops alone would pass a run that fell behind; the first guard, 98 % of
+the rate, allowed 12 s in 600 s), `pass` (all and >= 600 s). Shorter runs are smoke only.
 
-## Measurements (2026-11-30, replayed WhatsApp clip, NOT the camera)
+Plain path (`plainproc.py`): no frame reaches Python; a slow pipeline shows as `input_lag_s`
+(the `valid` guard). `dropped` = ffmpeg's own `drop_frames` and `dup_frames` = frames it
+repeated: the segment muxer makes the output constant-rate, so it is NOT 0 by construction
+(review 2026-12-02: the NVR sub-streams probe as 25 fps but send 20 fps, so ~20 % of the
+encoded live frames are duplicates; runs before that review did not record these counters).
+close->written is measured against
+the source clock (frame i due at t0 + i/fps, t0 from ffmpeg's 0.1-s progress lines), which is
+stricter than the relay's push time (~0.5-0.7 s on looped files vs 0.1-0.2 s); smoothing,
+write and detector fields are None.
 
-Input: `Rig_wide_view` (1024x576, '29.97 fps, 30 tbr', H.264 905 kbit/s), looped to
-180 s (5400 frames) with `-re`; YOLO11m at the encoder, detection every 15 frames.
+Reconnect: a live input that ends, fails or is silent `--stall-s` (30 s) restarts after 1,
+2, 4 ... 30 s (reset after 10 s healthy) and never ends the run; one outage = one gap in the
+sidecar holding it. Files end at end of input unless `--reconnect-files` (resume where it
+stopped). Stored errors go through `mask()`.
 
-**Bytes are compared as HEVC payload** (segments remuxed to an elementary stream), since
-the baselines are elementary streams. The first runs wrote MPEG-TS, whose overhead was
-+15.2 % (CQ 30) and +37.2 % (CQ 38) over the payload; that made the ROI look worse
-than it is. Matroska segments cost +1.0 % / +2.6 %, so they are now the default.
+## Measured 2026-12-02: E1 timing (`results/w2/realtime_e1.txt`; card shared with Uniface)
 
-| Stream (180 s) | payload kbit/s | shipped kbit/s | kept YOLO11m | kept YOLO26m |
-| --- | --- | --- | --- | --- |
-| hevc_nvenc no ROI, CQ 30 / 34 / 38 | 1301.2 / 787.2 / 441.2 | - | 423 each | 443 each |
-| hevc_nvenc no ROI, CQ 42 | 222.5 | - | 423 / 423 | 441 / 443 |
-| hevc_nvenc no ROI, CQ 44 | 153.5 | - | 418 / 423 | 435 / 443 |
-| hevc_nvenc no ROI, CQ 46 | 107.1 | - | 414 / 423 | 433 / 443 |
-| edge ROI CQ 30, TS (`rig_wide_180s_v3`) | 461.9 | 532.0 | 422 / 423 | 440 / 443 |
-| edge ROI CQ 38, TS (`rig_wide_180s_cq38`) | 170.7 | 234.2 | 421 / 423 | 439 / 443 |
-| edge ROI CQ 30, mkv (`rig_wide_180s_rev_cq30`) | 458.9 | 463.3 | 422 / 423 | 440 / 443 |
-| edge ROI CQ 38, mkv (`rig_wide_180s_rev_cq38`) | 169.7 | 174.1 | 421 / 423 | 439 / 443 |
+10-min runs, CQ 30, CPU decode; own VRAM = our python + ffmpeg (Windows counter); cap 1430.5 MiB.
 
-Kept: judge's conf >= 0.5 persons on the original matched at IoU 0.5, 180 frames (1/s).
+| Profile, streams | Max K (cap) | Own VRAM | CPU | p95 close->written | Without the cap |
+| --- | --- | --- | --- | --- | --- |
+| plain, 1 x hik_sos2 (first 180 s) | 1 = E1 pass | 176 MiB | 0.7 % | 0.61 s | - |
+| plain, 1080p (6 public clips) | **9** | 1314 MiB | 4.5 % | 0.69 s | 12 (NVENC session limit 12) |
+| plain, 2592x1520 (3 Hikvision) | **8** | 1411 MiB | 7.5 % | 0.58 s | 10 (12: NVENC at 100 %) |
+| roi yolo26s 640 (report only), 1080p | 2 (4 fails: 618 drops) | 850 MiB | 2.0 % | 0.12 s | - |
+| roi yolo26s 640 (report only), 2592x1520 | 2 | 946 MiB | 4.0 % | 0.15 s | - |
+| plain, live NVR sub-streams 102/402/502 | 3 (NVR limit), 1 reconnect | 329 MiB | 0.3 % | 0.23 s | - |
 
-Reading: at equal CQ smoothing removes 64.5 % (CQ 30) and 61.3 % (CQ 38) of NVENC's
-payload. At equal payload rate the gain is small and not shown: ROI CQ 38 (169.7)
-keeps 439 / 443 (YOLO26m), between plain CQ 44 (153.5 kbit/s, 435) and CQ 42 (222.5,
-441). The recall check is near saturation on this clip; it needs the camera's footage,
-far/small people and helmets to decide. libx265 1-s GOP: 919.3 (CRF 28) / 495.4
-(CRF 32) kbit/s, encoded at only 0.6x / 2.5x real time on the CPU.
+0 drops and input lag <= 0.6 s in every passing run. Per stream: ~146 MiB (1080p) / ~176 MiB
+(2592x1520) with CPU decode; 349 / 456 MiB with NVDEC. Fixes found by these runs (all in the
+results file with the failing run): NVDEC -> CPU decode default; plain without the Python
+relay (8 x 1080p and 6 x 2592x1520 fell behind at ~1 GB/s of raw frames through Python);
+`clipcut.py` (an ffconcat outpoint stalled the loop at 180 s; a looped .avi died at its wrap
+in one ffmpeg); live segment times start at the first frame (RTSP first pts ~1.08 s).
+ROI fails earlier because detector, smoothing and K relays share one Python process.
+Live: our reader killed -> loss seen 0.16 s, frames back 2.67 s later, one gap. At CQ 30 the
+plain output is larger than the source on the Hikvision exports (5.3-6.5 vs ~3.15 Mbit/s)
+and on 2 of 3 sub-streams (55 / 46 vs 29 / 25 kbit/s): CQ 30 is a default, not a tuned point.
 
-Real time (Matroska runs): 0 of 5400 frames dropped, in / out 30.0 / 30.0 fps,
-close->written p50 0.099 s / p95 0.116 s (CQ 38), detection p50 / p95 33 / 40 ms, own
-GPU memory peak 605 MiB, CPU ~1.1 % of 80 cores. The other program's GPU load was
-lower than in the first runs (detection p95 126-194 ms then), so this is not a stress
-test. With detection inside the frame loop, 51 frames were dropped (486-ms detections).
+## Measured 2026-11-30 (smoke only, not E1; the card was shared with other jobs)
 
-## Safety and privacy
+- killtest, pub_bkk11, 50 s: live TCP source down 8 s -> loss seen 0.58 s, 2 attempts, frames
+  back 15.0 s after the kill (live input probes ~5 s on reconnect), one gap; our decoder
+  killed -> back 1.6 s, 0 drops; decoder frozen 10 s, `--stall-s 4` -> restart after 5.4 s.
+- K=2 (hik_sos1 + pub_bkk11), 30 s, light load: 0 drops, in/out 25.01/25.01, 30.03/30.03
+  fps, p95 close->written 0.16 / 0.12 s, batch p50/p95 96/142 ms, own VRAM 1264 MiB, CPU 3.9 %.
+  Heavy load (8-10 NVENC sessions): batches 4.6-6.8 s -> boxes stale -> frames sent sharp
+  (fail open), inputs 12-22 fps: `valid` false. GPU contention, not our CPU, breaks real time.
+- Review fix: `-ss` + `-stream_loop` starved a copy ~45 s after its wrap (loopinput.py). Review 2026-12-02: looping the concat list itself dropped ~1 s of frames at every lap (ffmpeg drop_frames); the list is now remuxed once and the file looped.
 
-- Unknown boxes (no detection yet, a detection failed, boxes older than `--max-age-s`)
-  -> the frame is sent sharp: a missed worker is never blurred because YOLO died.
-  `run.json` counts `unsmoothed` frames and lists `detect_errors`; `ended` says why the
-  run stopped (end of input, 30 s stall, encoder died, Ctrl-C).
-- The camera URL is never printed: settings and ffmpeg's stderr go through `mask()`,
-  and a probe timeout (whose message holds the command line) is re-raised masked.
-  It does appear in the ffmpeg command line, visible to local process listings.
-- All output is under `data/` (git-ignored). Tests use synthetic arrays only.
+## Why smoothing, not encoder ROI; week 1
 
-## Limits known now
+`roi_probe.py`: hevc_nvenc ignores `addroi` (identical bytes; libx265 moved -81.9 % /
++2194.7 %), so the background texture is removed before NVENC. Week-1 numbers: RESULTS.md
+(edge section); Matroska costs +1-3 % over the payload, MPEG-TS +15-37 %.
 
-- Camera unreachable from here (TCP 554 timed out): all numbers are from one re-encoded
-  clip. YOLO11m is both the encoder detector and a judge.
-- No reconnect: if the RTSP stream drops the run ends (`ended`). Media time assumes a
-  constant rate; sidecars carry `unix_s` (wall clock) for time lookups.
+## Safety, privacy, limits
+
+- Unknown boxes (none yet, a failed batch, older than `--max-age-s`) -> the frame is sent
+  sharp and counted in `unsmoothed`: a missed worker is never blurred because YOLO died.
+- Camera URL never printed/stored unmasked (it is in the ffmpeg command line). Output only
+  under `data/` (git-ignored); ids, stored `source` and decoder errors are aliases
+  (`<hik_sos1>`, streamio.redact); only `input.ffconcat` holds a path. Tests are synthetic.
+- Camera: 2026-11-30 unreachable; 2026-12-02 the NVR answers for sub-streams 102/402/502
+  (`--cams`, URL built from `ICM_CAMERA_URL` by `camera.channel_url`, never printed; main
+  streams refused while Uniface holds the NVR's connections). A source down at START fails
+  the probe. After a gap use `unix_s`; plain-path sidecars do not list gaps (run.json does).
+- Cut files (`data/camera/cuts/`) and `input.ffconcat` are local only; cuts are named by alias.

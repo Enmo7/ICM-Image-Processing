@@ -1,0 +1,36 @@
+{
+ "gpu": "NVIDIA GeForce RTX 5060",
+ "imgsz": 1280,
+ "note": "card shared with the user's running program",
+ "cpu_percent_before": 4.6,
+ "yolo26s_batch1": {
+  "p50_ms_per_frame": 27.650050062220544,
+  "p95_ms_per_frame": 30.43808998190798,
+  "calls": 200
+ },
+ "yolo26s_batch2": {
+  "p50_ms_per_frame": 21.091475005960092,
+  "p95_ms_per_frame": 23.570432487758808,
+  "calls": 200
+ },
+ "yolo26s_batch4": {
+  "p50_ms_per_frame": 15.770037498441525,
+  "p95_ms_per_frame": 17.714402484125458,
+  "calls": 200
+ },
+ "yolo11s_batch1": {
+  "p50_ms_per_frame": 26.05809993110597,
+  "p95_ms_per_frame": 28.821549966232848,
+  "calls": 200
+ },
+ "yolo11s_batch2": {
+  "p50_ms_per_frame": 18.872250017011538,
+  "p95_ms_per_frame": 21.121122461045157,
+  "calls": 200
+ },
+ "yolo11s_batch4": {
+  "p50_ms_per_frame": 16.1254624981666,
+  "p95_ms_per_frame": 18.209864995151293,
+  "calls": 200
+ }
+}

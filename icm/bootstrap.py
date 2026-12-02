@@ -62,7 +62,12 @@ def bootstrap_bd_rate(anchor, test, metric, groups=None, n_draws=200, seed=0,
                           method=method) for pos in draws]
     values = np.array([v for v in values if np.isfinite(v)])   # NaN = no overlap
     lo, hi = np.percentile(values, [2.5, 97.5]) if len(values) else (np.nan, np.nan)
+    # 98.3% = 1 - 0.05/3: the Bonferroni interval of rules/video_w2_q3.yaml (3 arms)
+    # (two-sided: 0.05/3/2 = 0.833% in each tail)
+    b = (np.percentile(values, [250 / 3 / 100, 100 - 250 / 3 / 100]) if len(values)
+         else (np.nan, np.nan))
     return {"metric": metric, "bd_rate": point, "ci95": [float(lo), float(hi)],
+            "ci983": [float(b[0]), float(b[1])],
             "p_gain": float(np.mean(values < 0)) if len(values) else float("nan"),
             "valid_draws": int(len(values)), "n_draws": len(draws),
             "n_groups": int(n_groups), **cover}

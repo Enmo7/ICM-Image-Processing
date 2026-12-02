@@ -1,0 +1,45 @@
+{
+ "measured": "2026-12-02 03:55",
+ "method": "ffmpeg -c copy -f hevc, elementary-stream bytes over -t media seconds",
+ "streams": {
+  "cam402": {
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25.0,
+   "media_s": 120,
+   "bytes": 439897,
+   "kbit_s": 29.3,
+   "returncode": 0,
+   "wall_s": 120.2,
+   "stderr": "[hevc @ 000001f8973a8340] PPS id out of range: 0\r\n    Last message repeated 3 times\r\n"
+  },
+  "cam502": {
+   "size": [
+    640,
+    360
+   ],
+   "fps": 25.0,
+   "media_s": 120,
+   "bytes": 373932,
+   "kbit_s": 24.9,
+   "returncode": 0,
+   "wall_s": 120.2,
+   "stderr": "[hevc @ 000001e1f3858340] PPS id out of range: 0\r\n    Last message repeated 5 times\r\n"
+  },
+  "cam102": {
+   "size": [
+    640,
+    480
+   ],
+   "fps": 25.0,
+   "media_s": 120,
+   "bytes": 1272236,
+   "kbit_s": 84.8,
+   "returncode": 0,
+   "wall_s": 120.2,
+   "stderr": "[hevc @ 000001ee1ed78340] PPS id out of range: 0\r\n    Last message repeated 3 times\r\n"
+  }
+ }
+}

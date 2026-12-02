@@ -51,3 +51,13 @@ def camera_url(path=ENV_FILE):
 def is_live(source):
     """True for network streams (no -re pacing, low-delay flags); False for files."""
     return bool(re.match(r"^(rtsp|rtsps|rtmp|udp|tcp|srt|http|https)://", str(source)))
+
+
+def channel_url(channel, path=ENV_FILE):
+    """URL of another NVR channel (e.g. '102' = camera 1 sub-stream), built in code from
+    ICM_CAMERA_URL by swapping the trailing /Channels/<n>, so no extra secret is stored
+    and none is printed. Raises (masked) if the URL has no such tail."""
+    url = camera_url(path)
+    if not re.search(r"/Channels/\d+$", url):
+        raise ValueError(f"no /Channels/<n> at the end of {mask(url)}")
+    return re.sub(r"/Channels/\d+$", f"/Channels/{int(channel)}", url)

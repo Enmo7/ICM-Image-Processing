@@ -1,0 +1,1638 @@
+{
+ "pub_bkk11": {
+  "idle_fraction": 0.0,
+  "frames": 1881,
+  "fps": 30.0,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 126,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 36222452,
+    "gop": 300,
+    "kbit_s": 4621.684465709729,
+    "AP_all_yolo11m_person": 0.9575853480193612,
+    "AP_all_yolo26m_person": 0.9726279645890493
+   },
+   "w2_plain/cq30": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 23901811,
+    "gop": 300,
+    "kbit_s": 3049.6728548644337,
+    "AP_all_yolo11m_person": 0.9374242031256738,
+    "AP_all_yolo26m_person": 0.9575799029011223
+   },
+   "w2_plain/cq34": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 15679766,
+    "gop": 300,
+    "kbit_s": 2000.6081020733652,
+    "AP_all_yolo11m_person": 0.9029465592085858,
+    "AP_all_yolo26m_person": 0.9178193173200808
+   },
+   "w2_plain/cq38": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 10025183,
+    "gop": 300,
+    "kbit_s": 1279.1302073365232,
+    "AP_all_yolo11m_person": 0.8638372186411285,
+    "AP_all_yolo26m_person": 0.8810275190168848
+   },
+   "w2_plain/cq42": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 6098959,
+    "gop": 300,
+    "kbit_s": 778.17658692185,
+    "AP_all_yolo11m_person": 0.7833495595992868,
+    "AP_all_yolo26m_person": 0.8002659700901242
+   },
+   "w2_plain/cq46": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 3592567,
+    "gop": 300,
+    "kbit_s": 458.3817543859649,
+    "AP_all_yolo11m_person": 0.6218834674637705,
+    "AP_all_yolo26m_person": 0.6663993191216796
+   },
+   "w2_plain/cq50": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 2067798,
+    "gop": 300,
+    "kbit_s": 263.8338755980861,
+    "AP_all_yolo11m_person": 0.41030916249361826,
+    "AP_all_yolo26m_person": 0.45690948758763766
+   },
+   "w2_roi/cq26": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 21734809,
+    "gop": 300,
+    "kbit_s": 2773.181371610845,
+    "AP_all_yolo11m_person": 0.5932456408479889,
+    "AP_all_yolo26m_person": 0.6738954978198759
+   },
+   "w2_roi/cq30": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 14291440,
+    "gop": 300,
+    "kbit_s": 1823.4692185007973,
+    "AP_all_yolo11m_person": 0.5773044739665579,
+    "AP_all_yolo26m_person": 0.6620086125874556
+   },
+   "w2_roi/cq34": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 9421795,
+    "gop": 300,
+    "kbit_s": 1202.1429027113236,
+    "AP_all_yolo11m_person": 0.5615714633300338,
+    "AP_all_yolo26m_person": 0.6434879063563095
+   },
+   "w2_roi/cq38": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 6236505,
+    "gop": 300,
+    "kbit_s": 795.7263157894736,
+    "AP_all_yolo11m_person": 0.5423327619629166,
+    "AP_all_yolo26m_person": 0.6130184019910674
+   },
+   "w2_roi/cq42": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 4017906,
+    "gop": 300,
+    "kbit_s": 512.6514832535885,
+    "AP_all_yolo11m_person": 0.5065546432440784,
+    "AP_all_yolo26m_person": 0.5826121472832688
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 21734809,
+    "gop": 300,
+    "kbit_s": 2773.181371610845,
+    "AP_all_yolo11m_person": 0.5932456408479889,
+    "AP_all_yolo26m_person": 0.6738954978198759
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 14291440,
+    "gop": 300,
+    "kbit_s": 1823.4692185007973,
+    "AP_all_yolo11m_person": 0.5773044739665579,
+    "AP_all_yolo26m_person": 0.6620086125874556
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 9421795,
+    "gop": 300,
+    "kbit_s": 1202.1429027113236,
+    "AP_all_yolo11m_person": 0.5615714633300338,
+    "AP_all_yolo26m_person": 0.6434879063563095
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 6236505,
+    "gop": 300,
+    "kbit_s": 795.7263157894736,
+    "AP_all_yolo11m_person": 0.5423327619629166,
+    "AP_all_yolo26m_person": 0.6130184019910674
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 1881,
+    "fps": 30.0,
+    "bytes": 4017906,
+    "gop": 300,
+    "kbit_s": 512.6514832535885,
+    "AP_all_yolo11m_person": 0.5065546432440784,
+    "AP_all_yolo26m_person": 0.5826121472832688
+   }
+  }
+ },
+ "pub_bkk19": {
+  "idle_fraction": 0.0,
+  "frames": 3134,
+  "fps": 30.0,
+  "idle_switches": 0,
+  "detections_without_person": 1,
+  "detection_frames": 209,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 65004351,
+    "gop": 300,
+    "kbit_s": 4977.997523931079,
+    "AP_all_yolo11m_person": 0.9391461873273693,
+    "AP_all_yolo26m_person": 0.956065048255038
+   },
+   "w2_plain/cq30": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 42235159,
+    "gop": 300,
+    "kbit_s": 3234.3452967453736,
+    "AP_all_yolo11m_person": 0.8997022736069978,
+    "AP_all_yolo26m_person": 0.9223604450036081
+   },
+   "w2_plain/cq34": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 26665059,
+    "gop": 300,
+    "kbit_s": 2041.995583918315,
+    "AP_all_yolo11m_person": 0.8326407957733477,
+    "AP_all_yolo26m_person": 0.8606176864634114
+   },
+   "w2_plain/cq38": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 16794829,
+    "gop": 300,
+    "kbit_s": 1286.1387874920229,
+    "AP_all_yolo11m_person": 0.7574185289974544,
+    "AP_all_yolo26m_person": 0.7809140857440473
+   },
+   "w2_plain/cq42": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 10270125,
+    "gop": 300,
+    "kbit_s": 786.4805360561583,
+    "AP_all_yolo11m_person": 0.6606998511127824,
+    "AP_all_yolo26m_person": 0.6763800760008776
+   },
+   "w2_plain/cq46": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 5983398,
+    "gop": 300,
+    "kbit_s": 458.20533503509887,
+    "AP_all_yolo11m_person": 0.4809150264009975,
+    "AP_all_yolo26m_person": 0.4866552624285459
+   },
+   "w2_plain/cq50": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 3272335,
+    "gop": 300,
+    "kbit_s": 250.59361837906826,
+    "AP_all_yolo11m_person": 0.2184089606098248,
+    "AP_all_yolo26m_person": 0.25825039952881984
+   },
+   "w2_roi/cq26": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 24427992,
+    "gop": 300,
+    "kbit_s": 1870.6822208040842,
+    "AP_all_yolo11m_person": 0.32118321876876516,
+    "AP_all_yolo26m_person": 0.3031722730128251
+   },
+   "w2_roi/cq30": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 15685890,
+    "gop": 300,
+    "kbit_s": 1201.2168474792595,
+    "AP_all_yolo11m_person": 0.3061170142496235,
+    "AP_all_yolo26m_person": 0.2855156946676117
+   },
+   "w2_roi/cq34": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 9909047,
+    "gop": 300,
+    "kbit_s": 758.8293809827696,
+    "AP_all_yolo11m_person": 0.2842698231113805,
+    "AP_all_yolo26m_person": 0.26194586074440745
+   },
+   "w2_roi/cq38": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 6375664,
+    "gop": 300,
+    "kbit_s": 488.2448500319081,
+    "AP_all_yolo11m_person": 0.26156883590746854,
+    "AP_all_yolo26m_person": 0.24224467288497883
+   },
+   "w2_roi/cq42": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 4118345,
+    "gop": 300,
+    "kbit_s": 315.38059987236755,
+    "AP_all_yolo11m_person": 0.23542562899740416,
+    "AP_all_yolo26m_person": 0.21540126126183834
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 24427992,
+    "gop": 300,
+    "kbit_s": 1870.6822208040842,
+    "AP_all_yolo11m_person": 0.32118321876876516,
+    "AP_all_yolo26m_person": 0.3031722730128251
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 15685890,
+    "gop": 300,
+    "kbit_s": 1201.2168474792595,
+    "AP_all_yolo11m_person": 0.3061170142496235,
+    "AP_all_yolo26m_person": 0.2855156946676117
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 9909047,
+    "gop": 300,
+    "kbit_s": 758.8293809827696,
+    "AP_all_yolo11m_person": 0.2842698231113805,
+    "AP_all_yolo26m_person": 0.26194586074440745
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 6375664,
+    "gop": 300,
+    "kbit_s": 488.2448500319081,
+    "AP_all_yolo11m_person": 0.26156883590746854,
+    "AP_all_yolo26m_person": 0.24224467288497883
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 3134,
+    "fps": 30.0,
+    "bytes": 4118345,
+    "gop": 300,
+    "kbit_s": 315.38059987236755,
+    "AP_all_yolo11m_person": 0.23542562899740416,
+    "AP_all_yolo26m_person": 0.21540126126183834
+   }
+  }
+ },
+ "pub_dvo_market": {
+  "idle_fraction": 0.0,
+  "frames": 4179,
+  "fps": 30.0,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 279,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 104026934,
+    "gop": 300,
+    "kbit_s": 5974.267566403445,
+    "AP_all_yolo11m_person": 0.9736076025612989,
+    "AP_all_yolo26m_person": 0.9803656633638677
+   },
+   "w2_plain/cq30": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 69559061,
+    "gop": 300,
+    "kbit_s": 3994.7773725771713,
+    "AP_all_yolo11m_person": 0.9534356232982261,
+    "AP_all_yolo26m_person": 0.9617110921249636
+   },
+   "w2_plain/cq34": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 42549517,
+    "gop": 300,
+    "kbit_s": 2443.619066762383,
+    "AP_all_yolo11m_person": 0.9270684041788487,
+    "AP_all_yolo26m_person": 0.9321811714106125
+   },
+   "w2_plain/cq38": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 25387398,
+    "gop": 300,
+    "kbit_s": 1457.998449389806,
+    "AP_all_yolo11m_person": 0.8879794187929134,
+    "AP_all_yolo26m_person": 0.8935886835768955
+   },
+   "w2_plain/cq42": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 14770968,
+    "gop": 300,
+    "kbit_s": 848.2967982770997,
+    "AP_all_yolo11m_person": 0.8380145523237739,
+    "AP_all_yolo26m_person": 0.8366708287904777
+   },
+   "w2_plain/cq46": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 8540374,
+    "gop": 300,
+    "kbit_s": 490.47374012921745,
+    "AP_all_yolo11m_person": 0.7560066222505037,
+    "AP_all_yolo26m_person": 0.7515398732593005
+   },
+   "w2_plain/cq50": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 4894874,
+    "gop": 300,
+    "kbit_s": 281.11264895908107,
+    "AP_all_yolo11m_person": 0.5958189922449187,
+    "AP_all_yolo26m_person": 0.577557645825246
+   },
+   "w2_roi/cq26": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 66630612,
+    "gop": 300,
+    "kbit_s": 3826.596525484565,
+    "AP_all_yolo11m_person": 0.8460731998741942,
+    "AP_all_yolo26m_person": 0.8244539561068063
+   },
+   "w2_roi/cq30": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 44806050,
+    "gop": 300,
+    "kbit_s": 2573.2117731514713,
+    "AP_all_yolo11m_person": 0.8320449853082146,
+    "AP_all_yolo26m_person": 0.8140684555415147
+   },
+   "w2_roi/cq34": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 29838380,
+    "gop": 300,
+    "kbit_s": 1713.6183776022972,
+    "AP_all_yolo11m_person": 0.807187158256756,
+    "AP_all_yolo26m_person": 0.7905600627644176
+   },
+   "w2_roi/cq38": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 19145072,
+    "gop": 300,
+    "kbit_s": 1099.5016223977027,
+    "AP_all_yolo11m_person": 0.7814974363961414,
+    "AP_all_yolo26m_person": 0.7658453356383906
+   },
+   "w2_roi/cq42": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 11700648,
+    "gop": 300,
+    "kbit_s": 671.9682986360373,
+    "AP_all_yolo11m_person": 0.739216366628124,
+    "AP_all_yolo26m_person": 0.7226458193579967
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 66630612,
+    "gop": 300,
+    "kbit_s": 3826.596525484565,
+    "AP_all_yolo11m_person": 0.8460731998741942,
+    "AP_all_yolo26m_person": 0.8244539561068063
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 44806050,
+    "gop": 300,
+    "kbit_s": 2573.2117731514713,
+    "AP_all_yolo11m_person": 0.8320449853082146,
+    "AP_all_yolo26m_person": 0.8140684555415147
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 29838380,
+    "gop": 300,
+    "kbit_s": 1713.6183776022972,
+    "AP_all_yolo11m_person": 0.807187158256756,
+    "AP_all_yolo26m_person": 0.7905600627644176
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 19145072,
+    "gop": 300,
+    "kbit_s": 1099.5016223977027,
+    "AP_all_yolo11m_person": 0.7814974363961414,
+    "AP_all_yolo26m_person": 0.7658453356383906
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 4179,
+    "fps": 30.0,
+    "bytes": 11700648,
+    "gop": 300,
+    "kbit_s": 671.9682986360373,
+    "AP_all_yolo11m_person": 0.739216366628124,
+    "AP_all_yolo26m_person": 0.7226458193579967
+   }
+  }
+ },
+ "pub_dvo_barber": {
+  "idle_fraction": 0.0,
+  "frames": 5015,
+  "fps": 30.0,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 335,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 122475774,
+    "gop": 300,
+    "kbit_s": 5861.253391824526,
+    "AP_all_yolo11m_person": 0.9717939789715224,
+    "AP_all_yolo26m_person": 0.9735190980647589
+   },
+   "w2_plain/cq30": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 80149837,
+    "gop": 300,
+    "kbit_s": 3835.685120638086,
+    "AP_all_yolo11m_person": 0.9516894414846961,
+    "AP_all_yolo26m_person": 0.9536750135178275
+   },
+   "w2_plain/cq34": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 50829698,
+    "gop": 300,
+    "kbit_s": 2432.527920239282,
+    "AP_all_yolo11m_person": 0.9265847164996274,
+    "AP_all_yolo26m_person": 0.9287764317177141
+   },
+   "w2_plain/cq38": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 31350500,
+    "gop": 300,
+    "kbit_s": 1500.3230309072783,
+    "AP_all_yolo11m_person": 0.8847070919303415,
+    "AP_all_yolo26m_person": 0.8945168835714401
+   },
+   "w2_plain/cq42": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 18602214,
+    "gop": 300,
+    "kbit_s": 890.2355653040878,
+    "AP_all_yolo11m_person": 0.8385329349481713,
+    "AP_all_yolo26m_person": 0.8385174921919537
+   },
+   "w2_plain/cq46": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 10901479,
+    "gop": 300,
+    "kbit_s": 521.7058743768694,
+    "AP_all_yolo11m_person": 0.7465906279996498,
+    "AP_all_yolo26m_person": 0.7269601360071433
+   },
+   "w2_plain/cq50": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 6350169,
+    "gop": 300,
+    "kbit_s": 303.8964227318046,
+    "AP_all_yolo11m_person": 0.5696757774186574,
+    "AP_all_yolo26m_person": 0.5374986325417395
+   },
+   "w2_roi/cq26": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 83009367,
+    "gop": 300,
+    "kbit_s": 3972.53201994018,
+    "AP_all_yolo11m_person": 0.8475384671229096,
+    "AP_all_yolo26m_person": 0.8095179265243287
+   },
+   "w2_roi/cq30": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 55107612,
+    "gop": 300,
+    "kbit_s": 2637.2536151545364,
+    "AP_all_yolo11m_person": 0.8296731565813539,
+    "AP_all_yolo26m_person": 0.7960178433391526
+   },
+   "w2_roi/cq34": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 36560355,
+    "gop": 300,
+    "kbit_s": 1749.6480957128615,
+    "AP_all_yolo11m_person": 0.8092941146227369,
+    "AP_all_yolo26m_person": 0.768647196457079
+   },
+   "w2_roi/cq38": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 23419550,
+    "gop": 300,
+    "kbit_s": 1120.776071784646,
+    "AP_all_yolo11m_person": 0.7758021059644865,
+    "AP_all_yolo26m_person": 0.7410216619802088
+   },
+   "w2_roi/cq42": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 14463634,
+    "gop": 300,
+    "kbit_s": 692.1778983050848,
+    "AP_all_yolo11m_person": 0.7387244094479344,
+    "AP_all_yolo26m_person": 0.7048824608472689
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 83009367,
+    "gop": 300,
+    "kbit_s": 3972.53201994018,
+    "AP_all_yolo11m_person": 0.8475384671229096,
+    "AP_all_yolo26m_person": 0.8095179265243287
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 55107612,
+    "gop": 300,
+    "kbit_s": 2637.2536151545364,
+    "AP_all_yolo11m_person": 0.8296731565813539,
+    "AP_all_yolo26m_person": 0.7960178433391526
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 36560355,
+    "gop": 300,
+    "kbit_s": 1749.6480957128615,
+    "AP_all_yolo11m_person": 0.8092941146227369,
+    "AP_all_yolo26m_person": 0.768647196457079
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 23419550,
+    "gop": 300,
+    "kbit_s": 1120.776071784646,
+    "AP_all_yolo11m_person": 0.7758021059644865,
+    "AP_all_yolo26m_person": 0.7410216619802088
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 5015,
+    "fps": 30.0,
+    "bytes": 14463634,
+    "gop": 300,
+    "kbit_s": 692.1778983050848,
+    "AP_all_yolo11m_person": 0.7387244094479344,
+    "AP_all_yolo26m_person": 0.7048824608472689
+   }
+  }
+ },
+ "pub_dvo_fbangoy": {
+  "idle_fraction": 0.0,
+  "frames": 3547,
+  "fps": 29.97,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 237,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 103935027,
+    "gop": 300,
+    "kbit_s": 7025.503826760642,
+    "AP_all_yolo11m_person": 0.9742918897491445,
+    "AP_all_yolo26m_person": 0.9775849340877052
+   },
+   "w2_plain/cq30": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 67629753,
+    "gop": 300,
+    "kbit_s": 4571.443354744854,
+    "AP_all_yolo11m_person": 0.9562726747613921,
+    "AP_all_yolo26m_person": 0.962149670683672
+   },
+   "w2_plain/cq34": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 43789613,
+    "gop": 300,
+    "kbit_s": 2959.9654955962783,
+    "AP_all_yolo11m_person": 0.9304720565364013,
+    "AP_all_yolo26m_person": 0.9300033247424614
+   },
+   "w2_plain/cq38": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 25899694,
+    "gop": 300,
+    "kbit_s": 1750.6937224245842,
+    "AP_all_yolo11m_person": 0.8895249778869698,
+    "AP_all_yolo26m_person": 0.8965751108768001
+   },
+   "w2_plain/cq42": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 15248299,
+    "gop": 300,
+    "kbit_s": 1030.7110708316886,
+    "AP_all_yolo11m_person": 0.8345630195259547,
+    "AP_all_yolo26m_person": 0.8354366563154864
+   },
+   "w2_plain/cq46": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 8882856,
+    "gop": 300,
+    "kbit_s": 600.4379911361714,
+    "AP_all_yolo11m_person": 0.734675934948985,
+    "AP_all_yolo26m_person": 0.7420589022113477
+   },
+   "w2_plain/cq50": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 5096875,
+    "gop": 300,
+    "kbit_s": 344.5240343952636,
+    "AP_all_yolo11m_person": 0.5862039953020506,
+    "AP_all_yolo26m_person": 0.5956504728507404
+   },
+   "w2_roi/cq26": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 68409536,
+    "gop": 300,
+    "kbit_s": 4624.1529042458415,
+    "AP_all_yolo11m_person": 0.8223162954407494,
+    "AP_all_yolo26m_person": 0.7781698960714295
+   },
+   "w2_roi/cq30": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 44811081,
+    "gop": 300,
+    "kbit_s": 3029.011779126022,
+    "AP_all_yolo11m_person": 0.8059549726177303,
+    "AP_all_yolo26m_person": 0.7649771805424052
+   },
+   "w2_roi/cq34": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 29659586,
+    "gop": 300,
+    "kbit_s": 2004.844189275444,
+    "AP_all_yolo11m_person": 0.7818378895534962,
+    "AP_all_yolo26m_person": 0.7425402787026382
+   },
+   "w2_roi/cq38": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 19076916,
+    "gop": 300,
+    "kbit_s": 1289.5070144234564,
+    "AP_all_yolo11m_person": 0.7496293690899499,
+    "AP_all_yolo26m_person": 0.7138156245896874
+   },
+   "w2_roi/cq42": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 11913456,
+    "gop": 300,
+    "kbit_s": 805.2918552466873,
+    "AP_all_yolo11m_person": 0.6999673574878927,
+    "AP_all_yolo26m_person": 0.672346852653908
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 68409536,
+    "gop": 300,
+    "kbit_s": 4624.1529042458415,
+    "AP_all_yolo11m_person": 0.8223162954407494,
+    "AP_all_yolo26m_person": 0.7781698960714295
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 44811081,
+    "gop": 300,
+    "kbit_s": 3029.011779126022,
+    "AP_all_yolo11m_person": 0.8059549726177303,
+    "AP_all_yolo26m_person": 0.7649771805424052
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 29659586,
+    "gop": 300,
+    "kbit_s": 2004.844189275444,
+    "AP_all_yolo11m_person": 0.7818378895534962,
+    "AP_all_yolo26m_person": 0.7425402787026382
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 19076916,
+    "gop": 300,
+    "kbit_s": 1289.5070144234564,
+    "AP_all_yolo11m_person": 0.7496293690899499,
+    "AP_all_yolo26m_person": 0.7138156245896874
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 3547,
+    "fps": 29.97,
+    "bytes": 11913456,
+    "gop": 300,
+    "kbit_s": 805.2918552466873,
+    "AP_all_yolo11m_person": 0.6999673574878927,
+    "AP_all_yolo26m_person": 0.672346852653908
+   }
+  }
+ },
+ "pub_hermanus": {
+  "idle_fraction": 0.0,
+  "frames": 2165,
+  "fps": 22.25,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 197,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 61144392,
+    "gop": 222,
+    "kbit_s": 5027.113984295612,
+    "AP_all_yolo11m_person": 0.9256945446121763,
+    "AP_all_yolo26m_person": 0.9459303658359515
+   },
+   "w2_plain/cq30": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 41470239,
+    "gop": 222,
+    "kbit_s": 3409.562375057737,
+    "AP_all_yolo11m_person": 0.8822495293295096,
+    "AP_all_yolo26m_person": 0.9072172334990473
+   },
+   "w2_plain/cq34": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 25795983,
+    "gop": 222,
+    "kbit_s": 2120.8706577367207,
+    "AP_all_yolo11m_person": 0.8255741565243979,
+    "AP_all_yolo26m_person": 0.8663022533478388
+   },
+   "w2_plain/cq38": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 14628926,
+    "gop": 222,
+    "kbit_s": 1202.7477265588916,
+    "AP_all_yolo11m_person": 0.7453588661240851,
+    "AP_all_yolo26m_person": 0.8082190146190973
+   },
+   "w2_plain/cq42": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 8004082,
+    "gop": 222,
+    "kbit_s": 658.0723307159353,
+    "AP_all_yolo11m_person": 0.6542609363837113,
+    "AP_all_yolo26m_person": 0.7100239652759218
+   },
+   "w2_plain/cq46": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 3976516,
+    "gop": 222,
+    "kbit_s": 326.93757413394917,
+    "AP_all_yolo11m_person": 0.46109288369927115,
+    "AP_all_yolo26m_person": 0.5136489326840774
+   },
+   "w2_plain/cq50": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 1799411,
+    "gop": 222,
+    "kbit_s": 147.9423362586605,
+    "AP_all_yolo11m_person": 0.23429747225307232,
+    "AP_all_yolo26m_person": 0.19956404006529738
+   },
+   "w2_roi/cq26": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 13728566,
+    "gop": 222,
+    "kbit_s": 1128.7227473441108,
+    "AP_all_yolo11m_person": 0.5368452245222605,
+    "AP_all_yolo26m_person": 0.4716813025095939
+   },
+   "w2_roi/cq30": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 8743165,
+    "gop": 222,
+    "kbit_s": 718.837584295612,
+    "AP_all_yolo11m_person": 0.5187054365642584,
+    "AP_all_yolo26m_person": 0.45656805178671594
+   },
+   "w2_roi/cq34": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 5471380,
+    "gop": 222,
+    "kbit_s": 449.8409422632795,
+    "AP_all_yolo11m_person": 0.49736333069291966,
+    "AP_all_yolo26m_person": 0.43949018837013054
+   },
+   "w2_roi/cq38": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 3390275,
+    "gop": 222,
+    "kbit_s": 278.738545034642,
+    "AP_all_yolo11m_person": 0.45056585744979427,
+    "AP_all_yolo26m_person": 0.4209794723092696
+   },
+   "w2_roi/cq42": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 2043505,
+    "gop": 222,
+    "kbit_s": 168.01103464203234,
+    "AP_all_yolo11m_person": 0.4042045112834323,
+    "AP_all_yolo26m_person": 0.3725604807501658
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 13728566,
+    "gop": 222,
+    "kbit_s": 1128.7227473441108,
+    "AP_all_yolo11m_person": 0.5368452245222605,
+    "AP_all_yolo26m_person": 0.4716813025095939
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 8743165,
+    "gop": 222,
+    "kbit_s": 718.837584295612,
+    "AP_all_yolo11m_person": 0.5187054365642584,
+    "AP_all_yolo26m_person": 0.45656805178671594
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 5471380,
+    "gop": 222,
+    "kbit_s": 449.8409422632795,
+    "AP_all_yolo11m_person": 0.49736333069291966,
+    "AP_all_yolo26m_person": 0.43949018837013054
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 3390275,
+    "gop": 222,
+    "kbit_s": 278.738545034642,
+    "AP_all_yolo11m_person": 0.45056585744979427,
+    "AP_all_yolo26m_person": 0.4209794723092696
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 2165,
+    "fps": 22.25,
+    "bytes": 2043505,
+    "gop": 222,
+    "kbit_s": 168.01103464203234,
+    "AP_all_yolo11m_person": 0.4042045112834323,
+    "AP_all_yolo26m_person": 0.3725604807501658
+   }
+  }
+ },
+ "pub_reus": {
+  "idle_fraction": 0.3537252221462748,
+  "frames": 2926,
+  "fps": 30.0,
+  "idle_switches": 7,
+  "detections_without_person": 111,
+  "detection_frames": 196,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 9458284,
+    "gop": 300,
+    "kbit_s": 775.7990977443609,
+    "AP_all_yolo11m_person": 0.8433353587224034,
+    "AP_all_yolo26m_person": 0.8712096505755467
+   },
+   "w2_plain/cq30": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 4821229,
+    "gop": 300,
+    "kbit_s": 395.45282296650714,
+    "AP_all_yolo11m_person": 0.766232115151571,
+    "AP_all_yolo26m_person": 0.7953169857017123
+   },
+   "w2_plain/cq34": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 2748249,
+    "gop": 300,
+    "kbit_s": 225.42028708133972,
+    "AP_all_yolo11m_person": 0.6596091032526392,
+    "AP_all_yolo26m_person": 0.7148598858272301
+   },
+   "w2_plain/cq38": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 1708623,
+    "gop": 300,
+    "kbit_s": 140.1467942583732,
+    "AP_all_yolo11m_person": 0.3847653906303658,
+    "AP_all_yolo26m_person": 0.48493349896741483
+   },
+   "w2_plain/cq42": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 1246830,
+    "gop": 300,
+    "kbit_s": 102.26903622693096,
+    "AP_all_yolo11m_person": 0.2827622525339367,
+    "AP_all_yolo26m_person": 0.3637285708914919
+   },
+   "w2_plain/cq46": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 779575,
+    "gop": 300,
+    "kbit_s": 63.94326725905673,
+    "AP_all_yolo11m_person": 0.08138583767191307,
+    "AP_all_yolo26m_person": 0.14858181581742777
+   },
+   "w2_plain/cq50": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 526681,
+    "gop": 300,
+    "kbit_s": 43.20008202323992,
+    "AP_all_yolo11m_person": 0.017029702970297027,
+    "AP_all_yolo26m_person": 0.030693069306930693
+   },
+   "w2_roi/cq26": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 2207695,
+    "gop": 300,
+    "kbit_s": 181.0822966507177,
+    "AP_all_yolo11m_person": 0.3841659242817971,
+    "AP_all_yolo26m_person": 0.41567626311752515
+   },
+   "w2_roi/cq30": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 1197409,
+    "gop": 300,
+    "kbit_s": 98.21536568694464,
+    "AP_all_yolo11m_person": 0.3132433625797516,
+    "AP_all_yolo26m_person": 0.37655749140690037
+   },
+   "w2_roi/cq34": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 728578,
+    "gop": 300,
+    "kbit_s": 59.760328092959675,
+    "AP_all_yolo11m_person": 0.11810470658491075,
+    "AP_all_yolo26m_person": 0.27477464766952764
+   },
+   "w2_roi/cq38": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 496417,
+    "gop": 300,
+    "kbit_s": 40.717730690362266,
+    "AP_all_yolo11m_person": 0.0651259725388187,
+    "AP_all_yolo26m_person": 0.10127688366239124
+   },
+   "w2_roi/cq42": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 363117,
+    "gop": 300,
+    "kbit_s": 29.78403280929597,
+    "AP_all_yolo11m_person": 0.025676567656765674,
+    "AP_all_yolo26m_person": 0.029803026842296895
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 2184034,
+    "gop": 300,
+    "kbit_s": 179.14154477101846,
+    "AP_all_yolo11m_person": 0.3582626739347964,
+    "AP_all_yolo26m_person": 0.4196007279078224
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 1219736,
+    "gop": 300,
+    "kbit_s": 100.0466985645933,
+    "AP_all_yolo11m_person": 0.31441502560949347,
+    "AP_all_yolo26m_person": 0.38205403479378447
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 751245,
+    "gop": 300,
+    "kbit_s": 61.61954887218045,
+    "AP_all_yolo11m_person": 0.14545142514014836,
+    "AP_all_yolo26m_person": 0.24705290312120134
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 512613,
+    "gop": 300,
+    "kbit_s": 42.04617908407383,
+    "AP_all_yolo11m_person": 0.10581975926708168,
+    "AP_all_yolo26m_person": 0.09986423520193727
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 2926,
+    "fps": 30.0,
+    "bytes": 377559,
+    "gop": 300,
+    "kbit_s": 30.968612440191386,
+    "AP_all_yolo11m_person": 0.07924568031058375,
+    "AP_all_yolo26m_person": 0.027953246507215555
+   }
+  }
+ },
+ "hik_sos2": {
+  "idle_fraction": 0.0,
+  "frames": 4500,
+  "fps": 25.0,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 375,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 235663591,
+    "gop": 250,
+    "kbit_s": 10473.937377777778,
+    "AP_all_yolo11m_person": 0.9884593600631368,
+    "AP_all_yolo26m_person": 0.9935766780999951
+   },
+   "w2_plain/cq30": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 144086475,
+    "gop": 250,
+    "kbit_s": 6403.843333333333,
+    "AP_all_yolo11m_person": 0.9858640022394375,
+    "AP_all_yolo26m_person": 0.99076484933666
+   },
+   "w2_plain/cq34": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 95177180,
+    "gop": 250,
+    "kbit_s": 4230.096888888889,
+    "AP_all_yolo11m_person": 0.9822639283205771,
+    "AP_all_yolo26m_person": 0.9878977535747774
+   },
+   "w2_plain/cq38": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 64256747,
+    "gop": 250,
+    "kbit_s": 2855.8554222222224,
+    "AP_all_yolo11m_person": 0.9731476521896402,
+    "AP_all_yolo26m_person": 0.9811075198790861
+   },
+   "w2_plain/cq42": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 39400599,
+    "gop": 250,
+    "kbit_s": 1751.1377333333335,
+    "AP_all_yolo11m_person": 0.954731819397171,
+    "AP_all_yolo26m_person": 0.9612628557789759
+   },
+   "w2_plain/cq46": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 24030139,
+    "gop": 250,
+    "kbit_s": 1068.0061777777778,
+    "AP_all_yolo11m_person": 0.92682410978586,
+    "AP_all_yolo26m_person": 0.9331978865157049
+   },
+   "w2_plain/cq50": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 14305618,
+    "gop": 250,
+    "kbit_s": 635.8052444444444,
+    "AP_all_yolo11m_person": 0.8598613914228697,
+    "AP_all_yolo26m_person": 0.868297209417328
+   },
+   "w2_roi/cq26": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 218269894,
+    "gop": 250,
+    "kbit_s": 9700.884177777778,
+    "AP_all_yolo11m_person": 0.9762037714712796,
+    "AP_all_yolo26m_person": 0.9766816918398864
+   },
+   "w2_roi/cq30": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 138336239,
+    "gop": 250,
+    "kbit_s": 6148.2772888888885,
+    "AP_all_yolo11m_person": 0.9742825317697614,
+    "AP_all_yolo26m_person": 0.9753297223470482
+   },
+   "w2_roi/cq34": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 90919784,
+    "gop": 250,
+    "kbit_s": 4040.879288888889,
+    "AP_all_yolo11m_person": 0.9696130823153989,
+    "AP_all_yolo26m_person": 0.9707445929236548
+   },
+   "w2_roi/cq38": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 60024758,
+    "gop": 250,
+    "kbit_s": 2667.7670222222223,
+    "AP_all_yolo11m_person": 0.9580432105166586,
+    "AP_all_yolo26m_person": 0.9620127233914118
+   },
+   "w2_roi/cq42": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 37655501,
+    "gop": 250,
+    "kbit_s": 1673.577822222222,
+    "AP_all_yolo11m_person": 0.9416892754484807,
+    "AP_all_yolo26m_person": 0.9474685128004804
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 218269894,
+    "gop": 250,
+    "kbit_s": 9700.884177777778,
+    "AP_all_yolo11m_person": 0.9762037714712796,
+    "AP_all_yolo26m_person": 0.9766816918398864
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 138336239,
+    "gop": 250,
+    "kbit_s": 6148.2772888888885,
+    "AP_all_yolo11m_person": 0.9742825317697614,
+    "AP_all_yolo26m_person": 0.9753297223470482
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 90919784,
+    "gop": 250,
+    "kbit_s": 4040.879288888889,
+    "AP_all_yolo11m_person": 0.9696130823153989,
+    "AP_all_yolo26m_person": 0.9707445929236548
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 60024758,
+    "gop": 250,
+    "kbit_s": 2667.7670222222223,
+    "AP_all_yolo11m_person": 0.9580432105166586,
+    "AP_all_yolo26m_person": 0.9620127233914118
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 37655501,
+    "gop": 250,
+    "kbit_s": 1673.577822222222,
+    "AP_all_yolo11m_person": 0.9416892754484807,
+    "AP_all_yolo26m_person": 0.9474685128004804
+   }
+  },
+  "native_kbit_s": 3146.2593333333334,
+  "native_frames": 4500
+ },
+ "hik_sos1": {
+  "idle_fraction": 0.0,
+  "frames": 4500,
+  "fps": 25.0,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 375,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 201523667,
+    "gop": 250,
+    "kbit_s": 8956.607422222223,
+    "AP_all_yolo11m_person": 0.9911093250723083,
+    "AP_all_yolo26m_person": 0.9920056611849581
+   },
+   "w2_plain/cq30": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 127561891,
+    "gop": 250,
+    "kbit_s": 5669.417377777778,
+    "AP_all_yolo11m_person": 0.9858023137502223,
+    "AP_all_yolo26m_person": 0.9883208139779258
+   },
+   "w2_plain/cq34": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 85343550,
+    "gop": 250,
+    "kbit_s": 3793.0466666666666,
+    "AP_all_yolo11m_person": 0.9794530122781732,
+    "AP_all_yolo26m_person": 0.9822937392121077
+   },
+   "w2_plain/cq38": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 55584882,
+    "gop": 250,
+    "kbit_s": 2470.4392000000003,
+    "AP_all_yolo11m_person": 0.9676506909962047,
+    "AP_all_yolo26m_person": 0.9687256471714085
+   },
+   "w2_plain/cq42": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 33479038,
+    "gop": 250,
+    "kbit_s": 1487.9572444444445,
+    "AP_all_yolo11m_person": 0.9421845736659425,
+    "AP_all_yolo26m_person": 0.9419809094527708
+   },
+   "w2_plain/cq46": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 20135344,
+    "gop": 250,
+    "kbit_s": 894.9041777777778,
+    "AP_all_yolo11m_person": 0.9114770590191117,
+    "AP_all_yolo26m_person": 0.9054864745073008
+   },
+   "w2_plain/cq50": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 11968179,
+    "gop": 250,
+    "kbit_s": 531.9190666666666,
+    "AP_all_yolo11m_person": 0.8352864982882019,
+    "AP_all_yolo26m_person": 0.836801487316026
+   },
+   "w2_roi/cq26": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 164405558,
+    "gop": 250,
+    "kbit_s": 7306.913688888889,
+    "AP_all_yolo11m_person": 0.945953309493766,
+    "AP_all_yolo26m_person": 0.9390598561029693
+   },
+   "w2_roi/cq30": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 104221890,
+    "gop": 250,
+    "kbit_s": 4632.084,
+    "AP_all_yolo11m_person": 0.942727011829759,
+    "AP_all_yolo26m_person": 0.9379787488827489
+   },
+   "w2_roi/cq34": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 69938873,
+    "gop": 250,
+    "kbit_s": 3108.3943555555556,
+    "AP_all_yolo11m_person": 0.9346151562180107,
+    "AP_all_yolo26m_person": 0.931878746837375
+   },
+   "w2_roi/cq38": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 47944157,
+    "gop": 250,
+    "kbit_s": 2130.851422222222,
+    "AP_all_yolo11m_person": 0.9246382841282026,
+    "AP_all_yolo26m_person": 0.9163870667621449
+   },
+   "w2_roi/cq42": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 30622876,
+    "gop": 250,
+    "kbit_s": 1361.0167111111111,
+    "AP_all_yolo11m_person": 0.9026267333013523,
+    "AP_all_yolo26m_person": 0.8964700336882193
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 164405558,
+    "gop": 250,
+    "kbit_s": 7306.913688888889,
+    "AP_all_yolo11m_person": 0.945953309493766,
+    "AP_all_yolo26m_person": 0.9390598561029693
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 104221890,
+    "gop": 250,
+    "kbit_s": 4632.084,
+    "AP_all_yolo11m_person": 0.942727011829759,
+    "AP_all_yolo26m_person": 0.9379787488827489
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 69938873,
+    "gop": 250,
+    "kbit_s": 3108.3943555555556,
+    "AP_all_yolo11m_person": 0.9346151562180107,
+    "AP_all_yolo26m_person": 0.931878746837375
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 47944157,
+    "gop": 250,
+    "kbit_s": 2130.851422222222,
+    "AP_all_yolo11m_person": 0.9246382841282026,
+    "AP_all_yolo26m_person": 0.9163870667621449
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 4500,
+    "fps": 25.0,
+    "bytes": 30622876,
+    "gop": 250,
+    "kbit_s": 1361.0167111111111,
+    "AP_all_yolo11m_person": 0.9026267333013523,
+    "AP_all_yolo26m_person": 0.8964700336882193
+   }
+  },
+  "native_kbit_s": 3145.7206222222226,
+  "native_frames": 4500
+ },
+ "hik_exit": {
+  "idle_fraction": 0.0,
+  "frames": 4443,
+  "fps": 25.0,
+  "idle_switches": 0,
+  "detections_without_person": 0,
+  "detection_frames": 371,
+  "arms": {
+   "w2_plain/cq26": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 183534170,
+    "gop": 250,
+    "kbit_s": 8261.72270988071,
+    "AP_all_yolo11m_person": 0.988573993426626,
+    "AP_all_yolo26m_person": 0.9901660869440455
+   },
+   "w2_plain/cq30": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 117514875,
+    "gop": 250,
+    "kbit_s": 5289.8885887913575,
+    "AP_all_yolo11m_person": 0.9838498422242343,
+    "AP_all_yolo26m_person": 0.9834502516280822
+   },
+   "w2_plain/cq34": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 77343756,
+    "gop": 250,
+    "kbit_s": 3481.600540175557,
+    "AP_all_yolo11m_person": 0.9724593918991405,
+    "AP_all_yolo26m_person": 0.9734294113704625
+   },
+   "w2_plain/cq38": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 52089784,
+    "gop": 250,
+    "kbit_s": 2344.8023407607475,
+    "AP_all_yolo11m_person": 0.9515558352387792,
+    "AP_all_yolo26m_person": 0.9554928485398662
+   },
+   "w2_plain/cq42": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 33658849,
+    "gop": 250,
+    "kbit_s": 1515.1406257033536,
+    "AP_all_yolo11m_person": 0.9282229069431476,
+    "AP_all_yolo26m_person": 0.9237226579593201
+   },
+   "w2_plain/cq46": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 21200473,
+    "gop": 250,
+    "kbit_s": 954.3314427188836,
+    "AP_all_yolo11m_person": 0.8749123454384818,
+    "AP_all_yolo26m_person": 0.8710577229658262
+   },
+   "w2_plain/cq50": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 13104223,
+    "gop": 250,
+    "kbit_s": 589.8817465676345,
+    "AP_all_yolo11m_person": 0.7894304530492717,
+    "AP_all_yolo26m_person": 0.7643242708337131
+   },
+   "w2_roi/cq26": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 177982084,
+    "gop": 250,
+    "kbit_s": 8011.7976142246225,
+    "AP_all_yolo11m_person": 0.9559562037404105,
+    "AP_all_yolo26m_person": 0.9582076289162503
+   },
+   "w2_roi/cq30": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 114223824,
+    "gop": 250,
+    "kbit_s": 5141.74314652262,
+    "AP_all_yolo11m_person": 0.9506933531353498,
+    "AP_all_yolo26m_person": 0.9519892224677468
+   },
+   "w2_roi/cq34": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 73972133,
+    "gop": 250,
+    "kbit_s": 3329.8281791582267,
+    "AP_all_yolo11m_person": 0.9421213598928352,
+    "AP_all_yolo26m_person": 0.9430562943410181
+   },
+   "w2_roi/cq38": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 48318425,
+    "gop": 250,
+    "kbit_s": 2175.0360117038035,
+    "AP_all_yolo11m_person": 0.9284050370492196,
+    "AP_all_yolo26m_person": 0.9246134141503447
+   },
+   "w2_roi/cq42": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 31035990,
+    "gop": 250,
+    "kbit_s": 1397.073598919649,
+    "AP_all_yolo11m_person": 0.9005456902194735,
+    "AP_all_yolo26m_person": 0.8929691205121716
+   },
+   "w2_roi_idle/cq26": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 177982084,
+    "gop": 250,
+    "kbit_s": 8011.7976142246225,
+    "AP_all_yolo11m_person": 0.9559562037404105,
+    "AP_all_yolo26m_person": 0.9582076289162503
+   },
+   "w2_roi_idle/cq30": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 114223824,
+    "gop": 250,
+    "kbit_s": 5141.74314652262,
+    "AP_all_yolo11m_person": 0.9506933531353498,
+    "AP_all_yolo26m_person": 0.9519892224677468
+   },
+   "w2_roi_idle/cq34": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 73972133,
+    "gop": 250,
+    "kbit_s": 3329.8281791582267,
+    "AP_all_yolo11m_person": 0.9421213598928352,
+    "AP_all_yolo26m_person": 0.9430562943410181
+   },
+   "w2_roi_idle/cq38": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 48318425,
+    "gop": 250,
+    "kbit_s": 2175.0360117038035,
+    "AP_all_yolo11m_person": 0.9284050370492196,
+    "AP_all_yolo26m_person": 0.9246134141503447
+   },
+   "w2_roi_idle/cq42": {
+    "frames": 4443,
+    "fps": 25.0,
+    "bytes": 31035990,
+    "gop": 250,
+    "kbit_s": 1397.073598919649,
+    "AP_all_yolo11m_person": 0.9005456902194735,
+    "AP_all_yolo26m_person": 0.8929691205121716
+   }
+  },
+  "native_kbit_s": 3146.2257483682197,
+  "native_frames": 4443
+ }
+}

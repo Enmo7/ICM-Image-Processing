@@ -43,3 +43,21 @@ def test_groups_reduce_the_number_of_resampling_units():
     out = bootstrap_bd_rate(_codec(gt, 1.0), _codec(gt, 0.5), "AP_tiny",
                             groups=groups, n_draws=10)
     assert out["n_groups"] == 4
+
+
+def test_983_interval_is_the_bonferroni_quantiles(monkeypatch):
+    """ci983 = the two-sided 1 - 0.05/3 interval of the draws (rules/video_w2_q3.yaml):
+    draws replaced by the known values 1..1200, the BD-rate machinery stubbed out."""
+    from types import SimpleNamespace
+    import icm.bootstrap as b
+    vals = iter([0.0] + list(range(1, 1201)))           # point estimate, then the draws
+    monkeypatch.setattr(b, "check_same_images", lambda a, t: None)
+    monkeypatch.setattr(b, "curve", lambda *a, **k: (None, None))
+    monkeypatch.setattr(b, "coverage", lambda qa, qt: {})
+    monkeypatch.setattr(b, "bd_rate", lambda *a, **k: float(next(vals)))
+    pts = [SimpleNamespace(evaluation=SimpleNamespace(img_ids=list(range(10))))]
+    out = b.bootstrap_bd_rate(pts, pts, "AP_all", n_draws=1200)
+    alpha = 0.05 / 3
+    want = np.quantile(np.arange(1, 1201), [alpha / 2, 1 - alpha / 2])
+    assert np.allclose(out["ci983"], want)
+    assert out["ci983"][0] < out["ci95"][0] and out["ci983"][1] > out["ci95"][1]

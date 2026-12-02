@@ -46,3 +46,7 @@ figures/m2_qualitative.png
 
 # Camera credentials: local only
 config/*.local.*
+
+# week 2: per-frame detections and pseudo-labels are ~350 MB; kept local (rebuild: scripts/w2/README.md)
+results/w2/**/dets_*.json
+results/w2/labels/

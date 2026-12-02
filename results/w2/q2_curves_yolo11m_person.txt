@@ -1,0 +1,14 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+w2_roi/cq42            0.011      0.775       n/a       0.139      0.139      0.450      0.909
+w2_roi/cq38            0.017      0.804       n/a       0.181      0.180      0.495      0.933
+w2_roi/cq34            0.026      0.825       n/a       0.233      0.233      0.526      0.946
+w2_roi/cq30            0.040      0.839       n/a       0.291      0.291      0.551      0.956
+w2_roi/cq26            0.062      0.849       n/a       0.315      0.315      0.571      0.964
+w2_roi_idle/cq42       0.011      0.775       n/a       0.155      0.155      0.450      0.909
+w2_roi_idle/cq38       0.017      0.805       n/a       0.180      0.180      0.495      0.933
+w2_roi_idle/cq34       0.026      0.825       n/a       0.226      0.225      0.527      0.946
+w2_roi_idle/cq30       0.040      0.839       n/a       0.292      0.292      0.551      0.956
+w2_roi_idle/cq26       0.062      0.849       n/a       0.314      0.314      0.570      0.964
+BD-rate w2_roi_idle vs w2_roi on AP_all: -0.1% [-0.6, +0.5]  P(gain)=0.78  over 0.78-0.85; best w2_roi 0.85, w2_roi_idle 0.85
+BD-rate w2_roi_idle on AP_tiny: skipped, no such objects in gt
+BD-rate w2_roi_idle vs w2_roi on AP_small: +1.0% [-0.2, +4.0]  P(gain)=0.08  over 0.16-0.31; best w2_roi 0.32, w2_roi_idle 0.31

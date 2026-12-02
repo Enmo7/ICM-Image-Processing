@@ -1,0 +1,14 @@
+q2_idle_gate, rules/video_w2.yaml (7b75cd3); numbers copied from the files named next to them.
+  anchor w2_roi, test w2_roi_idle (x16 after >= 2 s without a person), CQ 26-42, same frames
+
+  persons AP_all (YOLO11m)           -0.1% [-0.6%, +0.5%] over AP 0.78-0.85  (q2_curves_yolo11m_person.txt)
+  LOVO persons AP_all (YOLO11m)      -0.1% -0.2% -0.2% +0.3% -0.1% -0.1% +0.3% -0.1% -0.3% +0.0%  (q2_loco_yolo11m_person.txt)
+  recall drop after idle->active (points, ROI - idle): cq26 -11.76, cq30 -11.76, cq34 +5.88, cq38 -11.76, cq42 -11.76
+    17 labels in 14 frames; pooled over the CQs -8.24 (info only, the criterion is per CQ) (q2_recall_after_switch_yolo11m_person.json)
+
+  adopt_if_all:
+    persons AP_all BD-rate < -5% with 95% upper bound < 0                                    -> NOT met
+    negative in >= 7 of 10 LOVO estimates (7 of 10)                                          -> met
+    recall of persons in the 2 s after each idle->active switch drops <= 2 points            -> NOT met
+
+  DECISION: NOT ADOPTED (adopt_if_all not met): ROI without the idle gate

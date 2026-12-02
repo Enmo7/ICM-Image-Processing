@@ -1,0 +1,24 @@
+q1_roi_vs_plain, rules/video_w2.yaml (7b75cd3); numbers copied from the files named next to them.
+  anchor w2_plain (hevc_nvenc CQ 26-50), test w2_roi (smoothing outside persons, CQ 26-42), 10 videos, paired cluster
+  bootstrap 2000 draws, seed 0, 10-s groups; rate = per-frame GOP mean
+
+  persons AP_all (YOLO11m)           +147.2% [+127.4%, +161.3%] over AP 0.78-0.85  (q1_curves_yolo11m_person.txt)
+  persons AP_small (YOLO11m)         +541.8% [+251.2%, +1031.0%] over AP 0.23-0.32  (q1_curves_yolo11m_person.txt)
+  persons AP_all (YOLO26m)           +164.7% [+146.5%, +183.5%] over AP 0.76-0.83  (q1_curves_yolo26m_person.txt)
+  LOVO persons AP_all (YOLO11m)      +147.2% +145.0% +145.6% +136.5% +123.3% +149.4% +147.8% +145.5% +151.4% +147.3%  (q1_loco_yolo11m_person.txt)
+  Hikvision subset AP_all (YOLO11m)  +73.5%  (q1_subset_hik_yolo11m_person.json)
+  helmet labels (Hikvision, >= 0.5)  24 (< 30: helmet criterion not applied)  (data/w2/gt_hardhat.json)
+
+  diagnosis written after these curves, not a rule input: q1_diagnosis.txt
+
+  adopt_if_all:
+    persons AP_all BD-rate (YOLO11m) < -10% with 95% upper bound < 0, pooled                 -> NOT met
+    negative in >= 7 of 10 LOVO estimates (0 of 10)                                          -> NOT met
+    persons AP_small BD-rate (YOLO11m) 95% upper bound < +10%                                -> NOT met
+    YOLO26m persons AP_all BD-rate point estimate < 0                                        -> NOT met
+    Hikvision subset (3 videos) persons AP_all point estimate < 0                            -> NOT met
+  drop_roi_if_any:
+    persons AP_all BD-rate 95% lower bound > 0                                               -> met
+    persons AP_small BD-rate 95% lower bound > +10%                                          -> met
+
+  DECISION: DROP ROI

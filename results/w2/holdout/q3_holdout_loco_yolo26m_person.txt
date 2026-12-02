@@ -1,0 +1,6 @@
+w2_q3A vs w2_plain, tag yolo26m_person, 3 clips, 1809 frames
+AP_all: pooled -31.3%
+  without cam102             (603 frames):  -20.0%   this clip alone:   +nan%
+  without cam402             (603 frames):  -34.0%   this clip alone:  +15.7%
+  without cam502             (603 frames):   -3.9%   this clip alone:  -13.8%
+  AP_all: negative in 3 of 3 leave-one-clip-out estimates

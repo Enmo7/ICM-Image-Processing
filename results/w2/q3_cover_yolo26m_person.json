@@ -1,0 +1,238 @@
+{
+ "tag": "yolo26m_person",
+ "cq": 26,
+ "arms": {
+  "w2_roi": {
+   "all": {
+    "kept": 351.356952781789,
+    "frames": 1330.0,
+    "n": 19565.0,
+    "covered": 16010.0,
+    "enc_hit": 12608.0,
+    "roi_hit": 15436.0,
+    "plain_hit": 18895.0,
+    "roi_cov": 15058.0,
+    "plain_cov": 15664.0
+   },
+   "large": {
+    "n": 13134.0,
+    "covered": 12598.0,
+    "enc_hit": 10368.0,
+    "roi_hit": 12528.0,
+    "plain_hit": 12907.0,
+    "roi_cov": 12284.0,
+    "plain_cov": 12406.0
+   },
+   "pub": {
+    "n": 9222.0,
+    "covered": 6313.0,
+    "enc_hit": 5203.0,
+    "roi_hit": 5764.0,
+    "plain_hit": 8718.0,
+    "roi_cov": 5670.0,
+    "plain_cov": 6109.0
+   },
+   "medium": {
+    "n": 6107.0,
+    "covered": 3301.0,
+    "enc_hit": 2159.0,
+    "roi_hit": 2827.0,
+    "plain_hit": 5686.0,
+    "roi_cov": 2696.0,
+    "plain_cov": 3152.0
+   },
+   "small": {
+    "n": 324.0,
+    "covered": 111.0,
+    "enc_hit": 81.0,
+    "roi_hit": 81.0,
+    "plain_hit": 302.0,
+    "roi_cov": 78.0,
+    "plain_cov": 106.0
+   },
+   "hik": {
+    "n": 10343.0,
+    "covered": 9697.0,
+    "enc_hit": 7405.0,
+    "roi_hit": 9672.0,
+    "plain_hit": 10177.0,
+    "roi_cov": 9388.0,
+    "plain_cov": 9555.0
+   }
+  },
+  "w2_q3A": {
+   "all": {
+    "kept": 384.6208902908256,
+    "frames": 1330.0,
+    "n": 19565.0,
+    "covered": 19287.0,
+    "enc_hit": 18152.0,
+    "roi_hit": 17742.0,
+    "plain_hit": 18895.0,
+    "roi_cov": 17704.0,
+    "plain_cov": 18681.0
+   },
+   "large": {
+    "n": 13134.0,
+    "covered": 13056.0,
+    "enc_hit": 12231.0,
+    "roi_hit": 12739.0,
+    "plain_hit": 12907.0,
+    "roi_cov": 12706.0,
+    "plain_cov": 12836.0
+   },
+   "pub": {
+    "n": 9222.0,
+    "covered": 9008.0,
+    "enc_hit": 8769.0,
+    "roi_hit": 7820.0,
+    "plain_hit": 8718.0,
+    "roi_cov": 7817.0,
+    "plain_cov": 8564.0
+   },
+   "medium": {
+    "n": 6107.0,
+    "covered": 5922.0,
+    "enc_hit": 5622.0,
+    "roi_hit": 4784.0,
+    "plain_hit": 5686.0,
+    "roi_cov": 4779.0,
+    "plain_cov": 5557.0
+   },
+   "small": {
+    "n": 324.0,
+    "covered": 309.0,
+    "enc_hit": 299.0,
+    "roi_hit": 219.0,
+    "plain_hit": 302.0,
+    "roi_cov": 219.0,
+    "plain_cov": 288.0
+   },
+   "hik": {
+    "n": 10343.0,
+    "covered": 10279.0,
+    "enc_hit": 9383.0,
+    "roi_hit": 9922.0,
+    "plain_hit": 10177.0,
+    "roi_cov": 9887.0,
+    "plain_cov": 10117.0
+   }
+  },
+  "w2_q3B": {
+   "all": {
+    "kept": 390.4801048726076,
+    "frames": 1330.0,
+    "n": 19565.0,
+    "covered": 19251.0,
+    "enc_hit": 17957.0,
+    "roi_hit": 17654.0,
+    "plain_hit": 18895.0,
+    "roi_cov": 17617.0,
+    "plain_cov": 18639.0
+   },
+   "large": {
+    "n": 13134.0,
+    "covered": 13048.0,
+    "enc_hit": 12124.0,
+    "roi_hit": 12717.0,
+    "plain_hit": 12907.0,
+    "roi_cov": 12688.0,
+    "plain_cov": 12831.0
+   },
+   "pub": {
+    "n": 9222.0,
+    "covered": 8999.0,
+    "enc_hit": 8679.0,
+    "roi_hit": 7771.0,
+    "plain_hit": 8718.0,
+    "roi_cov": 7769.0,
+    "plain_cov": 8547.0
+   },
+   "medium": {
+    "n": 6107.0,
+    "covered": 5900.0,
+    "enc_hit": 5550.0,
+    "roi_hit": 4731.0,
+    "plain_hit": 5686.0,
+    "roi_cov": 4723.0,
+    "plain_cov": 5523.0
+   },
+   "small": {
+    "n": 324.0,
+    "covered": 303.0,
+    "enc_hit": 283.0,
+    "roi_hit": 206.0,
+    "plain_hit": 302.0,
+    "roi_cov": 206.0,
+    "plain_cov": 285.0
+   },
+   "hik": {
+    "n": 10343.0,
+    "covered": 10252.0,
+    "enc_hit": 9278.0,
+    "roi_hit": 9883.0,
+    "plain_hit": 10177.0,
+    "roi_cov": 9848.0,
+    "plain_cov": 10092.0
+   }
+  },
+  "w2_q3C": {
+   "all": {
+    "kept": 415.5841867076233,
+    "frames": 1330.0,
+    "n": 19565.0,
+    "covered": 19494.0,
+    "enc_hit": 18680.0,
+    "roi_hit": 17700.0,
+    "plain_hit": 18895.0,
+    "roi_cov": 17674.0,
+    "plain_cov": 18835.0
+   },
+   "large": {
+    "n": 13134.0,
+    "covered": 13097.0,
+    "enc_hit": 12426.0,
+    "roi_hit": 12732.0,
+    "plain_hit": 12907.0,
+    "roi_cov": 12710.0,
+    "plain_cov": 12871.0
+   },
+   "pub": {
+    "n": 9222.0,
+    "covered": 9191.0,
+    "enc_hit": 9142.0,
+    "roi_hit": 7796.0,
+    "plain_hit": 8718.0,
+    "roi_cov": 7795.0,
+    "plain_cov": 8698.0
+   },
+   "medium": {
+    "n": 6107.0,
+    "covered": 6075.0,
+    "enc_hit": 5933.0,
+    "roi_hit": 4752.0,
+    "plain_hit": 5686.0,
+    "roi_cov": 4748.0,
+    "plain_cov": 5664.0
+   },
+   "small": {
+    "n": 324.0,
+    "covered": 322.0,
+    "enc_hit": 321.0,
+    "roi_hit": 216.0,
+    "plain_hit": 302.0,
+    "roi_cov": 216.0,
+    "plain_cov": 300.0
+   },
+   "hik": {
+    "n": 10343.0,
+    "covered": 10303.0,
+    "enc_hit": 9538.0,
+    "roi_hit": 9904.0,
+    "plain_hit": 10177.0,
+    "roi_cov": 9879.0,
+    "plain_cov": 10137.0
+   }
+  }
+ }
+}

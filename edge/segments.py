@@ -22,10 +22,16 @@ import threading
 import time
 from pathlib import Path
 
+from edge.reconnect import gaps_in
+
 
 class SegmentWatcher(threading.Thread):
-    def __init__(self, stdout, out_dir, fps, settings, pushed_at, detections):
+    def __init__(self, stdout, out_dir, fps, settings, pushed_at, detections,
+                 gaps=None, seqs=None):
+        """gaps/seqs (multi-stream, resilient.py): input losses and the source seq of
+        each output frame; when given, each sidecar lists the gaps inside it."""
         super().__init__(daemon=True)
+        self.gaps, self.seqs = gaps, seqs
         self.stdout, self.out_dir, self.fps = stdout, Path(out_dir), fps
         self.settings = settings
         self.pushed_at = pushed_at      # list: wall time per output frame (run.py)
@@ -52,6 +58,8 @@ class SegmentWatcher(threading.Thread):
         side = {"segment": name, "start_s": start, "end_s": end, "frames": [first, last],
                 "unix_s": known, "bytes": path.stat().st_size, "detections": boxes,
                 "settings": self.settings}
+        if self.gaps is not None:
+            side["gaps"] = gaps_in(self.gaps, self.seqs, first, last)
         path.with_suffix(".json").write_text(json.dumps(side))
         written = time.perf_counter()
         # the last frame may be unknown at shutdown (encoder flush): no latency then

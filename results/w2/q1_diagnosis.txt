@@ -1,0 +1,69 @@
+q1 diagnosis: why did edge ROI lose to plain hevc_nvenc? (written 2026-12-01, AFTER q1's
+curves were seen; NOT a rule input; the q1 verdict in q1_decision.txt stands as computed.)
+Every number is copied from the file named next to it.
+
+1. What made the keep map (data/w2/enc/<alias>/job_det.json, edge/offline.py, edge/detect.py,
+   edge/boxes.py)
+   detector yolo26s.pt, imgsz 640 (Detector default), conf 0.25, fp16, persons only,
+   synchronous on every N-th frame, N = 15 (30 / 29.97 fps), 11 (pub_hermanus, 22.25 fps),
+   12 (Hikvision, 25 fps); boxes held until the next detection.
+   keep map: 8-px cells, box + 15 % + 8 px margin; a person >= 40 % of the frame height
+   gets keep 0.5 on the body and 1.0 on the top 30 % (head band); background shrunk x8.
+
+2. Judge persons vs the keep map actually used, sampled frames, CQ 26 (keep_cover_yolo11m_person.txt)
+   YOLO11m labels (score >= 0.5 on the source), 18012 persons:
+     covered by the keep map (mean keep >= 0.5)        0.846
+     found by the encoder detector itself (IoU >= 0.5)  0.686
+     judge finds them again: ROI 0.802, plain 0.966
+     ROI, covered persons 0.931; ROI, NOT covered persons 0.093
+   by size: large  (12744) covered 0.964, ROI 0.943, plain 0.982
+            medium  (4979) covered 0.575, ROI 0.476, plain 0.928
+            small    (289) covered 0.356, ROI 0.215, plain 0.900
+   by video, covered: pub_bkk19 0.342, pub_reus 0.520, pub_hermanus 0.602, pub_bkk11 0.655,
+            pub_dvo_fbangoy 0.793, pub_dvo_market 0.869, pub_dvo_barber 0.876,
+            hik_sos1 0.927, hik_sos2 0.950, hik_exit 0.964
+   YOLO26m labels (keep_cover_yolo26m_person.txt): 19565 persons, covered 0.818,
+     ROI 0.789, plain 0.966; ROI covered 0.941, NOT covered 0.106
+
+3. The same encoder detector at other settings, on the sampled source frames themselves
+   (zero lag; enc_recall_yolo11m_person.txt), share of YOLO11m persons covered:
+     imgsz  640 conf 0.25: 0.847 (medium 0.577, small 0.346); kept share of frame 0.264
+     imgsz  960 conf 0.25: 0.959 (medium 0.883, small 0.727); kept share of frame 0.281
+     imgsz 1280 conf 0.25: 0.992 (medium 0.982, small 0.958); kept share of frame 0.289
+     imgsz 1280 conf 0.10: 0.999 (medium 0.998, small 0.997); kept share of frame 0.312
+   640 zero-lag 0.847 vs 0.846 as encoded (point 2). CORRECTION (review, 2026-12-01): this
+   does NOT show that the hold between detections is free. Detection runs every N =
+   round(0.5 s x fps) frames and the judged frames are every round(fps)-th, so on the 7
+   public clips EVERY judged frame is a detection frame (hold 0; hold_cover_yolo11m_person.txt,
+   "fresh" 1.000) and only the Hikvision frames see held boxes (mean 5.5 frames old). The
+   two numbers compare (almost) the same zero-hold maps. Measured instead with the boxes
+   of the PREVIOUS detection (0.5-1 s old, an upper bound on the hold): coverage 0.846 ->
+   0.815 overall, public 0.727 -> 0.692 (pub_reus 0.520 -> 0.370, pub_bkk11 0.655 ->
+   0.586), small 0.356 -> 0.318 (hold_cover_yolo11m_person.txt). So q1 (and q2) judged
+   ROI on its best-case frames on 7 of 10 videos: a bias IN FAVOUR of ROI, which lost
+   anyway (verdict unchanged). The input resolution is still the main cause of the
+   uncovered persons; the hold adds a few points on top, not measured on the arms.
+
+4. Reading
+   - Not an artifact of alignment or judging: frames are aligned (align_check.txt and
+     align_check_roi.txt, 10 of 10 videos, n vs n - 1 and n + 1), and
+     covered persons survive ROI (0.931) almost as well as in plain (0.966), while the
+     persons outside the keep map are gone (0.093). AP_all of ROI saturates at 0.849
+     (q1_curves_yolo11m_person.txt, CQ 26) because about 15 % of the persons are blurred
+     as background: the encoder detector at imgsz 640 misses 42 % of medium and 64 % of
+     small persons on these 1080p / 2592x1520 frames.
+   - The loss is largest on the public clips with small, distant people (public subset
+     AP_all BD-rate +138.1 %, q1_subset_public_yolo11m_person.txt), but it is also
+     clearly positive on the Hikvision subset, where 95 % of persons are covered
+     (+73.5 %, q1_subset_hik_yolo11m_person.txt). There, ROI saves few bits at equal CQ
+     (CQ 38: 0.02361 vs 0.02597 bpp, same file), so a ~5 % uncovered share (and possibly
+     the body_keep 0.5 on large persons; not isolated) already outweighs the saving. A fixed detector alone
+     may therefore not be enough; this was not measured.
+   - Vehicles (report only) are background for the keep map, so ROI destroys them:
+     AP_all 0.356 vs plain 0.966 at CQ 26 (q1_curves_yolo11m_vehicle.txt).
+
+5. Candidate for a NEW pre-registered rule (not run, not a change of q1)
+   Fixable flaw: encoder detector input size. Pre-register before any run, e.g.
+   "q1b: ROI with yolo26s at imgsz 1280 (detection every 0.5 s) vs plain, same criteria
+   as q1", plus the real-time cost of imgsz 1280 per stream (E1 budget), and ideally
+   test on clips not used here (these 10 have now been seen).

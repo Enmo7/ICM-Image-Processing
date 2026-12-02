@@ -1,0 +1,23 @@
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 0, test 1
+  point = bd_rate(ra, qa, rt, qt, method=method)
+setting                  bpp         all       tiny      small coco_small     medium      large
+w2_plain/cq50          0.005      0.463       n/a       0.209      0.209      0.232      0.603
+w2_plain/cq46          0.008      0.640       n/a       0.395      0.395      0.374      0.774
+w2_plain/cq42          0.014      0.771       n/a       0.340      0.340      0.552      0.851
+w2_plain/cq38          0.023      0.856       n/a       0.459      0.450      0.644      0.906
+w2_plain/cq34          0.037      0.913       n/a       0.633      0.633      0.749      0.941
+w2_plain/cq30          0.058      0.937       n/a       0.750      0.750      0.940      0.950
+w2_plain/cq26          0.090      0.966       n/a       0.952      0.952      0.969      0.972
+w2_roi/cq42            0.011      0.250       n/a       0.006      0.006      0.120      0.358
+w2_roi/cq38            0.017      0.285       n/a       0.011      0.011      0.148      0.400
+w2_roi/cq34            0.026      0.323       n/a       0.028      0.028      0.176      0.441
+w2_roi/cq30            0.040      0.364       n/a       0.064      0.064      0.187      0.487
+w2_roi/cq26            0.062      0.356       n/a       0.090      0.090      0.194      0.476
+BD-rate w2_roi vs w2_plain on AP_all: +nan% [+623.3, +1107.6]  P(gain)=0.00  over 0.46-0.36; best w2_plain 0.97, w2_roi 0.36
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate w2_roi on AP_tiny: skipped, no such objects in gt
+BD-rate w2_roi vs w2_plain on AP_small: +nan% [+506.4, +1166.5]  P(gain)=0.00  over 0.21-0.09; best w2_plain 0.95, w2_roi 0.09
+F:\image processing\icm\bootstrap.py:56: UserWarning: non-monotonic points dropped: anchor 1, test 0
+  point = bd_rate(ra, qa, rt, qt, method=method)
+BD-rate w2_roi vs w2_plain on AP_coco_small: +nan% [+507.4, +1166.5]  P(gain)=0.00  over 0.21-0.09; best w2_plain 0.95, w2_roi 0.09

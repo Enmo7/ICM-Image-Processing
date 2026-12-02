@@ -1,0 +1,8 @@
+q3 determinism: pub_reus w2_q3A, two independent runs of edge.offline (detector re-run, no cache shared)
+  roi_cq26.hevc    28ff466e94f7049365468088594058b8  28ff466e94f7049365468088594058b8  identical
+  roi_cq30.hevc    928e076a7989fd529d006cc04aad689c  928e076a7989fd529d006cc04aad689c  identical
+  roi_cq34.hevc    eb3c27f07327ee8dbf6a5501a5310b6e  eb3c27f07327ee8dbf6a5501a5310b6e  identical
+  roi_cq38.hevc    e7b626d3d700f9e56eed4605622a0452  e7b626d3d700f9e56eed4605622a0452  identical
+  roi_cq42.hevc    771b434413a5d8d5801e014b68fccdb3  771b434413a5d8d5801e014b68fccdb3  identical
+  boxes.json       e98c445dad1a4abf3e8941d2902bc4a4  e98c445dad1a4abf3e8941d2902bc4a4  identical
+  6 of 6 files identical

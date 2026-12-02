@@ -1,0 +1,13 @@
+w2_roi vs w2_plain, tag yolo26m_person, 10 clips, 1330 frames
+AP_all: pooled +164.7%
+  without hik_exit           (178 frames): +176.2%   this clip alone:  +55.2%
+  without hik_sos1           (180 frames): +166.3%   this clip alone: +114.7%
+  without hik_sos2           (180 frames): +166.0%   this clip alone:  +60.4%
+  without pub_bkk11          ( 63 frames): +162.7%   this clip alone: +150.6%
+  without pub_bkk19          (105 frames): +142.5%   this clip alone: +318.7%
+  without pub_dvo_barber     (168 frames): +171.3%   this clip alone: +149.3%
+  without pub_dvo_fbangoy    (119 frames): +160.7%   this clip alone: +189.0%
+  without pub_dvo_market     (140 frames): +167.1%   this clip alone: +137.2%
+  without pub_hermanus       ( 99 frames): +166.5%   this clip alone:  +33.6%
+  without pub_reus           ( 98 frames): +170.5%   this clip alone:  -23.5%
+  AP_all: negative in 0 of 10 leave-one-clip-out estimates

@@ -15,7 +15,7 @@ rate-accuracy curves, BD-rates and confidence intervals, per object size.
 | `curve.py` | `OperatingPoint` (one codec setting) and `curve()` (rates, accuracies) |
 | `monotone.py` | Keeps the Pareto front of a curve before a BD-rate fit |
 | `bdrate.py` | BD-rate, PCHIP (default) or cubic, plus `coverage()` of the shared range |
-| `bootstrap.py` | Paired cluster bootstrap; `make_draws()` once, shared by all codecs and metrics |
+| `bootstrap.py` | Paired cluster bootstrap; `make_draws()` once, shared by all codecs and metrics; 95% interval (`ci95`) and the 98.3% Bonferroni one of week-2 q3 (`ci983`) |
 | `fixed_points.py` | `bpp_at(target accuracy)` and `acc_at(target bpp)` on the cleaned curve, no extrapolation |
 | `detect.py` | The single detector wrapper (fp32, seeded, deterministic kernels) |
 | `gt_stats.py` | Health report of a ground truth: empty images, boxes per size bin |

@@ -33,11 +33,13 @@ def nvenc_args(cq, gop, preset="p5"):
 EXT = {"matroska": "mkv", "mpegts": "ts"}
 
 
-def encoder_cmd(width, height, fps, out_dir, cq=30, gop_s=10, seg_s=2, fmt="matroska"):
-    """ffmpeg reading raw BGR frames on stdin and writing out_dir/seg_%05d.<ext>."""
+def encoder_cmd(width, height, fps, out_dir, cq=30, gop_s=10, seg_s=2, fmt="matroska",
+                pix_fmt="bgr24"):
+    """ffmpeg reading raw frames (BGR, or yuv420p: no conversion) on stdin and writing
+    out_dir/seg_%05d.<ext>."""
     gop = max(1, round(fps * gop_s))
     return [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin",
-            "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}",
+            "-f", "rawvideo", "-pix_fmt", pix_fmt, "-s", f"{width}x{height}",
             "-r", f"{fps}", "-i", "pipe:0", *nvenc_args(cq, gop),
             "-f", "segment", "-segment_format", fmt, "-segment_time", f"{seg_s}",
             "-break_non_keyframes", "1", "-segment_list", "pipe:1",

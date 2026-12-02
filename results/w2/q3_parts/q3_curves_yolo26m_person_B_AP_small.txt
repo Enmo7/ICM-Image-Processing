@@ -1,0 +1,15 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+w2_plain/cq50          0.005      0.670       n/a       0.273      0.272      0.409      0.787
+w2_plain/cq46          0.008      0.801       n/a       0.438      0.438      0.611      0.885
+w2_plain/cq42          0.014      0.877       n/a       0.609      0.608      0.754      0.931
+w2_plain/cq38          0.023      0.923       n/a       0.722      0.718      0.840      0.957
+w2_plain/cq34          0.037      0.948       n/a       0.840      0.837      0.895      0.971
+w2_plain/cq30          0.058      0.967       n/a       0.899      0.899      0.936      0.983
+w2_plain/cq26          0.090      0.978       n/a       0.943      0.942      0.963      0.988
+w2_q3B/cq42            0.011      0.866       n/a       0.525      0.524      0.723      0.928
+w2_q3B/cq38            0.018      0.904       n/a       0.628      0.627      0.795      0.950
+w2_q3B/cq34            0.028      0.927       n/a       0.746      0.745      0.840      0.965
+w2_q3B/cq30            0.042      0.942       n/a       0.795      0.793      0.872      0.973
+w2_q3B/cq26            0.065      0.951       n/a       0.827      0.826      0.890      0.977
+BD-rate w2_q3B vs w2_plain on AP_small: +17.8% [+0.7, +43.1] 98.3% [-1.9, +49.7]  P(gain)=0.02  over 0.52-0.83; best w2_plain 0.94, w2_q3B 0.83
+-> results\w2\summary_yolo26m_person_vs_w2_plain_q3B_AP_small.json

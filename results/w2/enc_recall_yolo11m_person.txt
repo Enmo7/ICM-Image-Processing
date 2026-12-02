@@ -1,0 +1,31 @@
+WARNING Ultralytics settings updated to the latest schema. Existing values were preserved where possible. 
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\decrypt\AppData\Roaming\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+yolo26s imgsz 640 conf 0.25: mean kept share of the frame 0.264
+  all      18012  covered 0.847  enc_rec 0.722
+  pub       8124  covered 0.727  enc_rec 0.619
+  hik       9888  covered 0.945  enc_rec 0.808
+  large    12744  covered 0.963  enc_rec 0.851
+  medium    4979  covered 0.577  enc_rec 0.419
+  small      289  covered 0.346  enc_rec 0.256
+yolo26s imgsz 960 conf 0.25: mean kept share of the frame 0.281
+  all      18012  covered 0.959  enc_rec 0.917
+  pub       8124  covered 0.920  enc_rec 0.867
+  hik       9888  covered 0.990  enc_rec 0.958
+  large    12744  covered 0.994  enc_rec 0.965
+  medium    4979  covered 0.883  enc_rec 0.807
+  small      289  covered 0.727  enc_rec 0.657
+yolo26s imgsz 1280 conf 0.25: mean kept share of the frame 0.289
+  all      18012  covered 0.992  enc_rec 0.980
+  pub       8124  covered 0.984  enc_rec 0.964
+  hik       9888  covered 0.998  enc_rec 0.993
+  large    12744  covered 0.996  enc_rec 0.990
+  medium    4979  covered 0.982  enc_rec 0.957
+  small      289  covered 0.958  enc_rec 0.945
+yolo26s imgsz 1280 conf 0.1: mean kept share of the frame 0.312
+  all      18012  covered 0.999  enc_rec 0.996
+  pub       8124  covered 0.998  enc_rec 0.994
+  hik       9888  covered 0.999  enc_rec 0.999
+  large    12744  covered 0.999  enc_rec 0.997
+  medium    4979  covered 0.998  enc_rec 0.994
+  small      289  covered 0.997  enc_rec 0.997

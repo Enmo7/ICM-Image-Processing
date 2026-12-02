@@ -1,0 +1,142 @@
+{
+ "tag": "yolo11m_person",
+ "weights": "yolo26s.pt",
+ "configs": {
+  "640:0.25": {
+   "all": {
+    "kept_area": 350.63002801220864,
+    "frames": 1330,
+    "n": 18012,
+    "covered": 15251,
+    "enc_hit": 13011
+   },
+   "large": {
+    "n": 12744,
+    "covered": 12277,
+    "enc_hit": 10850
+   },
+   "pub": {
+    "n": 8124,
+    "covered": 5906,
+    "enc_hit": 5026
+   },
+   "medium": {
+    "n": 4979,
+    "covered": 2874,
+    "enc_hit": 2087
+   },
+   "small": {
+    "n": 289,
+    "covered": 100,
+    "enc_hit": 74
+   },
+   "hik": {
+    "n": 9888,
+    "covered": 9345,
+    "enc_hit": 7985
+   }
+  },
+  "960:0.25": {
+   "all": {
+    "kept_area": 373.27348562306724,
+    "frames": 1330,
+    "n": 18012,
+    "covered": 17269,
+    "enc_hit": 16510
+   },
+   "large": {
+    "n": 12744,
+    "covered": 12664,
+    "enc_hit": 12303
+   },
+   "pub": {
+    "n": 8124,
+    "covered": 7475,
+    "enc_hit": 7040
+   },
+   "medium": {
+    "n": 4979,
+    "covered": 4395,
+    "enc_hit": 4017
+   },
+   "small": {
+    "n": 289,
+    "covered": 210,
+    "enc_hit": 190
+   },
+   "hik": {
+    "n": 9888,
+    "covered": 9794,
+    "enc_hit": 9470
+   }
+  },
+  "1280:0.25": {
+   "all": {
+    "kept_area": 384.1392467332771,
+    "frames": 1330,
+    "n": 18012,
+    "covered": 17865,
+    "enc_hit": 17651
+   },
+   "large": {
+    "n": 12744,
+    "covered": 12699,
+    "enc_hit": 12611
+   },
+   "pub": {
+    "n": 8124,
+    "covered": 7992,
+    "enc_hit": 7833
+   },
+   "medium": {
+    "n": 4979,
+    "covered": 4889,
+    "enc_hit": 4767
+   },
+   "small": {
+    "n": 289,
+    "covered": 277,
+    "enc_hit": 273
+   },
+   "hik": {
+    "n": 9888,
+    "covered": 9873,
+    "enc_hit": 9818
+   }
+  },
+  "1280:0.10": {
+   "all": {
+    "kept_area": 415.0567585946992,
+    "frames": 1330,
+    "n": 18012,
+    "covered": 17987,
+    "enc_hit": 17948
+   },
+   "large": {
+    "n": 12744,
+    "covered": 12732,
+    "enc_hit": 12711
+   },
+   "pub": {
+    "n": 8124,
+    "covered": 8104,
+    "enc_hit": 8072
+   },
+   "medium": {
+    "n": 4979,
+    "covered": 4967,
+    "enc_hit": 4949
+   },
+   "small": {
+    "n": 289,
+    "covered": 288,
+    "enc_hit": 288
+   },
+   "hik": {
+    "n": 9888,
+    "covered": 9883,
+    "enc_hit": 9876
+   }
+  }
+ }
+}

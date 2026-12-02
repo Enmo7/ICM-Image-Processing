@@ -10,7 +10,7 @@ Python after `pip install -e .[dev,detect]`.
 | `make_pseudo_gt.py` | Frozen detector on reference frames -> COCO ground truth (with ignore band) |
 | `codecs/jpeg.py` | JPEG (optionally downscaled) -> decoded frames + `bpp.json`, `extras.json` per setting |
 | `detect_all.py` | Frozen detector on the reference and on every decoded setting not yet done |
-| `evaluate_curves.py` | Rate-accuracy table per size bin + BD-rates with bootstrap intervals |
+| `evaluate_curves.py` | Rate-accuracy table per size bin + BD-rates with bootstrap intervals (95% and 98.3%); `--metrics` limits the BD-rates computed |
 | `per_video.py` | The same accuracy per video, to see whether a finding holds across clips |
 | `gpu_capped.py` | Runs another script with torch's GPU memory share capped (shared GPU) |
 | `fixed_points.py` | From a summary: bpp needed for 90% of the reference AP, and AP at a fixed bpp |

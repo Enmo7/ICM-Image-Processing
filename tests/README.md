@@ -10,7 +10,7 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_sizes.py` | Objects exactly on a bin boundary land in one bin, same as `size_label` |
 | `test_ignore.py` | `iscrowd=1` boxes are neither false negatives nor false positives |
 | `test_bdrate.py` | BD-rate = -50% for half the bits, 0 for identical curves, coverage, Pareto cleaning |
-| `test_bootstrap.py` | Exact gap gives a tight interval; groups change the resampling unit |
+| `test_bootstrap.py` | Exact gap gives a tight interval; groups change the resampling unit; `ci983` is the 1 - 0.05/3 two-sided interval (stubbed draws) |
 | `test_jpeg.py` | Round trip, bpp over original pixels, header/payload split, PSNR ordering |
 | `test_categories.py` | `index1` and `coco91` mappings round-trip; unknown scheme fails |
 | `test_provenance.py` | Hashes, required fields, JSON round trip |
@@ -33,6 +33,21 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_forged_icm.py` | The defect (compressai decodes a forged latent string without error); every forged, re-keyed, flipped, legacy, over-budget or other-weights `.icm` refused before the entropy decoder |
 | `test_weights.py` | `SHA256SUMS` check: match accepted, swapped/missing/unlisted/malformed refused, loaded bytes are the hashed bytes |
 | `test_service_limits.py` | Service: legacy/forged files 400, pixel budget 413, adaptive switch, busy and deadline 503 + `Retry-After`, oversize request 413/401 |
+| `test_edge_multi.py` | Multi-stream pieces: shared batched detector, seek/pipe helpers, CLI sources, unique ids (fakes, no GPU) |
+| `test_edge_w2_timing.py` | Week-2 timing pieces: NVR channel URL (masked error), `--cams` ids, plain profile's `NoDetector`, one-ffmpeg command and `SourceClock` / progress parsing (masked; ffmpeg `drop_frames` / `dup_frames` kept), screen arguments and verdict |
+| `test_edge_clipcut.py` | `edge/clipcut.py`: only long looped files get a cut, alias-only cut name shared by copies, failure without the file name, both paths redacted |
+| `test_edge_multi_e1.py` | `edge/multi_metrics.py`: aggregate of a multi-stream run, the week-2 E1 flags with the real-speed guard, stage percentiles |
+| `test_edge_reconnect.py` | `edge/reconnect.py`: backoff, retry decisions, one gap per outage, gaps per segment |
+| `test_edge_resilient.py` | `edge/resilient.py` with fake decoders: resume after a kill, watchdog on a stalled decoder, credentials masked |
+| `test_edge_smooth420.py` | `edge/smooth420.py` (I420 smoothing = BGR smoothing, kept areas exact) and exact pipe reads |
+| `test_w2_rules.py` | `scripts/w2/rules_w2.py`: q1 / q2 of `rules/video_w2.yaml` on made-up numbers (drop wins, NaN never adopts) |
+| `test_w2_idle.py` | `edge/idle.py`: idle gate state machine (x16 after >= 2 s without a person, back at the first detection) |
+| `test_w2_sampling.py` | Week-2 sampled frames, 10-s groups, GOP-mean rate, framecrc parsing, switch windows |
+| `test_w2_summaries.py` | `scripts/w2/summaries.parse_curves`: curves printout -> numbers (with the q3 98.3% interval when printed) |
+| `test_w2_q3_rules.py` | `scripts/w2/rules_q3.py`: `rules/video_w2_q3.yaml` on made-up numbers (A wins when it passes, Bonferroni levels for B/C, lower BD-rate breaks a B/C tie) |
+| `test_w2_q3_arms.py` | `scripts/w2/q3_arms.py` (arms, detector settings in the argv, done-ness from job logs, units) and `q3_bytes.totals` |
+| `test_w2_prefetch.py` | `scripts/w2/decoded.prefetched`: decode-ahead keeps job order and its look-ahead bound |
+| `test_w2_cover.py` | `scripts/w2/keep_cover.py` geometry: IoU, hit, mean keep over a box |
 | `test_service_gate.py` | `service/gate.py` refuses no-key and oversize POSTs without reading the body; `service/upload.py` refuses PNG bomb headers before decoding, unlisted formats |
 
 Run with `python -m pytest -q` from the project root.

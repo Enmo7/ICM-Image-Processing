@@ -441,8 +441,8 @@ Detail: `results/coco/curves_*_test_task.txt`, `results/coco/curves_*_vs_task_g0
 baseline with the oracle in `results/coco/curves_*_test_learned.txt`.
 
 Tuning, val split, q3, one point each: `lambda_t` alone gave no clear change
-(`results/coco/sweep_lambda_t_yolo11m.txt`); `mse-scale 0.25` gave about 19% fewer bits at
-nearly the same AP (`results/coco/sweep_pool_yolo11m.txt`). A first reading of the task
+(`results/coco/sweep_lambda_t_yolo11m.txt`); `mse-scale 0.25` gave 20.1% fewer bits (0.258 vs 0.323 bpp) at
+AP_all 0.465 vs 0.489 (`results/coco/sweep_pool_yolo11m.txt`). A first reading of the task
 term as overfitting on 300 images was not supported: its train/val gap is about as large
 as its noise on 100 crops. Validation now uses 4 crops per image.
 
@@ -1034,3 +1034,36 @@ several streams, the live camera (not reachable from this machine).
 silently before), pixel budget 2.1 MP, key and size checked before the body is read,
 image size read from the header before decoding, weights hash-checked at load,
 deadlines + `Retry-After`, `/readyz`. 179 tests pass.
+
+## Week 2 (2026-12-01/02): 10 fixed cameras, high-resolution detector, real time
+
+Rules committed before each run: `rules/video_w2.yaml` (7b75cd3), `rules/video_w2_q3.yaml`
+(72a32e3). Data: 7 public webcams + 3 site-camera (Hikvision) exports, aliases only;
+holdout = 3 live NVR sub-streams recorded 2026-12-01. Every result was re-run by a reviewer.
+
+| Test | Size change (BD-rate, persons AP_all, YOLO11m) | Small objects | Decision |
+| --- | --- | --- | --- |
+| q1: ROI smoothing (yolo26s 640 px) vs plain hevc_nvenc | **+147.2%** [+127.4, +161.3] (more bits) | small **+541.8%**: keep map covered 35.6% of small persons | DROP ROI |
+| q2: idle gate | -0.1% [-0.6, +0.5] | small +1.0% | not adopted |
+| q3 A: yolo26s 1280 px | -1.8% [-7.3, +3.7]; site subset +18.4% | small +24.1% (worse) although 94.8% covered | no |
+| q3 B: yolo11s 1280 px (YOLO26m judge) | +4.4% [-1.1, +11.1] (98.3%) | small +17.8% | no |
+| q3 C: yolo26s 1280 px conf 0.10 | -8.1% [-13.7, -2.6] (98.3%); site subset +15.9% | small +14.1% | no (needs < -10%) |
+
+Reading: the 1280-px detector fixes coverage (small persons inside the sharp area 35.6% ->
+94.8-99.3%) and takes ROI from +147% to about -2..-8%, but covered small persons are still
+found again only 59.5% of the time vs 92.0% on plain (`results/w2/q3_cover_*.txt`) and the
+site cameras lose. Default profile = **plain hevc_nvenc, 10-s GOP, no detector**.
+Caveat (review): on the public clips the judged frames are detection frames, which favours
+ROI (`results/w2/hold_cover_yolo11m_person.txt`); ROI lost anyway.
+
+Real time (`results/w2/realtime_e1.txt`, 10-min runs, GPU shared with the user's program):
+plain profile max **9 streams at 1080p, 8 at 2592x1520** within 1.4 GB GPU memory (12 / 10
+without that cap; 12 = NVENC session limit), 0 drops, p95 segment 0.54-0.70 s, CPU < 8%.
+Rule pipeline with the shared detector: max 3 (1080p) and 2 (2592x1520). Live: 3 NVR
+sub-streams for 10 min, 0 drops, reconnect in 2.8 s. The NVR refuses main streams while
+the other program holds its connections.
+
+Against the site camera's own stream (3146 kbit/s, report only): plain CQ 38 = 2345-2856
+kbit/s (-9 to -25%) at persons AP 0.952-0.973 of the source; CQ 42 = 1488-1751 kbit/s
+(-44 to -53%) at 0.928-0.955; CQ 30 is 1.68-2.05x the native rate. The pilot-day claim of
+the rules (>= 20% fewer bytes at equal AP on test days) is not made yet.

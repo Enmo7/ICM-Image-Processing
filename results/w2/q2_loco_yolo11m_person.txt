@@ -1,0 +1,13 @@
+w2_roi_idle vs w2_roi, tag yolo11m_person, 10 clips, 1330 frames
+AP_all: pooled -0.1%
+  without hik_exit           (178 frames):   -0.1%   this clip alone:   +0.0%
+  without hik_sos1           (180 frames):   -0.2%   this clip alone:   +0.0%
+  without hik_sos2           (180 frames):   -0.2%   this clip alone:   +0.0%
+  without pub_bkk11          ( 63 frames):   +0.3%   this clip alone:   +0.0%
+  without pub_bkk19          (105 frames):   -0.1%   this clip alone:   +0.0%
+  without pub_dvo_barber     (168 frames):   -0.1%   this clip alone:   +0.0%
+  without pub_dvo_fbangoy    (119 frames):   +0.3%   this clip alone:   +0.0%
+  without pub_dvo_market     (140 frames):   -0.1%   this clip alone:   +0.0%
+  without pub_hermanus       ( 99 frames):   -0.3%   this clip alone:   +0.0%
+  without pub_reus           ( 98 frames):   +0.0%   this clip alone:   -4.4%
+  AP_all: negative in 7 of 10 leave-one-clip-out estimates

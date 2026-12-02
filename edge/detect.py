@@ -3,8 +3,8 @@
 Every Nth: the encoder needs WHERE people are, not a track; one detection per 0.5 s
 cuts GPU work ~15x, so several streams can share the card, and the margin in boxes.py
 covers the motion in between. conf 0.25 leans to recall: a missed person is blurred, a
-false one only costs bits. Light weights (yolo26s / yolo11s) are preferred; this
-machine has neither, so pick_weights falls back to YOLO11m.
+false one only costs bits. Light weights are preferred: weights/yolo26s.pt (official
+public weights, fetched in week 2) is picked first, YOLO11m is the last fallback.
 """
 import threading
 import time

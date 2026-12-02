@@ -1,0 +1,182 @@
+# scripts/w2/ - week 2: edge ROI vs plain NVENC on 10 fixed cameras, idle gate, viewing
+
+Decision rules: `rules/video_w2.yaml` (committed 7b75cd3 before any run; never edited).
+Results (numbers only, tracked): `results/w2/`. Everything with pixels stays under
+`data/` (git-ignored): `data/w2/` (encodes, sampled frames, labels, raw judge outputs)
+and `data/compare_w2/` (the viewing folder). Tracked files name videos by **alias only**;
+the alias -> file map is `data/w2_sources.local.json` (local, git-ignored).
+Per-frame detections (`results/w2/**/dets_*.json`) and pseudo-labels (`results/w2/labels/`) are
+~350 MB, so they stay local (git-ignored); every decision file names what it read.
+
+## Run order (from the repo root)
+
+```
+.venv/Scripts/python scripts/w2/encode_all.py        # 1. all arms, all CQs (resumable)
+.venv/Scripts/python scripts/w2/frames.py            # 2. sampled source frames + manifests
+bash scripts/w2/labels.sh                             # 3. pseudo-labels (4 judges/tags)
+.venv/Scripts/python scripts/w2/judge.py --aliases A B ...   # 4. judges on every arm
+.venv/Scripts/python scripts/w2/merge.py             # 5. results/w2/<codec>/<cq>/...
+.venv/Scripts/python scripts/w2/checks.py            # 6. determinism + plain shortcut
+.venv/Scripts/python scripts/w2/align_check.py       #    frame alignment of judged frames
+bash scripts/w2/run_eval.sh                           # 7. curves, BD, LOVO, decisions
+# 7b. diagnosis (after the curves; not a rule input) -> results/w2/q1_diagnosis.txt
+.venv/Scripts/python scripts/w2/keep_cover.py --tag yolo11m_person
+.venv/Scripts/python scripts/w2/enc_recall.py --config 640:0.25 --config 960:0.25 --config 1280:0.25 --config 1280:0.10
+.venv/Scripts/python scripts/w2/hold_cover.py --tag yolo11m_person   # review: cost of the box hold
+.venv/Scripts/python scripts/w2/align_check.py --mode roi            # review: ROI arm alignment
+.venv/Scripts/python scripts/w2/view_encode.py       # 8. viewing folder
+.venv/Scripts/python scripts/w2/judge.py --view --aliases A B ...
+.venv/Scripts/python scripts/w2/view_make.py
+.venv/Scripts/python scripts/w2/view_summary.py
+.venv/Scripts/python scripts/w2/view_readme.py
+```
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `sources.py` | The 10 aliases, cuts (public whole, Hikvision first 180 s), arms and CQ grids, paths |
+| `jobs.py`, `plain.py` | Encode jobs: `edge.offline` per smoothing arm; plain NVENC from one ffmpeg process |
+| `encode_all.py` | Job pool (NVENC session cap 8), det job first per video, resumable |
+| `packets.py` | Size of every coded frame (ffmpeg framecrc; no ffprobe in the venv) |
+| `sampling.py` | 1 frame/s indices, 10-s bootstrap groups, GOP-mean rate per frame, switch windows |
+| `frames.py` | Sampled source frames exactly as the encoder received them; manifests |
+| `labels.sh` | Pseudo-labels with week 1's `make_pseudo_gt.py` (score >= 0.5, 0.25-0.5 ignore) |
+| `judges.py` | Judge weights, label tags, which judge serves which tag |
+| `decoded.py` | Frame-exact decode of an arm's sampled frames (packet count + selection asserted) |
+| `judge.py` | YOLO11m / YOLO26m / hardhat on every arm, per video, resumable |
+| `merge.py` | Week-1 results layout (`bpp.json`, `dets_<tag>.json`) + `rates.json` |
+| `run_eval.sh` | `evaluate_curves.py`, `loco_bd.py`, subsets, recall after switches, decisions |
+| `subset.py` | BD-rate / AP on a subset of videos (Hikvision; vehicles public vs Hikvision) |
+| `recall_switch.py` | q2: person recall in the 2 s after each idle -> active switch |
+| `rules_w2.py`, `decide.py` | q1 / q2 rules as pure functions (tested); decision files |
+| `summaries.py` | Reads a curves study: its JSON, or its flushed printout until the JSON exists (tested) |
+| `keep_cover.py` | Diagnosis (after q1's curves, no rule input): judge persons inside / outside the encoder's keep map, encoder recall, ROI vs plain recall |
+| `enc_recall.py` | Diagnosis: the encoder detector (yolo26s) at other imgsz / conf on the sampled source frames: keep-map coverage of the judge's persons |
+| `hold_cover.py` | Review: judged frames vs detection frames (on the public clips every judged frame is a detection frame) and the coverage lost with boxes one detection older |
+| `budget.py`, `redo_plain.sh` | NVENC session budget of the encode pool; plain arm re-coded through the pipe where the shortcut was not byte-identical |
+| `report.py` | Per-video rates, AP, idle fraction, Hikvision native rate (report only) |
+| `plot.py` | `results/w2/curves_w2.png`: the three arms' curves (persons, both judges) |
+| `checks.py`, `align_check.py` | Determinism, plain shortcut identity, frame alignment (n vs n - 1 and n + 1, plain or ROI arm) |
+| `view_encode.py`, `view_make.py`, `view_summary.py`, `view_readme.py` | Viewing folder |
+
+## Conventions (fixed before the runs; all as week 1 unless said)
+
+- **Encoder side**: `edge/offline.py` = the live pipeline's picture path (same keep map,
+  same GPU smoothing, same NVENC settings, 10-s GOP) with yolo26s run synchronously on
+  every N = round(0.5 s x fps) frames and no wall clock: two runs give identical bytes
+  (checked: `results/w2/checks.txt`). Boxes are cached per video, so every arm of a video
+  uses the same detections. Idle gate: `edge/idle.py`. N is Python's `round`: 15 at
+  30 / 29.97 fps, 11 at 22.25 fps, and 12 at 25 fps (12.5 rounds to even), i.e. every
+  0.48 s on the Hikvision clips.
+- **Bytes**: elementary HEVC stream (= payload), whole clip. Rate of a judged frame = the
+  mean frame size of its GOP over its pixels (week 1, `scripts/real/stream_rates.py`).
+- **Judged frames**: every round(fps)-th decoded frame from frame 0; frame n of an arm is
+  frame n of the source (asserted twice, and checked by PSNR in `align_check.py`).
+  Found in review: with N = round(0.5 s x fps), every judged frame of the 7 public clips
+  is a detection frame (fresh boxes, no hold); only the Hikvision frames (N 12, stride
+  25) see held boxes. The arms are therefore judged on ROI's best-case frames there
+  (`hold_cover.py`): a bias in favour of ROI. Week-2 q3 uses the same sampling.
+- **AP**: `icm` (pycocotools), size bins of `icm/sizes.py`; "AP_small" is icm's small bin
+  (16^2-32^2 px, tiny excluded), as in week 1's rules.
+- **Statistics**: paired cluster bootstrap over 10-s groups, 2000 draws, seed 0
+  (`evaluate_curves.py`); leave-one-video-out with `scripts/real/loco_bd.py`.
+- **q2 recall**: see `recall_switch.py` (defined there before it first ran).
+
+## q3: ROI with a 1280-px encoder detector (`rules/video_w2_q3.yaml`, 72a32e3)
+
+Arms A (yolo26s, conf 0.25), B (yolo11s, conf 0.25), C (yolo26s, conf 0.10), all at
+imgsz 1280, ROI CQ 26-42, same videos, cuts, N and NVENC settings as q1; the plain
+anchor is q1's `w2_plain` (same files, same sampled frames). Codecs in `results/w2`:
+`w2_q3A`, `w2_q3B`, `w2_q3C`; streams in `data/w2/enc/<alias>/q3{A,B,C}/`.
+
+```
+.venv/Scripts/python scripts/w2/q3_encode.py         # 1. 30 jobs (video x arm), VRAM-gated
+.venv/Scripts/python scripts/w2/q3_check.py          #    determinism (pub_reus, arm A)
+.venv/Scripts/python scripts/w2/q3_align.py --codec w2_q3A   #    frame alignment (also B, C)
+.venv/Scripts/python scripts/w2/judge.py --aliases ... --codecs w2_q3A w2_q3B w2_q3C
+.venv/Scripts/python scripts/w2/q3_merge.py          # 2. results layout + q3_rates.json
+bash scripts/w2/run_eval_q3.sh                        # 3. curves, LOVO, subsets, decision
+.venv/Scripts/python scripts/w2/q3_cover.py --tag yolo11m_person   # report only
+.venv/Scripts/python scripts/w2/q3_bytes.py ; .venv/Scripts/python scripts/w2/q3_latency.py
+.venv/Scripts/python scripts/w2/q3_view.py           # viewing files (data/compare_w2)
+# holdout (report only, point estimate): the 3 live camera recordings
+.venv/Scripts/python scripts/w2/q3_holdout_src.py
+W2_SET=holdout .venv/Scripts/python scripts/w2/q3_encode.py --arms w2_q3A
+W2_SET=holdout .venv/Scripts/python scripts/w2/q3_holdout_plain.py
+bash scripts/w2/q3_holdout.sh
+```
+
+| File | Role |
+| --- | --- |
+| `q3_arms.py` | The three arms (weights, imgsz, conf), primary / other judge, paths, edge.offline argv, done-ness |
+| `q3_encode.py` | Job pool: 5 NVENC sessions per job, a start only while the shared card has VRAM room |
+| `q3_check.py` | Second independent run of one arm, md5 of every stream and of the box cache |
+| `q3_merge.py` | Like `merge.py` but only the codecs asked for (q1 files and `rates.json` untouched) |
+| `run_eval_q3.sh` | One process per (judge, arm, metric) bootstrap, in parallel; LOVO; subsets |
+| `rules_q3.py`, `decide_q3.py` | The q3 rule as pure functions (tested); `q3_decision.txt` |
+| `q3_cover.py`, `q3_bytes.py`, `q3_latency.py` | Report only: keep-map coverage by size and kept share per arm; bytes vs plain at equal CQ; detector latency at 1280, batch 1/2/4 |
+| `q3_align.py` | Review: align_check.py's n-1 / n / n+1 PSNR test on a q3 arm's streams (kept area) |
+| `q3_view.py` | Viewing: ROI-1280 CQ 38, plain at its rate, 4-panel side by side |
+| `q3_holdout_src.py`, `q3_holdout_plain.py`, `q3_holdout.sh` | Holdout: join 2 x 5-min segments per camera, plain grid, frames / labels / judges / point BD-rate |
+
+- `W2_SET=holdout` switches `sources.py` to the holdout (aliases cam102 / cam402 /
+  cam502, `data/w2h/`, `results/w2/holdout/`); every other script runs unchanged on it.
+- 98.3% intervals (B and C): `icm/bootstrap.py` also returns `ci983` = percentiles
+  0.83 / 99.17 of the same 2000 draws (1 - 0.05/3, Bonferroni over 3 arms).
+
+## Real-time E1 timing (`rules/video_w2.yaml` realtime_e1_week2)
+
+```
+bash scripts/w2/e1_timing.sh NAME -- <edge.multi_cli args>       # one run + nvidia-smi log
+.venv/Scripts/python scripts/w2/e1_screen.py --profile plain --res hik --ks 1 2 4 6 8 --cpu-decode
+.venv/Scripts/python scripts/w2/cam_native_rate.py --cams 102 402 502 --seconds 120
+.venv/Scripts/python scripts/w2/kill_reader.py --run NAME --channel 402   # live reconnect
+.venv/Scripts/python scripts/w2/e1_report.py [--short] NAME ...   # text for realtime_e1.txt
+```
+
+| File | Role |
+| --- | --- |
+| `e1_timing.sh` | One `edge.multi_cli` run with nvidia-smi samples (5 s) and the card's compute processes at start, in `data/camera/out/NAME/` |
+| `e1_screen.py` | 2-min runs with K growing (profiles plain = one ffmpeg per stream, relay = plain via Python, roi); goes on past a VRAM failure, stops at the first real-time failure |
+| `e1_report.py` | Blocks / one-liners of named runs, every number from their `run.json` and `nvsmi.csv`; plain runs also show ffmpeg's dup_frames ("n/r" for runs before the 2026-12-02 review) |
+| `cam_native_rate.py` | Native bitrate of NVR channels: `-c copy` elementary stream counted on a pipe (nothing stored), `results/w2/live_native_rate.json` |
+| `kill_reader.py` | Kills OUR ffmpeg reader of one channel during a live run (never the NVR); command line matched in memory, never printed |
+
+Results: `results/w2/realtime_e1.txt` (the run names in it point to `data/camera/out/`).
+
+## Status (2026-12-01)
+
+- q1: **DROP ROI** (`results/w2/q1_decision.txt`); q2: idle gate not adopted
+  (`results/w2/q2_decision.txt`). Helmets: 24 confident helmet labels on the Hikvision
+  frames (< 30), so the helmet criterion is not applied and the hardhat judge was not
+  run on the arms.
+- Why ROI lost (diagnosis, `results/w2/q1_diagnosis.txt`): the encoder's detector runs
+  at imgsz 640; it leaves 15 % of the judge's persons (42 % of medium, 64 % of small)
+  outside the keep map, and those are blurred away. At imgsz 1280 the same yolo26s
+  covers 99 % of them. Candidate for a NEW pre-registered rule, not a change of q1.
+- Review (2026-12-01): the earlier claim "the hold between detections costs nothing"
+  was wrong (the judged public frames are all detection frames); with boxes one
+  detection older, coverage drops 0.846 -> 0.815 (`results/w2/hold_cover_yolo11m_person.txt`).
+  The `evaluate_curves.py` runs for the report-only bins are no longer running and no
+  `summary_*.json` was written: the decisions read the printouts (AP_all / AP_small
+  lines complete), rounded to 0.1 %.
+- q3 (`results/w2/q3_decision.txt`): **DROP, no arm passes**; the default profile stays
+  plain hevc_nvenc. The 1280-px detector fixes coverage (judge persons inside the keep
+  map 0.846 -> 0.989 for arm A, small 0.356 -> 0.948, `q3_cover_yolo11m_person.txt`)
+  and takes persons AP_all from +147.2 % (q1) to -1.8 % (A) / +4.4 % (B) / -8.1 % (C),
+  but no arm reaches -10 %, AP_small stays worse than plain (+24.1 / +17.8 / +14.1 %)
+  and the Hikvision subset is positive for every arm (+18.4 / +24.0 / +15.9 %).
+  Covered persons still lose detail: among the small persons INSIDE arm A's keep map
+  the judge finds 0.595 on the ROI frames vs 0.920 on plain (columns roi|cov, pl|cov
+  of the same file, added in review; 0.564 vs 0.900 is over all small persons,
+  covered or not). 289 small boxes over 1 frame/s, many of them the same people.
+  Holdout (report only): arm A -27.7 % (YOLO11m) pooled on the 3 recordings, but cam102
+  has no person label (its frames move the pooled rate and add no true positive) and
+  cam502 holds 1276 of the 1351 labels; each camera alone: cam402 +10.0 %, cam502
+  -9.1 % (YOLO26m: +15.7 %, -13.8 %), in `holdout/q3_holdout_loco_*.txt`.
+  Determinism re-checked at 1280 px: 6 of 6 files identical (`q3_checks.txt`).
+  Frame alignment of the q3 streams (review): `q3_align.py` -> `q3_align_w2_q3{A,B,C}.txt`.
+- `decide.py` and `plot.py` read the curves printouts (`q*_curves_*.txt`) while
+  `evaluate_curves.py` is still bootstrapping the report-only bins; once its
+  `summary_*.json` exists they read that instead (same numbers, unrounded).

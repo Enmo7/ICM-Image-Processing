@@ -1,0 +1,12 @@
+Alignment: mean PSNR (dB) inside the keep map of decoded w2_q3B CQ 26 vs the source frame n
+  video            frames    n - 1   same n    n + 1  verdict
+  pub_bkk11            62    25.85    35.88    25.45  aligned
+  pub_bkk19           104    23.92    35.32    26.71  aligned
+  pub_dvo_market      139    23.55    31.18    24.55  aligned
+  pub_dvo_barber      167    24.65    30.30    28.27  aligned
+  pub_dvo_fbangoy     118    21.28    36.30    23.76  aligned
+  pub_hermanus         98    26.34    35.70    29.57  aligned
+  pub_reus             93    31.23    36.80    35.20  aligned
+  hik_sos2            179    22.52    36.02    22.55  aligned
+  hik_sos1            179    21.41    36.53    21.68  aligned
+  hik_exit            177    22.05    35.21    22.13  aligned

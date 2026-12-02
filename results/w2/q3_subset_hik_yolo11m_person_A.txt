@@ -1,0 +1,14 @@
+yolo11m_person: w2_q3A vs w2_plain on 538 frames of ['hik_sos2', 'hik_sos1', 'hik_exit']
+  w2_plain/cq50          bpp 0.00595  AP_all 0.836
+  w2_plain/cq46          bpp 0.00987  AP_all 0.911
+  w2_plain/cq42          bpp 0.01609  AP_all 0.945
+  w2_plain/cq38          bpp 0.02597  AP_all 0.967
+  w2_plain/cq34          bpp 0.03895  AP_all 0.977
+  w2_plain/cq30          bpp 0.05878  AP_all 0.983
+  w2_plain/cq26          bpp 0.09375  AP_all 0.987
+  w2_q3A/cq42            bpp 0.01515  AP_all 0.938
+  w2_q3A/cq38            bpp 0.02384  AP_all 0.958
+  w2_q3A/cq34            bpp 0.03578  AP_all 0.970
+  w2_q3A/cq30            bpp 0.05438  AP_all 0.976
+  w2_q3A/cq26            bpp 0.08531  AP_all 0.980
+  BD-rate AP_all: +18.4%  95% CI [12.27862164418645, 25.29864450375419]  (2000 valid draws)

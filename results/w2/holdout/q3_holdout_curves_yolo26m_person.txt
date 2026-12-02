@@ -1,0 +1,16 @@
+setting                  bpp         all       tiny      small coco_small     medium      large
+w2_plain/cq50          0.002      0.147       n/a        n/a        n/a       0.121      0.228
+w2_plain/cq46          0.003      0.482       n/a        n/a        n/a       0.496      0.539
+w2_plain/cq42          0.004      0.765       n/a        n/a        n/a       0.785      0.760
+w2_plain/cq38          0.006      0.868       n/a        n/a        n/a       0.871      0.889
+w2_plain/cq34          0.010      0.915       n/a        n/a        n/a       0.907      0.937
+w2_plain/cq30          0.015      0.941       n/a        n/a        n/a       0.935      0.953
+w2_plain/cq26          0.026      0.968       n/a        n/a        n/a       0.962      0.979
+w2_q3A/cq42            0.003      0.743       n/a        n/a        n/a       0.762      0.750
+w2_q3A/cq38            0.003      0.843       n/a        n/a        n/a       0.862      0.827
+w2_q3A/cq34            0.005      0.887       n/a        n/a        n/a       0.891      0.889
+w2_q3A/cq30            0.008      0.916       n/a        n/a        n/a       0.921      0.913
+w2_q3A/cq26            0.012      0.931       n/a        n/a        n/a       0.937      0.930
+BD-rate w2_q3A vs w2_plain on AP_all: -31.3% [+nan, +nan] 98.3% [+nan, +nan]  P(gain)=nan  over 0.74-0.93; best w2_plain 0.97, w2_q3A 0.93
+BD-rate w2_q3A on AP_small: skipped, no such objects in gt
+-> results\w2\holdout\summary_yolo26m_person_vs_w2_plain_q3holdout.json

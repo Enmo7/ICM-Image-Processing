@@ -1,0 +1,133 @@
+{
+ "tag": "yolo11m_person",
+ "cq": 26,
+ "encoder": "yolo26s imgsz 640 conf 0.25 every N",
+ "groups": {
+  "all": {
+   "n": 18012,
+   "covered": 15247,
+   "enc_hit": 12355,
+   "roi_hit": 14450,
+   "plain_hit": 17394,
+   "roi_hit_covered": 14194,
+   "roi_hit_uncovered": 256
+  },
+  "large": {
+   "n": 12744,
+   "covered": 12282,
+   "enc_hit": 10260,
+   "roi_hit": 12020,
+   "plain_hit": 12514,
+   "roi_hit_covered": 11835,
+   "roi_hit_uncovered": 185
+  },
+  "pub_bkk11": {
+   "n": 817,
+   "covered": 535,
+   "enc_hit": 459,
+   "roi_hit": 471,
+   "plain_hit": 767,
+   "roi_hit_covered": 471,
+   "roi_hit_uncovered": 0
+  },
+  "medium": {
+   "n": 4979,
+   "covered": 2862,
+   "enc_hit": 2018,
+   "roi_hit": 2368,
+   "plain_hit": 4620,
+   "roi_hit_covered": 2298,
+   "roi_hit_uncovered": 70
+  },
+  "pub_bkk19": {
+   "n": 1123,
+   "covered": 384,
+   "enc_hit": 324,
+   "roi_hit": 259,
+   "plain_hit": 1024,
+   "roi_hit_covered": 258,
+   "roi_hit_uncovered": 1
+  },
+  "small": {
+   "n": 289,
+   "covered": 103,
+   "enc_hit": 77,
+   "roi_hit": 62,
+   "plain_hit": 260,
+   "roi_hit_covered": 61,
+   "roi_hit_uncovered": 1
+  },
+  "pub_dvo_market": {
+   "n": 1398,
+   "covered": 1215,
+   "enc_hit": 1003,
+   "roi_hit": 1100,
+   "plain_hit": 1335,
+   "roi_hit_covered": 1094,
+   "roi_hit_uncovered": 6
+  },
+  "pub_dvo_barber": {
+   "n": 1825,
+   "covered": 1599,
+   "enc_hit": 1398,
+   "roi_hit": 1483,
+   "plain_hit": 1741,
+   "roi_hit_covered": 1481,
+   "roi_hit_uncovered": 2
+  },
+  "pub_dvo_fbangoy": {
+   "n": 2084,
+   "covered": 1653,
+   "enc_hit": 1451,
+   "roi_hit": 1595,
+   "plain_hit": 2022,
+   "roi_hit_covered": 1551,
+   "roi_hit_uncovered": 44
+  },
+  "pub_hermanus": {
+   "n": 777,
+   "covered": 468,
+   "enc_hit": 347,
+   "roi_hit": 405,
+   "plain_hit": 695,
+   "roi_hit_covered": 393,
+   "roi_hit_uncovered": 12
+  },
+  "pub_reus": {
+   "n": 100,
+   "covered": 52,
+   "enc_hit": 44,
+   "roi_hit": 29,
+   "plain_hit": 86,
+   "roi_hit_covered": 29,
+   "roi_hit_uncovered": 0
+  },
+  "hik_sos2": {
+   "n": 4421,
+   "covered": 4198,
+   "enc_hit": 3358,
+   "roi_hit": 4159,
+   "plain_hit": 4351,
+   "roi_hit_covered": 4064,
+   "roi_hit_uncovered": 95
+  },
+  "hik_sos1": {
+   "n": 3390,
+   "covered": 3141,
+   "enc_hit": 2411,
+   "roi_hit": 3119,
+   "plain_hit": 3345,
+   "roi_hit_covered": 3048,
+   "roi_hit_uncovered": 71
+  },
+  "hik_exit": {
+   "n": 2077,
+   "covered": 2002,
+   "enc_hit": 1560,
+   "roi_hit": 1830,
+   "plain_hit": 2028,
+   "roi_hit_covered": 1805,
+   "roi_hit_uncovered": 25
+  }
+ }
+}

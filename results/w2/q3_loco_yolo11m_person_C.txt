@@ -1,0 +1,25 @@
+w2_q3C vs w2_plain, tag yolo11m_person, 10 clips, 1330 frames
+AP_all: pooled -8.1%
+  without hik_exit           (178 frames):  -12.1%   this clip alone:  +21.3%
+  without hik_sos1           (180 frames):  -11.5%   this clip alone:  +24.1%
+  without hik_sos2           (180 frames):  -10.8%   this clip alone:   -1.2%
+  without pub_bkk11          ( 63 frames):   -7.8%   this clip alone:  -18.0%
+  without pub_bkk19          (105 frames):   -7.3%   this clip alone:  -32.5%
+  without pub_dvo_barber     (168 frames):   -8.7%   this clip alone:   -2.5%
+  without pub_dvo_fbangoy    (119 frames):   -6.5%   this clip alone:  -17.3%
+  without pub_dvo_market     (140 frames):   -8.0%   this clip alone:  -13.1%
+  without pub_hermanus       ( 99 frames):   -1.9%   this clip alone:  -66.7%
+  without pub_reus           ( 98 frames):   -7.7%   this clip alone:  -47.3%
+  AP_all: negative in 10 of 10 leave-one-clip-out estimates
+AP_small: pooled +14.1%
+  without hik_exit           (178 frames):  +10.8%   this clip alone:  +22.4%
+  without hik_sos1           (180 frames):  +11.3%   this clip alone:  +14.2%
+  without hik_sos2           (180 frames):   +9.4%   this clip alone:   +nan%
+  without pub_bkk11          ( 63 frames):  +14.6%   this clip alone:   +nan%
+  without pub_bkk19          (105 frames):  +13.0%   this clip alone:  -13.9%
+  without pub_dvo_barber     (168 frames):  +13.3%   this clip alone:  +72.4%
+  without pub_dvo_fbangoy    (119 frames):  +10.9%   this clip alone: +103.8%
+  without pub_dvo_market     (140 frames):  +14.1%   this clip alone:   +4.7%
+  without pub_hermanus       ( 99 frames):  +19.9%   this clip alone:  -53.7%
+  without pub_reus           ( 98 frames):  +31.1%   this clip alone:  -54.5%
+  AP_small: negative in 0 of 10 leave-one-clip-out estimates

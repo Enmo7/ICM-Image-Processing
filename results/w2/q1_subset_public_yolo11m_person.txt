@@ -1,0 +1,14 @@
+yolo11m_person: w2_roi vs w2_plain on 792 frames of ['pub_bkk11', 'pub_bkk19', 'pub_dvo_market', 'pub_dvo_barber', 'pub_dvo_fbangoy', 'pub_hermanus', 'pub_reus']
+  w2_plain/cq50          bpp 0.00413  AP_all 0.479
+  w2_plain/cq46          bpp 0.00736  AP_all 0.664
+  w2_plain/cq42          bpp 0.01285  AP_all 0.787
+  w2_plain/cq38          bpp 0.02176  AP_all 0.852
+  w2_plain/cq34          bpp 0.03606  AP_all 0.902
+  w2_plain/cq30          bpp 0.05729  AP_all 0.936
+  w2_plain/cq26          bpp 0.08757  AP_all 0.960
+  w2_roi/cq42            bpp 0.00813  AP_all 0.597
+  w2_roi/cq38            bpp 0.01306  AP_all 0.638
+  w2_roi/cq34            bpp 0.02032  AP_all 0.669
+  w2_roi/cq30            bpp 0.03090  AP_all 0.692
+  w2_roi/cq26            bpp 0.04699  AP_all 0.708
+  BD-rate AP_all: +138.1%  95% CI [121.53055213570529, 158.49204116283155]  (2000 valid draws)

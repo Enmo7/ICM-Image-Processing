@@ -11,6 +11,11 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[round]{natbib}
+\usepackage{longtable}  % summary table of all experiments (Section~\ref{sec:summary})
+\usepackage{array}      % ragged-right p columns in that table
+\usepackage{adjustbox}  % tables never wider than the text
+\usepackage{url}        % \path for file names that may break at _ and /
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
 \usepackage{enumitem}
@@ -209,6 +214,7 @@ coder). Sources: \texttt{results/coco/curves\_*\_test\_*.txt},
 \texttt{fixed\_points\_*.txt}, \texttt{extras.json}.}
 \label{tab:main}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Codec} & \textbf{vs x265, all} & \textbf{vs MSE, all} & \textbf{bpp@90} & \textbf{Enc / dec (s)} \\
@@ -224,6 +230,7 @@ Iino et al., reproduced (q1--q6) & -- & $-19.3$ [$-34.2$, $-1.9$] & -- & 6.0 / 1
 Fine-tuned, ours ($\gamma{=}0$, q1--q6) & $-40.6$ [$-50.4$, $-32.1$] & $-19.4$ [$-35.0$, $-6.3$] & 0.425 & \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{table}[h]
@@ -232,6 +239,7 @@ Fine-tuned, ours ($\gamma{=}0$, q1--q6) & $-40.6$ [$-50.4$, $-32.1$] & $-19.4$ [
 widest intervals: about 170 tiny and 199 small objects.}
 \label{tab:bins}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llll@{}}
 \toprule
 \textbf{Comparison} & \textbf{All} & \textbf{Tiny} & \textbf{Small} \\
@@ -243,6 +251,7 @@ $\gamma{=}1$ vs $\gamma{=}0$ & $+1.0$ [$-4.1$, $+17.5$] & $+31.2$ [$-20.1$, $+49
 Iino et al.\ vs fine-tuned $\gamma{=}0$ & $+15.2$ [$-5.0$, $+36.0$] & $+17.4$ [$-47.0$, $+88.5$] & $+12.2$ [$-7.7$, $+41.6$] \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 Fine-tuning against the frozen detector is the one change that works: a third fewer bits
@@ -296,15 +305,17 @@ partly what drone images need.
 \texttt{results/visdrone/curves\_*\_test\_visdrone.txt}.}
 \label{tab:visdrone}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-\textbf{Comparison} & \textbf{YOLO11m all} & \textbf{YOLO11m small} & \textbf{YOLO26m all} & \textbf{YOLO26m small} \
+\textbf{Comparison} & \textbf{YOLO11m all} & \textbf{YOLO11m small} & \textbf{YOLO26m all} & \textbf{YOLO26m small} \\
 \midrule
-MSE vs x265 & $-31.0$ [$-47.4$, $-12.7$] & $-28.6$ [$-38.5$, $-8.2$] & $-34.3$ [$-45.1$, $-20.0$] & $-22.7$ [$-41.4$, $-2.3$] \
-Fine-tuned vs x265 & $-33.9$ [$-44.1$, $-19.2$] & $-42.8$ [$-58.1$, $-20.9$] & $-30.4$ [$-41.8$, $-15.3$] & $-15.2$ [$-47.6$, $+4.5$] \
-Fine-tuned vs MSE & $-4.4$ [$-22.7$, $+28.6$] & $-17.4$ [$-37.5$, $-3.3$] & $+6.4$ [$-5.5$, $+14.1$] & $+9.8$ [$-35.3$, $+43.2$] \
+MSE vs x265 & $-31.0$ [$-47.4$, $-12.7$] & $-28.6$ [$-38.5$, $-8.2$] & $-34.3$ [$-45.1$, $-20.0$] & $-22.7$ [$-41.4$, $-2.3$] \\
+Fine-tuned vs x265 & $-33.9$ [$-44.1$, $-19.2$] & $-42.8$ [$-58.1$, $-20.9$] & $-30.4$ [$-41.8$, $-15.3$] & $-15.2$ [$-47.6$, $+4.5$] \\
+Fine-tuned vs MSE & $-4.4$ [$-22.7$, $+28.6$] & $-17.4$ [$-37.5$, $-3.3$] & $+6.4$ [$-5.5$, $+14.1$] & $+9.8$ [$-35.3$, $+43.2$] \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \subsection{Ablation Studies}
@@ -323,6 +334,7 @@ Sources: \texttt{second\_look\_yolo11m.txt}, \texttt{rate\_weight\_yolo11m.txt},
 \texttt{budget\_seeds\_yolo11m.txt}, \texttt{adaptive\_*\_yolo11m*.txt}.}
 \label{tab:ablation}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 \textbf{Variant} & \textbf{bpp} & \textbf{Gain all} & \textbf{Gain tiny} & \textbf{Gain small} & \textbf{Score} \\
@@ -332,9 +344,12 @@ Plain fine-tuning, seed 0 (control) & 0.222 & $+0.037$ & $-0.001$ & $+0.038$ & $
 \quad seed 2 & 0.219 & $+0.010$ & $-0.022$ & $+0.014$ & $-0.0040$ \\
 \quad 3$\times$ steps (18k) & 0.203 & $+0.044$ & $-0.024$ & $+0.047$ & $0.0115$ \\
 (a) size weight $\gamma{=}1$ & 0.238 & $+0.021$ & $+0.012$ & $+0.024$ & $0.0180$ \\
-(b) feature loss $\gamma{=}0$ / $\gamma{=}1$ & 0.365 / 0.376 & $+0.043$ / $+0.037$ & $+0.026$ / $+0.013$ & $+0.024$ / $+0.015$ & $0.0250$ / $0.0140$ \\
-(c) rate price $\rho{=}0.5$ / $0.2$ & 0.217 / 0.223 & $+0.016$ / $+0.026$ & $-0.012$ / $-0.006$ & $+0.023$ / $+0.035$ & $0.0055$ / $0.0145$ \\
-(d) Iino branch, 6k / 18k & 0.227 / 0.205 & $+0.033$ / $+0.040$ & $-0.005$ / $-0.010$ & $+0.042$ / $+0.039$ & $0.0185$ / $0.0145$ \\
+(b) feature loss, $\gamma{=}0$ & 0.365 & $+0.043$ & $+0.026$ & $+0.024$ & $0.0250$ \\
+\quad feature loss, $\gamma{=}1$ & 0.376 & $+0.037$ & $+0.013$ & $+0.015$ & $0.0140$ \\
+(c) rate price $\rho{=}0.5$ & 0.217 & $+0.016$ & $-0.012$ & $+0.023$ & $0.0055$ \\
+\quad rate price $\rho{=}0.2$ & 0.223 & $+0.026$ & $-0.006$ & $+0.035$ & $0.0145$ \\
+(d) Iino branch, 6k steps & 0.227 & $+0.033$ & $-0.005$ & $+0.042$ & $0.0185$ \\
+\quad Iino branch, 18k steps & 0.205 & $+0.040$ & $-0.010$ & $+0.039$ & $0.0145$ \\
 \midrule
 \multicolumn{6}{@{}l}{Seed SD of the score: 0.0113 (2 SD = 0.0226); of the all-objects gain: 0.014.} \\
 \midrule
@@ -346,6 +361,7 @@ Plain fine-tuning, seed 0 (control) & 0.222 & $+0.037$ & $-0.001$ & $+0.038$ & $
 \quad PSNR target (no detector) & \multicolumn{2}{c}{$+120.2$ [$+38.2$, $+144.7$]} & $+19.5$ & $+52.5$ & \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \textbf{Reading Table~\ref{tab:ablation}.} No variant beats the control by more than
@@ -360,6 +376,133 @@ all-objects AP but do not help tiny and small objects. (e): the detector-checked
 spends \emph{more} bits than fixed levels at equal AP, in all four variants; it is not
 run on test. The detector signal is still a better guide than PSNR (+33--70\% against
 +120\%).
+
+\section{Summary of all experiments: size and small objects}
+\label{sec:summary}
+Table~\ref{tab:allexp} lists every experiment of the project, the rejected and failed
+ones included, and answers two questions for each: did it reduce the size (by how much,
+against what), and did small objects lose. \emph{Size change} is a BD-rate in \% (bits
+at equal detection accuracy, with the 95\% bootstrap interval in brackets where the
+source gives one): negative means fewer bits for the same accuracy, positive means more.
+In the real-time block, size is the bitrate of the coded payload, and the timing result
+is added. \emph{Small objects} gives the same measure (or the AP gain or recall) on tiny
+and small objects, small persons or helmets: a positive BD-rate there means that small
+objects lost. A verdict marked \emph{rule} was decided by a decision rule committed to
+the repository before its runs (in the run script's header or in
+\texttt{rules/*.yaml}); rows marked \emph{measurement}, \emph{baseline} or
+\emph{exploratory} had no such rule and decide nothing by themselves. Site-video labels
+are pseudo-labels from the judge detector on the source frames, so AP there measures
+agreement with the source, not true presence; site and camera data stay private (only
+aliases and numbers, no images). Sources are under \texttt{results/} unless stated.
+Every week-2 row was checked by an independent reviewer who re-ran its numbers.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{3.2cm}L{1.7cm}L{3.6cm}L{3.7cm}L{2.3cm}@{}}
+\caption{Every experiment: size change and effect on small objects. BD-rate in \%
+(negative = fewer bits at equal accuracy), 95\% interval in brackets; YOLO11m judges
+unless stated. n.s.: interval crosses zero.}
+\label{tab:allexp}\\
+\toprule
+\textbf{Experiment} (source) & \textbf{Data} & \textbf{Size change (vs what)} & \textbf{Small objects} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\emph{Table~\ref{tab:allexp}, continued}} \\
+\toprule
+\textbf{Experiment} (source) & \textbf{Data} & \textbf{Size change (vs what)} & \textbf{Small objects} & \textbf{Verdict} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r@{}}{\emph{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+%
+\multicolumn{5}{@{}l}{\emph{(a) Still images: COCO val2017 subset (test and val: 100 images each; val500: all 500)}} \\
+\midrule
+x265 HEVC intra vs JPEG \newline \path{coco/curves_yolo11m_vs_jpeg_test_m2.txt} & COCO test & $-58.6$ [$-64.5$, $-51.6$] vs JPEG & tiny $-55.0$, small $-52.4$: no loss & Baseline: x265 is the anchor \\
+Downscale 0.5$\times$ / 0.25$\times$ before JPEG or x265 \newline \path{RESULTS.md} (10-28, 10-29) & COCO val500; 363 site frames & Saves bits on large objects only (COCO large, bpp@90: x265 at 0.5$\times$ 0.405 vs x265 0.454) & Hurts: never reaches 90\% of the reference AP on tiny or small objects, any filter; helmets tiny 0.5$\times$ vs JPEG $-24.1$ [$-31.5$, $-12.4$] only up to AP 0.56 (0.95 uncompressed) & Rejected (measurement) \\
+Chroma 4:4:4 \newline \path{RESULTS.md} (10-29) & COCO val500; site frames & JPEG: 6--40\% more bits at equal AP; x265: within a few points of 4:2:0 & x265 4:4:4: COCO small bpp@90 0.748 vs 0.827 (better); helmets tiny $-57.2$ vs $-63.0$ against JPEG (worse) & No fix (measurement) \\
+Header overhead \newline \path{RESULTS.md} (10-29) & Phase B files & JPEG tables $\sim$0.009 bpp; x265 parameter sets $\sim$0.002 bpp & n/a & Measurement \\
+Oracle ROI in x265: true boxes, QP $-d$ inside, $+b$ outside (d10-b10, d6-b0, d6-b6) \newline \path{coco/curves_yolo11m_vs_x265_crf.txt}, \path{coco/curves_yolo11m_vs_x265_crf_test.txt} & COCO val500 and test & AP\_all $-7.5$ to $-15.3$ (val500), $-8.4$ to $-19.0$ (test) vs plain x265 (d10-b10 intervals cross 0); medium up to $+23.5$ (val500), large up to $+41.4$ (test) & Gain: tiny $-40.2$ to $-77.4$, small $-42.7$ to $-80.1$ (val500), every interval below 0; YOLO26m agrees (tiny $-34.5$ to $-68.5$) & Gate passed (AP\_tiny gain $>10\%$); a ceiling, not a codec \\
+MSE \texttt{cheng2020-attn} vs x265 \newline \path{coco/curves_yolo11m_vs_x265_crf_test_learned.txt} & COCO test & $-28.0$ [$-42.2$, $-15.2$] vs x265 & tiny $-44.8$ [$-64.0$, $-28.8$], small $-33.9$ [$-49.7$, $-22.6$]: no loss & Baseline (reproduction check) \\
+Fine-tuned against frozen YOLO11m, $\gamma{=}0$, q1--q4 \newline \path{coco/curves_*_test_task.txt} & COCO test & $-33.6$ [$-45.8$, $-17.7$] vs MSE codec; $-53.6$ [$-63.3$, $-46.0$] vs x265; YOLO26m: $-17.8$ [$-34.7$, $-0.4$] vs MSE & vs MSE: tiny $-44.1$ [$-60.3$, $-3.9$], small $-22.6$ [$-46.4$, $+3.6$] (n.s.); vs x265: tiny $-74.1$, small $-59.4$: no loss & Adopted: main result (first test run, one seed) \\
+Same codec extended to q5, q6 \newline \path{coco/curves_*_vs_cheng2020_mse_test_highq.txt}, \path{coco/fixed_points_*_test_highq.txt} & COCO test & q1--q6: $-30.5$ [$-43.3$, $-14.9$] vs MSE; bpp@90 (all) 0.626 vs 0.634: the saving is gone near 0.7 bpp & tiny $-10.5$ [$-58.8$, $+44.0$], small $-20.2$ [$-42.6$, $+1.5$] (both n.s.); neither learned codec reaches 90\% on small & Low-rate effect only (measurement) \\
+Tuning $\lambda_t$ and the MSE scale, q3 \newline \path{coco/sweep_lambda_t_yolo11m.txt}, \path{coco/sweep_pool_yolo11m.txt} & COCO val & $\lambda_t$: no clear change. MSE scale 0.25 vs 1.0: 0.258 vs 0.323 bpp (20.1\% fewer bits), AP\_all 0.465 vs 0.489 & AP\_tiny 0.208 vs 0.187, AP\_small 0.358 vs 0.377 & Chosen on val (0.25, $\lambda_t{=}0.2$) \\
+Size weight $\gamma{=}1$ on the detection loss \newline \path{coco/curves_*_vs_task_g00_test.txt}, \path{coco/second_look_yolo11m.txt} & COCO test; val & Test: $+1.0$ [$-4.1$, $+17.5$] vs $\gamma{=}0$; its 3--12\% extra bits go 52--59\% to background & tiny $+31.2$ [$-20.1$, $+49.7$], small $+11.5$ [$-4.8$, $+37.5$] (n.s., more bits); val score 0.0180 vs 0.0185 & Rejected twice (second look: rule) \\
+Feature loss on stride-8 features, $\gamma{=}0$ / $1$ \newline \path{coco/second_look_yolo11m.txt} & COCO val & bpp 0.365 / 0.376 (detection-loss control: 0.222) & score 0.0250 / 0.0140: the size weight lowers it; tiny density $+0.02$ [$+0.01$, $+0.03$] & Rejected (rule) \\
+Rate price on bits in tiny/small boxes, $\rho{=}0.5$ / $0.2$ \newline \path{coco/rate_weight_yolo11m.txt} & COCO val & bpp 0.217 / 0.223 vs 0.222 (control); tiny density $+0.04$ [$+0.01$, $+0.07$] / $+0.02$ [$-0.01$, $+0.05$] & gain tiny $-0.012$ / $-0.006$, small $+0.023$ / $+0.035$ vs control $-0.001$ / $+0.038$; score 0.0055 / 0.0145, needed $>0.0285$ & Rejected (rule) \\
+Auxiliary branch of \citet{iino2024auxiliary}, reproduced, q1--q6 \newline \path{coco/curves_*_test_iino.txt} & COCO test & $+15.2$ [$-5.0$, $+36.0$] vs fine-tuned $\gamma{=}0$; $-19.3$ [$-34.2$, $-1.9$] vs MSE (paper: 27.7\% gain) & vs $\gamma{=}0$: tiny $+17.4$ [$-47.0$, $+88.5$], small $+12.2$ [$-7.7$, $+41.6$] (n.s.) & Not reproduced (baseline, not tuned) \\
+Three times the training steps (18k) \newline \path{coco/budget_seeds_yolo11m.txt} & COCO val & bpp 0.222 $\rightarrow$ 0.203 ($-9\%$) at the same AP\_all & gain tiny $-0.024$ vs $-0.001$, small $+0.047$ vs $+0.038$; score $-0.007$, needed $>0.0226$ & Rejected (rule B1); Iino at 18k $+0.003$, rejected (B2) \\
+Three training seeds \newline \path{coco/budget_seeds_yolo11m.txt} & COCO val & bpp 0.218--0.222 (no size change intended) & score SD 0.0113 (2 SD 0.0226), above every earlier margin & Measurement: ``no gain'' = no gain above noise \\
+Detector-checked quality choice on the fine-tuned codec: ``all''/``small'', fallback q6 / best \newline \path{coco/adaptive_val_yolo11m_cheng2020_task_g00_val.txt}, \path{coco/adaptive_second_look_yolo11m.txt} & COCO val & $+56.8$ [$-8.1$, $+80.4$], $+70.1$ [$+1.0$, $+96.8$], $+36.2$ [$-8.7$, $+46.7$], $+33.4$ [$-7.0$, $+49.2$] vs fixed levels (more bits) & tiny $+13.2$, $+33.3$, $+4.3$, $-14.9$; small $+23.6$, $+48.3$, $+6.4$, $+9.3$ & Rejected (rule); not run on test \\
+PSNR-target quality choice (no detector) \newline same files; \path{coco/adaptive_val_yolo11m_cheng2020_mse_val.txt} & COCO val & $+120.2$ [$+38.2$, $+144.7$] on the fine-tuned levels; $+41.2$ [$+7.3$, $+74.8$] on the MSE levels & tiny $+19.5$, small $+52.5$ (fine-tuned levels) & Rejected (ablation) \\
+Detector-checked choice on the MSE codec (outside the rule) \newline \path{coco/adaptive_val_yolo11m_cheng2020_mse_val.txt} & COCO val & ``all'' $-16.4$ [$-37.8$, $+12.1$], P(gain) 0.92; ``small'' $-8.2$ [$-32.2$, $+21.8$] & ``all'': tiny $+11.0$ [$-56.2$, $+45.6$], small $-36.5$ [$-57.3$, $+31.8$] (n.s.) & Not significant (diagnostic) \\
+Where the bits go, per object size \newline \path{coco/bits_table_val.txt}, \path{coco/bits_table_test.txt} & COCO val, test & No codec change. Fine-tuning cuts q3 from 0.317 to 0.218 bpp, 62\% of the cut from background & tiny + small: 0.4\% of the pixels, 0.8--1.0\% of the bits; fine-tuning raises tiny density by $+0.16$ [$+0.06$, $+0.25$] & Measurement \\
+YOLO26m instead of YOLO11m as the frozen detector \newline \path{coco/difference_yolo26m_minus_yolo11m.txt} & COCO val500, uncompressed & No size effect & AP\_all $+0.017$ [$+0.002$, $+0.029$]; tiny $+0.018$ [$-0.017$, $+0.062$], small $+0.007$ [$-0.021$, $+0.030$] (n.s.) & YOLO11m kept; YOLO26m = second judge \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(b) VisDrone2019-DET val, 60 images, zero-shot (nothing tuned on it; detectors at 1280 px)}} \\
+\midrule
+MSE codec vs x265 \newline \path{visdrone/curves_*_vs_x265_crf_test_visdrone.txt} & VisDrone & $-31.0$ [$-47.4$, $-12.7$]; YOLO26m $-34.3$ [$-45.1$, $-20.0$] & small $-28.6$ [$-38.5$, $-8.2$]; tiny $+18.6$ [$-22.4$, $+66.3$] (n.s.; tiny AP 0.048 uncompressed) & Lead over x265 holds (no rule) \\
+Fine-tuned $\gamma{=}0$ vs x265 \newline same file & VisDrone & $-33.9$ [$-44.1$, $-19.2$]; YOLO26m $-30.4$ [$-41.8$, $-15.3$] & small $-42.8$ [$-58.1$, $-20.9$]; tiny $+30.5$ [$-23.3$, $+81.7$] (n.s.) & Lead holds (no rule) \\
+Fine-tuned $\gamma{=}0$ vs MSE codec \newline \path{visdrone/curves_*_vs_cheng2020_mse_test_visdrone.txt} & VisDrone & $-4.4$ [$-22.7$, $+28.6$]; YOLO26m $+6.4$ [$-5.5$, $+14.1$] (both n.s.) & small $-17.4$ [$-37.5$, $-3.3$] (YOLO11m), $+9.8$ [$-35.3$, $+43.2$] (YOLO26m); tiny $+2.0$ [$-9.5$, $+12.9$] & COCO gain mostly does not transfer \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(c) Site video: 7 site clips, 363 frames; judges YOLO11m (persons), \texttt{coverall.pt} (helmets)}} \\
+\midrule
+x265 intra vs JPEG on site frames \newline \path{RESULTS.md} (10-29) & 363 frames & helmets medium $-70.1$ [$-72.3$, $-66.5$] vs JPEG & helmets tiny $-63.0$ [$-64.8$, $-60.9$], small $-65.3$ [$-70.2$, $-58.6$]: no loss & Baseline \\
+Oracle ROI on site frames (pseudo-label boxes) \newline \path{RESULTS.md} (11-01) & frames holding a target object & AP\_all not reported (only the target bins were scored) & helmets tiny $-38.2$ to $-74.6$, small $-45.9$ to $-71.9$; small persons $-45.8$ (d6-b0), $-69.8$ (d6-b6) & Ceiling (no rule) \\
+Predicted-box ROI, frame by frame (x265 intra, YOLO11s boxes) \newline \path{real/curves_*_vs_x265_crf_predicted.txt} & 363 frames & persons AP\_all $-39.8$ (d6-b0) to $-68.4$ (d10-b10); helmets AP\_all $-32.5$ to $-57.4$ vs plain x265 & persons small $-44.6$ to $-84.9$; helmets tiny $-39.1$ to $-77.0$, small $-13.1$ to $-25.3$; helmets medium lose ($+1.7$ to $+22.1$) & Exploratory (no rule) \\
+Predicted-box ROI as video (x265, 1-s GOP, YOLO26s boxes once per second) \newline \path{real/curves_*_vs_x265v_crf_predicted.txt} & 7 clips, 363 frames & persons AP\_all $-42.7$ [$-47.3$, $-35.7$] (d6-b0), $-54.9$ [$-62.5$, $-44.8$] (d6-b6); helmets $-30.2$ [$-36.0$, $-21.6$], $-33.1$ [$-43.9$, $-18.1$] vs plain x265 video & persons small $-52.4$, $-69.5$; helmets tiny $-40.3$, $-50.8$; helmets small $+0.4$, $+11.6$ (n.s.), medium $+12.7$, $+31.3$ (hurt: only 21.1\% / 2.7\% of them lie in a box) & d6-b6 kept as the week-1 anchor (no rule) \\
+Step 0: keyframe share of the plain stream \newline \path{real/long_gop_step0_iframe_share.txt} & 363 chunks & median keyframe share 0.338 at CRF 26 (bits only, no detector) & n/a & Long-GOP arm kept (rule: $\geq 0.25$) \\
+Long GOP: keyframe every 10 s instead of 1 s (x265 + ROI d6-b6) \newline \path{real/long_gop_decision.txt} & 7 clips & persons AP\_all $-35.6$ [$-41.4$, $-30.4$]; helmets $-29.7$ [$-36.6$, $-22.8$]; 7 of 7 leave-one-clip-out negative & persons small $-32.0$ [$-40.9$, $-22.0$]; helmets tiny $-29.7$ [$-36.4$, $-21.5$], small $-33.8$ [$-48.5$, $-25.4$]: no loss & Adopted (rule, \path{rules/video_v2.yaml}) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(d) Real time: size = bitrate of the coded payload; the timing result is added}} \\
+\midrule
+Edge pipeline, week 1: GPU decode, YOLO fp16, smoothing outside persons, NVENC HEVC, 10-s GOP \newline \path{RESULTS.md} (Week 1), \path{edge/README.md} & one site clip, 3 min at real speed & payload $-64.5\%$ (CQ 30), $-61.3\%$ (CQ 38) vs plain NVENC at the same CQ. Time: 0 of 5400 frames dropped, 30.0 fps, segment p95 0.116 s after close, detection p95 39.5 ms, 605 MiB GPU, CPU $\sim$1\% & persons kept 421--422 of 423; at equal rate against plain NVENC: 2--6 of 443 persons apart & Not decided at equal rate; the 10-min E1 test was not run in week 1 \\
+Week 2, Q1: ROI smoothing (yolo26s at 640 px) vs plain \texttt{hevc\_nvenc} at equal rate \newline \path{w2/q1_decision.txt}, \path{w2/q1_diagnosis.txt}, \path{w2/keep_cover_*.txt}, \path{w2/hold_cover_yolo11m_person.txt} & 10 fixed cameras (7 public webcams, 3 site-camera exports), 1330 frames & persons AP\_all $+147.2$ [$+127.4$, $+161.3$]; YOLO26m $+164.7$ [$+146.5$, $+183.5$]: ROI needs \emph{more} bits; 0 of 10 leave-one-video-out negative; site subset $+73.5$ & persons small $+541.8$ [$+251.2$, $+1031.0$]: the keep map covered 35.6\% of small persons (84.6\% of all), and persons outside it were found again only 9.3\% of the time; helmets: 24 labels ($<30$), not applied & Drop ROI (rule; both drop clauses met; reviewed) \\
+Week 2, Q2: idle gate (no person for $\geq$2 s $\rightarrow$ background shrink $\times$16 instead of $\times$8) \newline \path{w2/q2_decision.txt}, \path{w2/q2_recall_after_switch.txt} & 10 fixed cameras & $-0.1$ [$-0.6$, $+0.5$] vs ROI; the gate almost never fired (idle fraction 0 on 9 of 10 videos) & small $+1.0$ [$-0.2$, $+4.0$]; recall after idle$\rightarrow$active rests on 17 labels of one video & Not adopted (rule: needs $< -5\%$) \\
+Week 2, Q3: ROI with a 1280-px encoder detector (rule written after Q1, same videos) \newline \path{w2/q3_decision.txt}, \path{w2/q3_cover_*.txt}, \path{w2/q3_bytes.txt}, \path{w2/q3_latency.txt} & 10 fixed cameras; holdout: 3 live NVR sub-streams, 10 min each & A (yolo26s, conf 0.25): $-1.8$ [$-7.3$, $+3.7$]; B (yolo11s; YOLO26m judge): $+4.4$ [$-1.1$, $+11.1$]; C (yolo26s, conf 0.10): $-8.1$ [$-13.7$, $-2.6$], 10 of 10 leave-one-video-out negative; site subset $+15.9$ to $+24.0$ for every arm; public subset $-11.2$ to $-22.6$; holdout per camera (A): $+10.0$ and $-9.1$ & small persons inside the keep map: 94.8\% (A) to 99.3\% (C), against 35.6\% at 640 px; yet AP\_small $+14.1$ to $+24.1$ (worse than plain), and covered small persons are found again 59.5\% (A) vs 92.0\% on plain & Drop: no arm passes (rule); a large step from $+147.2\%$, not enough \\
+Week 2, real time (10-min runs, GPU shared with the user's other program) \newline \path{w2/realtime_e1.txt} & site and public replays; live NVR sub-streams & plain profile (no detector): max 9 streams at 1080p and 8 at 2592$\times$1520 within 1.4 GB of GPU memory (12 and 10 without that cap; 12 = NVENC session limit), 0 dropped frames, p95 segment 0.54--0.70 s, CPU $<$8\%; ROI profile (shared detector): max 3 at 1080p and 2 at 2592$\times$1520; live: 3 sub-streams, 0 drops, reconnect in 2.8 s & n/a & Real time met; plain needs no detector and scales 3--4$\times$ further \\
+Plain \texttt{hevc\_nvenc} (10-s GOP) vs the site camera's own stream (report only) \newline \path{w2/per_video_rates.txt}, \path{w2/realtime_e1.txt} & 3 site-camera exports (native HEVC 3146 kbit/s) & CQ 38: 2345--2856 kbit/s ($-9$ to $-25\%$); CQ 42: 1488--1751 kbit/s ($-44$ to $-53\%$); CQ 30: 1.68--2.05$\times$ the native rate & persons AP\_all vs the source's own labels: 0.952--0.973 (CQ 38), 0.928--0.955 (CQ 42); small persons not reported per video & Indicative only: not the pilot-day claim of the rules \\
+Learned codec speed \newline Table~\ref{tab:main} (\path{extras.json}) & COCO test, one CPU core & encode / decode 8.5 / 15.6 s per image (fine-tuned), 10.5 / 17.1 s (MSE), against x265 0.25 / 0.09 s & n/a & Not real time: research codec \\
+Container overhead \newline \path{edge/README.md} & site clip & Matroska $+1$--$3\%$ over the HEVC payload; MPEG-TS $+15$--$37\%$ & none (same payload) & Matroska segments used (measurement) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(e) Security and production: no size effect}} \\
+\midrule
+Production codec: \texttt{.icm} file format (19-byte header), command-line tool, HTTP service \newline Appendix~\ref{sec:appendix} & --- & No size effect: output tested bit-identical to the measured codec & none & Shipped (109 tests at the time) \\
+Service security, week 1: signed \texttt{.icm} v2 (HMAC-SHA256 + weights digest), 2.1 MP pixel budget, key and size checked before the body, weights hash-checked, deadlines \newline \path{RESULTS.md} (Week 1) & --- & No coding change; the size of the signature is not reported & none & Adopted; forged files had been decoded silently before; 179 tests pass \\
+Edge resilience: reconnect, kill and stall tests \newline \path{edge/README.md} & one public webcam, 50 s & No size effect & none & Smoke: source down 8 s $\rightarrow$ frames back 15.0 s after the kill, one gap; decoder killed $\rightarrow$ back in 1.6 s, 0 drops; decoder frozen $\rightarrow$ restart after 5.4 s \\
+\end{longtable}
+\endgroup
+
+\textbf{The overall answer.} What saves the most bits without hurting small objects is
+to spend the bits where the objects are, with the help of a detector. On still images,
+fine-tuning the codec against the frozen detector saves a third of the bits of the same
+codec trained for pixels ($-33.6\%$) and about half of x265's ($-53.6\%$), with no loss
+on tiny or small objects, but only at low rate (below about 0.4~bpp); the oracle ROI
+shows that steering x265's bits into small boxes is worth 40--77\% on tiny and 43--80\%
+on small objects, paid for by medium and large ones. On the site videos, predicted-box ROI in
+x265 (d6-b6) saves $54.9\%$ on persons and $69.5\%$ on small persons, and a 10-s
+keyframe interval saves another $35.6\%$ (helmets $29.7\%$) with no loss on small
+objects; the one measured loss is on small and medium helmets of near workers, whose
+large person boxes the ROI leaves out. What does not work: every training-side way to
+favour small objects (size weight, feature weight, rate price, the Iino branch, a
+longer budget) ties plain fine-tuning within seed noise; the per-image quality choice
+spends more bits; downscaling never reaches the small-object accuracy; and the COCO
+fine-tuning gain mostly does not transfer to drone images. In real time, background
+smoothing before NVENC cuts the payload by 61.3--64.5\% at the same CQ on one site clip.
+On the 10 fixed cameras of week 2 the picture changes. At equal rate, plain
+\texttt{hevc\_nvenc} at a higher CQ keeps persons with far fewer bits than smoothing the
+background ($+147.2\%$ for ROI, small persons $+541.8\%$): the light encoder-side
+detector at 640~px left 64\% of small persons outside the sharp area, so they were
+smoothed away. A 1280-px detector covers almost all of them and closes most of the gap
+($-1.8\%$ to $-8.1\%$ overall), but small persons still lose ($+14.1$ to $+24.1\%$) and
+the site cameras lose ($+15.9$ to $+24.0\%$), so by the rules ROI is dropped and the
+profile is plain NVENC with a 10-s GOP. The idle gate changes nothing ($-0.1\%$). That
+profile runs 8 site-camera streams (2592$\times$1520) in real time on one shared GPU;
+against the camera's own stream it saves 9--25\% at CQ 38 and 44--53\% at CQ 42, at
+persons AP 0.95--0.97 and 0.93--0.96 of the source (indicative, not the pilot claim).
 
 \section{Discussion \& Limitations}
 \label{sec:discussion}
@@ -407,7 +550,8 @@ range; fine-tuning each level separately breaks the first.
   \item \emph{VisDrone} is a 60-image zero-shot test with a COCO detector that is itself
   weak there (tiny AP 0.048 uncompressed); it tests transfer, not a drone codec.
   \item \emph{Not done:} VVC/VTM as the classical anchor; a VisDrone-trained detector;
-  the site-camera videos stay private (people in them) and are not reported here.
+  the site-camera videos stay private (people in them): only numbers are reported, under
+  aliases (Section~\ref{sec:summary}), never frames or file names.
 \end{itemize}
 
 \section{Conclusion}
@@ -512,7 +656,9 @@ format with a 19-byte header that is fully validated before decoding
 (\texttt{icm/bitstream.py}); an encoder/decoder whose output is tested bit-identical to
 the measured codec (\texttt{icm/machine\_codec.py}); a command-line tool and a live demo
 (\texttt{scripts/demo/}); and an HTTP service with API-key authentication, upload and
-image-size limits and bounded concurrency (\texttt{service/}, Dockerfile). The test
-suite (\texttt{pytest -q}) has 109 tests.
+image-size limits and bounded concurrency (\texttt{service/}, Dockerfile). Later the file
+format became v2, signed with HMAC-SHA256 plus a digest of the weights, because the entropy
+decoder silently decoded forged files. The test suite (\texttt{pytest -q}) has 247 tests
+(synthetic inputs only).
 
 \end{document}

@@ -1,0 +1,19 @@
+bytes of each arm / bytes of plain hevc_nvenc at the same CQ (results/w2/rates.json, results/w2/q3_rates.json)
+  all (10 videos)      w2_roi   w2_q3A   w2_q3B   w2_q3C
+    CQ 26  plain   1123.0 MB      0.749    0.771    0.775    0.791
+    CQ 30  plain    718.9 MB      0.753    0.779    0.781    0.799
+    CQ 34  plain    465.9 MB      0.765    0.793    0.795    0.814
+    CQ 38  plain    297.7 MB      0.787    0.816    0.819    0.837
+    CQ 42  plain    180.8 MB      0.818    0.847    0.849    0.867
+  public (7 videos)      w2_roi   w2_q3A   w2_q3B   w2_q3C
+    CQ 26  plain    502.3 MB      0.558    0.599    0.601    0.631
+    CQ 30  plain    329.8 MB      0.560    0.606    0.608    0.641
+    CQ 34  plain    208.1 MB      0.584    0.637    0.639    0.674
+    CQ 38  plain    125.8 MB      0.621    0.677    0.681    0.715
+    CQ 42  plain     74.2 MB      0.655    0.712    0.715    0.750
+  hik (3 videos)      w2_roi   w2_q3A   w2_q3B   w2_q3C
+    CQ 26  plain    620.7 MB      0.903    0.910    0.915    0.920
+    CQ 30  plain    389.2 MB      0.917    0.925    0.927    0.933
+    CQ 34  plain    257.9 MB      0.911    0.919    0.921    0.927
+    CQ 38  plain    171.9 MB      0.909    0.918    0.921    0.926
+    CQ 42  plain    106.5 MB      0.932    0.942    0.943    0.949

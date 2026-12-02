@@ -1,0 +1,14 @@
+yolo11m_person: w2_q3A vs w2_plain on 792 frames of ['pub_bkk11', 'pub_bkk19', 'pub_dvo_market', 'pub_dvo_barber', 'pub_dvo_fbangoy', 'pub_hermanus', 'pub_reus']
+  w2_plain/cq50          bpp 0.00413  AP_all 0.479
+  w2_plain/cq46          bpp 0.00736  AP_all 0.664
+  w2_plain/cq42          bpp 0.01285  AP_all 0.787
+  w2_plain/cq38          bpp 0.02176  AP_all 0.852
+  w2_plain/cq34          bpp 0.03606  AP_all 0.902
+  w2_plain/cq30          bpp 0.05729  AP_all 0.936
+  w2_plain/cq26          bpp 0.08757  AP_all 0.960
+  w2_q3A/cq42            bpp 0.00887  AP_all 0.779
+  w2_q3A/cq38            bpp 0.01429  AP_all 0.835
+  w2_q3A/cq34            bpp 0.02222  AP_all 0.871
+  w2_q3A/cq30            bpp 0.03354  AP_all 0.902
+  w2_q3A/cq26            bpp 0.05060  AP_all 0.922
+  BD-rate AP_all: -17.8%  95% CI [-24.54048779879426, -11.69344902304563]  (2000 valid draws)

@@ -1,0 +1,14 @@
+yolo11m_person: w2_roi vs w2_plain on 538 frames of ['hik_sos2', 'hik_sos1', 'hik_exit']
+  w2_plain/cq50          bpp 0.00595  AP_all 0.836
+  w2_plain/cq46          bpp 0.00987  AP_all 0.911
+  w2_plain/cq42          bpp 0.01609  AP_all 0.945
+  w2_plain/cq38          bpp 0.02597  AP_all 0.967
+  w2_plain/cq34          bpp 0.03895  AP_all 0.977
+  w2_plain/cq30          bpp 0.05878  AP_all 0.983
+  w2_plain/cq26          bpp 0.09375  AP_all 0.987
+  w2_roi/cq42            bpp 0.01500  AP_all 0.921
+  w2_roi/cq38            bpp 0.02361  AP_all 0.940
+  w2_roi/cq34            bpp 0.03547  AP_all 0.952
+  w2_roi/cq30            bpp 0.05389  AP_all 0.958
+  w2_roi/cq26            bpp 0.08468  AP_all 0.961
+  BD-rate AP_all: +73.5%  95% CI [51.115801103793004, 96.05970702579498]  (2000 valid draws)

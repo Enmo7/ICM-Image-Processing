@@ -1,0 +1,12 @@
+yolo11m_vehicle: w2_roi_idle vs w2_roi on 538 frames of ['hik_sos2', 'hik_sos1', 'hik_exit']
+  w2_roi/cq42            bpp 0.01500  AP_all 0.366
+  w2_roi/cq38            bpp 0.02361  AP_all 0.429
+  w2_roi/cq34            bpp 0.03547  AP_all 0.474
+  w2_roi/cq30            bpp 0.05389  AP_all 0.485
+  w2_roi/cq26            bpp 0.08468  AP_all 0.480
+  w2_roi_idle/cq42       bpp 0.01500  AP_all 0.366
+  w2_roi_idle/cq38       bpp 0.02361  AP_all 0.429
+  w2_roi_idle/cq34       bpp 0.03547  AP_all 0.474
+  w2_roi_idle/cq30       bpp 0.05389  AP_all 0.485
+  w2_roi_idle/cq26       bpp 0.08468  AP_all 0.480
+  BD-rate AP_all: +0.0%  95% CI [0.0, 0.0]  (2000 valid draws)

@@ -1,0 +1,12 @@
+cq26: ROI 10/17  idle 12/17  drop -11.76
+cq30: ROI 9/17  idle 11/17  drop -11.76
+cq34: ROI 9/17  idle 8/17  drop 5.88
+cq38: ROI 4/17  idle 6/17  drop -11.76
+cq42: ROI 1/17  idle 3/17  drop -11.76
+windows: {'pub_bkk11': 0, 'pub_bkk19': 0, 'pub_dvo_market': 0, 'pub_dvo_barber': 0, 'pub_dvo_fbangoy': 0, 'pub_hermanus': 0, 'pub_reus': 14, 'hik_sos2': 0, 'hik_sos1': 0, 'hik_exit': 0} labels: 17
+cq26: ROI 12/22  idle 12/22  drop 0.0
+cq30: ROI 12/22  idle 12/22  drop 0.0
+cq34: ROI 10/22  idle 7/22  drop 13.64
+cq38: ROI 4/22  idle 3/22  drop 4.55
+cq42: ROI 2/22  idle 1/22  drop 4.55
+windows: {'pub_bkk11': 0, 'pub_bkk19': 0, 'pub_dvo_market': 0, 'pub_dvo_barber': 0, 'pub_dvo_fbangoy': 0, 'pub_hermanus': 0, 'pub_reus': 14, 'hik_sos2': 0, 'hik_sos1': 0, 'hik_exit': 0} labels: 22

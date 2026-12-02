@@ -1,0 +1,19 @@
+yolo11m_person: share of judge persons covered by the keep map (mean keep >= 0.5)
+group                n  fresh  as_enc lag fr one_back lag fr
+all              18012  0.497   0.846    3.0    0.815   16.1
+pub               8124  1.000   0.727    0.0    0.692   14.5
+large            12744  0.344   0.964    3.9    0.926   16.6
+pub_bkk11          817  1.000   0.655    0.0    0.586   14.8
+medium            4979  0.872   0.575    0.8    0.560   14.8
+pub_bkk19         1123  1.000   0.342    0.0    0.330   14.8
+small              289  0.737   0.356    1.6    0.318   15.6
+pub_dvo_market    1398  1.000   0.869    0.0    0.865   14.9
+pub_dvo_barber    1825  1.000   0.876    0.0    0.866   14.9
+pub_dvo_fbangoy   2084  1.000   0.793    0.0    0.717   14.9
+pub_hermanus       777  1.000   0.602    0.0    0.579   10.9
+pub_reus           100  1.000   0.520    0.0    0.370   15.0
+hik               9888  0.083   0.945    5.5    0.917   17.4
+hik_sos2          4421  0.083   0.950    5.5    0.934   17.4
+hik_sos1          3390  0.084   0.927    5.5    0.884   17.4
+hik_exit          2077  0.081   0.964    5.4    0.933   17.4
+fresh = share of these persons on a judged frame that is a detection frame; lag fr = mean age of the boxes in frames

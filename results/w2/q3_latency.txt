@@ -1,0 +1,7 @@
+encoder detector at imgsz 1280, fp16, NVIDIA GeForce RTX 5060 (shared), per frame; CPU 5 % busy just before:
+  yolo26s batch 1: p50 27.7 ms, p95 30.4 ms (200 calls)
+  yolo26s batch 2: p50 21.1 ms, p95 23.6 ms (200 calls)
+  yolo26s batch 4: p50 15.8 ms, p95 17.7 ms (200 calls)
+  yolo11s batch 1: p50 26.1 ms, p95 28.8 ms (200 calls)
+  yolo11s batch 2: p50 18.9 ms, p95 21.1 ms (200 calls)
+  yolo11s batch 4: p50 16.1 ms, p95 18.2 ms (200 calls)

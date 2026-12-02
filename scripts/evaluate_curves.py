@@ -53,6 +53,7 @@ def main():
     ap.add_argument("--only", nargs="*", default=None, help="test codecs to include")
     ap.add_argument("--split", default=None, choices=["train", "val", "test"])
     ap.add_argument("--label", default=None, help="name of this study in the file name")
+    ap.add_argument("--metrics", nargs="+", default=METRICS, help="BD-rates of these only")
     a = ap.parse_args()
 
     wanted = None if a.only is None else {a.anchor, REFERENCE, *a.only}
@@ -73,7 +74,7 @@ def main():
     for codec in order:
         if codec in (a.anchor, REFERENCE):
             continue
-        for metric in METRICS:
+        for metric in a.metrics:
             anchor_acc = [summary["points"][p.label][metric] for p in runs[a.anchor]]
             if all(math.isnan(x) for x in anchor_acc):   # bin empty in the ground truth
                 print(f"BD-rate {codec} on {metric}: skipped, no such objects in gt")
@@ -83,7 +84,8 @@ def main():
             summary["bd_rate"][f"{codec}|{metric}"] = r
             lo, hi = r["range"]
             print(f"BD-rate {codec} vs {a.anchor} on {metric}: {r['bd_rate']:+.1f}% "
-                  f"[{r['ci95'][0]:+.1f}, {r['ci95'][1]:+.1f}]  P(gain)={r['p_gain']:.2f}"
+                  f"[{r['ci95'][0]:+.1f}, {r['ci95'][1]:+.1f}] 98.3% [{r['ci983'][0]:+.1f}, "
+                  f"{r['ci983'][1]:+.1f}]  P(gain)={r['p_gain']:.2f}"
                   f"  over {lo:.2f}-{hi:.2f}; best {a.anchor} {r['max_anchor']:.2f},"
                   f" {codec} {r['max_test']:.2f}", flush=True)
     out = summary_path(a)

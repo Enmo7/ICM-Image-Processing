@@ -1,0 +1,30 @@
+Week 2 q1 / q2: adversarial review re-runs (2026-12-01). Numbers from the commands named.
+
+1. BD-rate point estimates re-computed (scripts/evaluate_curves.py, same gt / results /
+   anchor, seed 0, only 20 bootstrap draws, so only the POINTS are compared):
+     q1 persons AP_all (YOLO11m)    +147.2%   (file: +147.2%)   same
+     q1 persons AP_small (YOLO11m)  +541.8%   (file: +541.8%)   same
+     q2 persons AP_all (YOLO11m)      -0.1%   (file:   -0.1%)   same
+   The 2000-draw intervals in q*_curves_*.txt were not re-run (about 2 h per metric).
+2. Byte accounting: rates.json bytes == size of the .hevc file on disk for all 170
+   encodes (10 videos x 17 arm/CQ), 0 mismatches.
+3. Determinism on a second video (the first check was pub_bkk11 only): hik_exit re-coded
+   with edge.offline from the cached boxes, roi CQ 38 in a single process (the original
+   was the --multi split) and plain CQ 42 through the pipe: both md5-identical to the
+   measured files (43361ff5... and 73097623...).
+4. Frame alignment, now n - 1 AND n + 1, all 10 videos (was n + 1 only, 5 videos, plain):
+   plain CQ 26: aligned on 10 / 10 (align_check.txt);
+   ROI CQ 26, PSNR inside the kept area only: aligned on 10 / 10 (align_check_roi.txt).
+   Weakest margins: pub_reus (plain 38.42 vs 37.76 dB, ROI 38.22 vs 37.02: a nearly
+   static scene), pub_dvo_barber ROI (30.20 vs 28.22).
+5. Judged frames vs detection frames (hold_cover_yolo11m_person.txt): on the 7 public
+   clips every judged frame is a detection frame (fresh boxes); ROI was judged on its
+   best-case frames there. Boxes one detection older: coverage 0.846 -> 0.815. Bias in
+   favour of ROI; q1 verdict unchanged (DROP ROI). The earlier diagnosis sentence "the
+   hold costs nothing measurable" was wrong and is corrected in q1_diagnosis.txt.
+6. q2 recall criterion: per-CQ maximum drop +5.88 points (YOLO11m) = one label of 17;
+   pooled over the CQ grid -8.24 (YOLO11m) / +4.55 (YOLO26m, not a rule input). The
+   criterion is noise-dominated; q2 fails anyway on AP_all (-0.1% vs < -5% required).
+7. The five evaluate_curves.py runs the previous report called "still running" were not
+   running at 14:12 and wrote no summary_*.json; the AP_all / AP_small printout lines
+   the decisions read are complete.

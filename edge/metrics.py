@@ -7,6 +7,7 @@ answers rules/video_v2.yaml's "added VRAM <= 1 GB" on a shared card; the first i
 to show how much the OTHER program moved. torch's own peak is reported beside them.
 """
 import threading
+import time
 
 import numpy as np
 import psutil
@@ -30,12 +31,12 @@ class GpuSampler(threading.Thread):
     def __init__(self, period=2.0):
         super().__init__(daemon=True)
         self.period, self.baseline, self.peak = period, gpu_used_mib(), None
-        self.own_peak = None
+        self.own_peak, self.samples = None, []       # samples: [s since start, card, own]
         self.cpu_by_pid, self.cores = {}, psutil.cpu_count()
         self._stop = threading.Event()
 
     def run(self):
-        me = psutil.Process()
+        me, t0 = psutil.Process(), time.perf_counter()
         while not self._stop.is_set():
             procs = [me] + me.children(recursive=True)
             for p in procs:
@@ -47,6 +48,8 @@ class GpuSampler(threading.Thread):
             card, own = gpu_used_mib(), own_gpu_mib([p.pid for p in procs])
             self.peak = card if self.peak is None else max(self.peak, card or 0)
             self.own_peak = own if self.own_peak is None else max(self.own_peak, own or 0)
+            self.samples.append([round(time.perf_counter() - t0, 1), card,
+                                 own and round(own, 1)])  # other programs = card - own
             self._stop.wait(self.period)
 
     def stop(self):

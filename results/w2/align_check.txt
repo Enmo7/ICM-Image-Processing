@@ -1,0 +1,12 @@
+Alignment: mean PSNR (dB) of decoded plain CQ 26 vs the reference frame n
+  video            frames    n - 1   same n    n + 1  verdict
+  pub_bkk11            62    32.86    37.81    29.52  aligned
+  pub_bkk19           104    29.52    37.22    30.66  aligned
+  pub_dvo_market      139    27.52    36.94    28.48  aligned
+  pub_dvo_barber      167    27.66    37.51    33.53  aligned
+  pub_dvo_fbangoy     118    26.61    37.47    26.94  aligned
+  pub_hermanus         98    30.01    38.03    31.94  aligned
+  pub_reus             97    36.95    38.42    37.76  aligned
+  hik_sos2            179    24.60    38.13    24.64  aligned
+  hik_sos1            179    25.49    37.85    26.22  aligned
+  hik_exit            177    24.29    39.17    24.40  aligned

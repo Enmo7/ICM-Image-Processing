@@ -1,0 +1,17 @@
+Determinism: two separate runs on pub_bkk11 (fresh yolo26s each)
+  boxes_yolo26s.json     identical  (422ba0f67823f855812d467f228202c7)
+  roi_cq38.hevc          identical  (3ecf55f131f33913cf2e93d4dad13ddf)
+  idle_cq38.hevc         identical  (3ecf55f131f33913cf2e93d4dad13ddf)
+  plain_cq38.hevc        identical  (d60003e62157cb0c5d7c67fb86ed0c3c)
+Plain arm: Python pipe vs one ffmpeg process, CQ 38, whole clip
+  pub_bkk11        identical  (10025183 vs 10025183 bytes)
+  pub_bkk19        identical  (16794829 vs 16794829 bytes)
+  pub_dvo_market   identical  (25387398 vs 25387398 bytes)
+  pub_dvo_barber   identical  (31350500 vs 31350500 bytes)
+  pub_dvo_fbangoy  DIFFERENT  (25899694 vs 25899682 bytes); decoded pictures identical; plain grid re-coded through the pipe
+  pub_hermanus     identical  (14628926 vs 14628926 bytes)
+  pub_reus         identical  (1708623 vs 1708623 bytes)
+  hik_sos2         DIFFERENT  (64256747 vs 64256855 bytes); decoded pictures identical; plain grid re-coded through the pipe
+  hik_sos1         DIFFERENT  (55584882 vs 55584990 bytes); decoded pictures identical; plain grid re-coded through the pipe
+  hik_exit         DIFFERENT  (52089784 vs 52089892 bytes); decoded pictures identical; plain grid re-coded through the pipe
+ALL CHECKS PASSED

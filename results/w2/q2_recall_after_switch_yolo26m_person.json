@@ -1,0 +1,85 @@
+{
+ "tag": "yolo26m_person",
+ "frames_in_windows": {
+  "pub_bkk11": 0,
+  "pub_bkk19": 0,
+  "pub_dvo_market": 0,
+  "pub_dvo_barber": 0,
+  "pub_dvo_fbangoy": 0,
+  "pub_hermanus": 0,
+  "pub_reus": 14,
+  "hik_sos2": 0,
+  "hik_sos1": 0,
+  "hik_exit": 0
+ },
+ "labels_in_windows": 22,
+ "cq": {
+  "cq26": {
+   "w2_roi": {
+    "kept": 12,
+    "total": 22,
+    "recall": 0.5454545454545454
+   },
+   "w2_roi_idle": {
+    "kept": 12,
+    "total": 22,
+    "recall": 0.5454545454545454
+   },
+   "drop_points": 0.0
+  },
+  "cq30": {
+   "w2_roi": {
+    "kept": 12,
+    "total": 22,
+    "recall": 0.5454545454545454
+   },
+   "w2_roi_idle": {
+    "kept": 12,
+    "total": 22,
+    "recall": 0.5454545454545454
+   },
+   "drop_points": 0.0
+  },
+  "cq34": {
+   "w2_roi": {
+    "kept": 10,
+    "total": 22,
+    "recall": 0.45454545454545453
+   },
+   "w2_roi_idle": {
+    "kept": 7,
+    "total": 22,
+    "recall": 0.3181818181818182
+   },
+   "drop_points": 13.636363636363635
+  },
+  "cq38": {
+   "w2_roi": {
+    "kept": 4,
+    "total": 22,
+    "recall": 0.18181818181818182
+   },
+   "w2_roi_idle": {
+    "kept": 3,
+    "total": 22,
+    "recall": 0.13636363636363635
+   },
+   "drop_points": 4.545454545454547
+  },
+  "cq42": {
+   "w2_roi": {
+    "kept": 2,
+    "total": 22,
+    "recall": 0.09090909090909091
+   },
+   "w2_roi_idle": {
+    "kept": 1,
+    "total": 22,
+    "recall": 0.045454545454545456
+   },
+   "drop_points": 4.545454545454546
+  }
+ },
+ "max_drop_points": 13.636363636363635,
+ "pooled_drop_points": 4.545454545454546
+}

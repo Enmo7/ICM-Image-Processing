@@ -1,0 +1,202 @@
+Per-video rates (whole clip, HEVC payload) and persons AP_all on that video's sampled frames.
+Report only: the decisions use the pooled numbers (q1_decision.txt, q2_decision.txt). Source: results/w2/rates.json, dets_*.json; scripts/w2/report.py
+
+pub_bkk11: 1881 frames at 30.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/126 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         4621.7                 0.958                 0.973
+  w2_plain/cq30         3049.7                 0.937                 0.958
+  w2_plain/cq34         2000.6                 0.903                 0.918
+  w2_plain/cq38         1279.1                 0.864                 0.881
+  w2_plain/cq42          778.2                 0.783                 0.800
+  w2_plain/cq46          458.4                 0.622                 0.666
+  w2_plain/cq50          263.8                 0.410                 0.457
+  w2_roi/cq26           2773.2                 0.593                 0.674
+  w2_roi/cq30           1823.5                 0.577                 0.662
+  w2_roi/cq34           1202.1                 0.562                 0.643
+  w2_roi/cq38            795.7                 0.542                 0.613
+  w2_roi/cq42            512.7                 0.507                 0.583
+  w2_roi_idle/cq26      2773.2                 0.593                 0.674
+  w2_roi_idle/cq30      1823.5                 0.577                 0.662
+  w2_roi_idle/cq34      1202.1                 0.562                 0.643
+  w2_roi_idle/cq38       795.7                 0.542                 0.613
+  w2_roi_idle/cq42       512.7                 0.507                 0.583
+
+pub_bkk19: 3134 frames at 30.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 1/209 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         4978.0                 0.939                 0.956
+  w2_plain/cq30         3234.3                 0.900                 0.922
+  w2_plain/cq34         2042.0                 0.833                 0.861
+  w2_plain/cq38         1286.1                 0.757                 0.781
+  w2_plain/cq42          786.5                 0.661                 0.676
+  w2_plain/cq46          458.2                 0.481                 0.487
+  w2_plain/cq50          250.6                 0.218                 0.258
+  w2_roi/cq26           1870.7                 0.321                 0.303
+  w2_roi/cq30           1201.2                 0.306                 0.286
+  w2_roi/cq34            758.8                 0.284                 0.262
+  w2_roi/cq38            488.2                 0.262                 0.242
+  w2_roi/cq42            315.4                 0.235                 0.215
+  w2_roi_idle/cq26      1870.7                 0.321                 0.303
+  w2_roi_idle/cq30      1201.2                 0.306                 0.286
+  w2_roi_idle/cq34       758.8                 0.284                 0.262
+  w2_roi_idle/cq38       488.2                 0.262                 0.242
+  w2_roi_idle/cq42       315.4                 0.235                 0.215
+
+pub_dvo_market: 4179 frames at 30.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/279 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         5974.3                 0.974                 0.980
+  w2_plain/cq30         3994.8                 0.953                 0.962
+  w2_plain/cq34         2443.6                 0.927                 0.932
+  w2_plain/cq38         1458.0                 0.888                 0.894
+  w2_plain/cq42          848.3                 0.838                 0.837
+  w2_plain/cq46          490.5                 0.756                 0.752
+  w2_plain/cq50          281.1                 0.596                 0.578
+  w2_roi/cq26           3826.6                 0.846                 0.824
+  w2_roi/cq30           2573.2                 0.832                 0.814
+  w2_roi/cq34           1713.6                 0.807                 0.791
+  w2_roi/cq38           1099.5                 0.781                 0.766
+  w2_roi/cq42            672.0                 0.739                 0.723
+  w2_roi_idle/cq26      3826.6                 0.846                 0.824
+  w2_roi_idle/cq30      2573.2                 0.832                 0.814
+  w2_roi_idle/cq34      1713.6                 0.807                 0.791
+  w2_roi_idle/cq38      1099.5                 0.781                 0.766
+  w2_roi_idle/cq42       672.0                 0.739                 0.723
+
+pub_dvo_barber: 5015 frames at 30.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/335 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         5861.3                 0.972                 0.974
+  w2_plain/cq30         3835.7                 0.952                 0.954
+  w2_plain/cq34         2432.5                 0.927                 0.929
+  w2_plain/cq38         1500.3                 0.885                 0.895
+  w2_plain/cq42          890.2                 0.839                 0.839
+  w2_plain/cq46          521.7                 0.747                 0.727
+  w2_plain/cq50          303.9                 0.570                 0.537
+  w2_roi/cq26           3972.5                 0.848                 0.810
+  w2_roi/cq30           2637.3                 0.830                 0.796
+  w2_roi/cq34           1749.6                 0.809                 0.769
+  w2_roi/cq38           1120.8                 0.776                 0.741
+  w2_roi/cq42            692.2                 0.739                 0.705
+  w2_roi_idle/cq26      3972.5                 0.848                 0.810
+  w2_roi_idle/cq30      2637.3                 0.830                 0.796
+  w2_roi_idle/cq34      1749.6                 0.809                 0.769
+  w2_roi_idle/cq38      1120.8                 0.776                 0.741
+  w2_roi_idle/cq42       692.2                 0.739                 0.705
+
+pub_dvo_fbangoy: 3547 frames at 29.97 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/237 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         7025.5                 0.974                 0.978
+  w2_plain/cq30         4571.4                 0.956                 0.962
+  w2_plain/cq34         2960.0                 0.930                 0.930
+  w2_plain/cq38         1750.7                 0.890                 0.897
+  w2_plain/cq42         1030.7                 0.835                 0.835
+  w2_plain/cq46          600.4                 0.735                 0.742
+  w2_plain/cq50          344.5                 0.586                 0.596
+  w2_roi/cq26           4624.2                 0.822                 0.778
+  w2_roi/cq30           3029.0                 0.806                 0.765
+  w2_roi/cq34           2004.8                 0.782                 0.743
+  w2_roi/cq38           1289.5                 0.750                 0.714
+  w2_roi/cq42            805.3                 0.700                 0.672
+  w2_roi_idle/cq26      4624.2                 0.822                 0.778
+  w2_roi_idle/cq30      3029.0                 0.806                 0.765
+  w2_roi_idle/cq34      2004.8                 0.782                 0.743
+  w2_roi_idle/cq38      1289.5                 0.750                 0.714
+  w2_roi_idle/cq42       805.3                 0.700                 0.672
+
+pub_hermanus: 2165 frames at 22.25 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/197 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         5027.1                 0.926                 0.946
+  w2_plain/cq30         3409.6                 0.882                 0.907
+  w2_plain/cq34         2120.9                 0.826                 0.866
+  w2_plain/cq38         1202.7                 0.745                 0.808
+  w2_plain/cq42          658.1                 0.654                 0.710
+  w2_plain/cq46          326.9                 0.461                 0.514
+  w2_plain/cq50          147.9                 0.234                 0.200
+  w2_roi/cq26           1128.7                 0.537                 0.472
+  w2_roi/cq30            718.8                 0.519                 0.457
+  w2_roi/cq34            449.8                 0.497                 0.439
+  w2_roi/cq38            278.7                 0.451                 0.421
+  w2_roi/cq42            168.0                 0.404                 0.373
+  w2_roi_idle/cq26      1128.7                 0.537                 0.472
+  w2_roi_idle/cq30       718.8                 0.519                 0.457
+  w2_roi_idle/cq34       449.8                 0.497                 0.439
+  w2_roi_idle/cq38       278.7                 0.451                 0.421
+  w2_roi_idle/cq42       168.0                 0.404                 0.373
+
+pub_reus: 2926 frames at 30.0 fps, idle fraction 0.354 (7 idle->active), yolo26s saw nobody on 111/196 detection frames
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26          775.8                 0.843                 0.871
+  w2_plain/cq30          395.5                 0.766                 0.795
+  w2_plain/cq34          225.4                 0.660                 0.715
+  w2_plain/cq38          140.1                 0.385                 0.485
+  w2_plain/cq42          102.3                 0.283                 0.364
+  w2_plain/cq46           63.9                 0.081                 0.149
+  w2_plain/cq50           43.2                 0.017                 0.031
+  w2_roi/cq26            181.1                 0.384                 0.416
+  w2_roi/cq30             98.2                 0.313                 0.377
+  w2_roi/cq34             59.8                 0.118                 0.275
+  w2_roi/cq38             40.7                 0.065                 0.101
+  w2_roi/cq42             29.8                 0.026                 0.030
+  w2_roi_idle/cq26       179.1                 0.358                 0.420
+  w2_roi_idle/cq30       100.0                 0.314                 0.382
+  w2_roi_idle/cq34        61.6                 0.145                 0.247
+  w2_roi_idle/cq38        42.0                 0.106                 0.100
+  w2_roi_idle/cq42        31.0                 0.079                 0.028
+
+hik_sos2: 4500 frames at 25.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/375 detection frames, camera's own HEVC 3146.3 kbit/s (4500 frames)
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26        10473.9                 0.988                 0.994
+  w2_plain/cq30         6403.8                 0.986                 0.991
+  w2_plain/cq34         4230.1                 0.982                 0.988
+  w2_plain/cq38         2855.9                 0.973                 0.981
+  w2_plain/cq42         1751.1                 0.955                 0.961
+  w2_plain/cq46         1068.0                 0.927                 0.933
+  w2_plain/cq50          635.8                 0.860                 0.868
+  w2_roi/cq26           9700.9                 0.976                 0.977
+  w2_roi/cq30           6148.3                 0.974                 0.975
+  w2_roi/cq34           4040.9                 0.970                 0.971
+  w2_roi/cq38           2667.8                 0.958                 0.962
+  w2_roi/cq42           1673.6                 0.942                 0.947
+  w2_roi_idle/cq26      9700.9                 0.976                 0.977
+  w2_roi_idle/cq30      6148.3                 0.974                 0.975
+  w2_roi_idle/cq34      4040.9                 0.970                 0.971
+  w2_roi_idle/cq38      2667.8                 0.958                 0.962
+  w2_roi_idle/cq42      1673.6                 0.942                 0.947
+
+hik_sos1: 4500 frames at 25.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/375 detection frames, camera's own HEVC 3145.7 kbit/s (4500 frames)
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         8956.6                 0.991                 0.992
+  w2_plain/cq30         5669.4                 0.986                 0.988
+  w2_plain/cq34         3793.0                 0.979                 0.982
+  w2_plain/cq38         2470.4                 0.968                 0.969
+  w2_plain/cq42         1488.0                 0.942                 0.942
+  w2_plain/cq46          894.9                 0.911                 0.905
+  w2_plain/cq50          531.9                 0.835                 0.837
+  w2_roi/cq26           7306.9                 0.946                 0.939
+  w2_roi/cq30           4632.1                 0.943                 0.938
+  w2_roi/cq34           3108.4                 0.935                 0.932
+  w2_roi/cq38           2130.9                 0.925                 0.916
+  w2_roi/cq42           1361.0                 0.903                 0.896
+  w2_roi_idle/cq26      7306.9                 0.946                 0.939
+  w2_roi_idle/cq30      4632.1                 0.943                 0.938
+  w2_roi_idle/cq34      3108.4                 0.935                 0.932
+  w2_roi_idle/cq38      2130.9                 0.925                 0.916
+  w2_roi_idle/cq42      1361.0                 0.903                 0.896
+
+hik_exit: 4443 frames at 25.0 fps, idle fraction 0.000 (0 idle->active), yolo26s saw nobody on 0/371 detection frames, camera's own HEVC 3146.2 kbit/s (4443 frames)
+  arm/setting           kbit/s yolo11m_person AP_all yolo26m_person AP_all
+  w2_plain/cq26         8261.7                 0.989                 0.990
+  w2_plain/cq30         5289.9                 0.984                 0.983
+  w2_plain/cq34         3481.6                 0.972                 0.973
+  w2_plain/cq38         2344.8                 0.952                 0.955
+  w2_plain/cq42         1515.1                 0.928                 0.924
+  w2_plain/cq46          954.3                 0.875                 0.871
+  w2_plain/cq50          589.9                 0.789                 0.764
+  w2_roi/cq26           8011.8                 0.956                 0.958
+  w2_roi/cq30           5141.7                 0.951                 0.952
+  w2_roi/cq34           3329.8                 0.942                 0.943
+  w2_roi/cq38           2175.0                 0.928                 0.925
+  w2_roi/cq42           1397.1                 0.901                 0.893
+  w2_roi_idle/cq26      8011.8                 0.956                 0.958
+  w2_roi_idle/cq30      5141.7                 0.951                 0.952
+  w2_roi_idle/cq34      3329.8                 0.942                 0.943
+  w2_roi_idle/cq38      2175.0                 0.928                 0.925
+  w2_roi_idle/cq42      1397.1                 0.901                 0.893

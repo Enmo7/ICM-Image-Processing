@@ -1,0 +1,344 @@
+realtime_e1_week2 (rules/video_w2.yaml, 7b75cd3) and week-1 realtime_e1 (rules/video_v2.yaml)
+Measured 2026-12-01/02 on the RTX 5060 8 GB, 80 logical cores, driver 610.88, SHARED with the
+user's Uniface program (python processes, ~1.6-2.6 GB of the card) and an llama-server: the
+production condition. Every number below is copied from data/camera/out/<run>/run.json and
+<run>/nvsmi.csv (git-ignored, local) by scripts/w2/e1_report.py; the run name is given each time.
+"Own VRAM" = Windows per-process GPU counter over our python + every ffmpeg child; "other
+programs" = card total - own, from the same 2-s samples. 1.5 GB read strictly = 1430.5 MiB.
+CPU = our processes' CPU time / (wall x 80 cores). A run is E1 only at 600 s; 120-s runs are
+screens that choose the K to confirm. Streams are files replayed at real speed (-re, looped),
+except the live section.
+
+REVIEW 2026-12-02 (adversarial review of real-time validity; SUPERSEDES the sections below
+where they disagree; every number from the run named, via scripts/w2/e1_report.py)
+  R1. Rule text applied verbatim. realtime_e1_week2.single_stream must pass week-1 E1, whose
+      pipeline (rules/video_v2.yaml realtime_e1) is "ingest -> GPU detect -> ROI encode ->
+      segment"; multi_stream is "one process, one shared batched detector". The first report
+      headlined the plain profile (no detector, one ffmpeg per stream) and called the rule's
+      pipeline "report only". The RULE's verdicts are those of the ROI pipeline (yolo26s, 640 px):
+        single stream, hik_sos2 first 180 s looped, 10 min        PASS  rv_single_roi_hik_sos2_600s
+        max K 1080p        = 3  (K=3 PASS rv_roi_1080_k3_600s; K=4 FAILS, 618 drops,
+                                 w2t_confirm_roi_1080_k4_600s_v2)       [was reported as 2: K=3 untested]
+        max K 2592x1520    = 2  (K=2 PASS w2t_confirm_roi_hik_k2_600s; K=3 FAILS, 15470 drops,
+                                 rv_roi_hik_k3_600s)
+        NVENC sessions: ours = K, card peak = K in each.
+      The plain profile (the default after q1/q3 DROP) is reported as extra information:
+        max K under the 1.5-GB cap = 9 at 1080p (rv2_plain_1080_k9_600s) and 8 at 2592x1520
+        (rv_plain_hik_k8_600s), both re-run with ffmpeg's drop counter (R2) -> unchanged;
+        without the cap 12 at 1080p (rv2_plain_1080_k12_600s; NVENC session limit 12) and >= 10
+        at 2592x1520 (rv2_plain_hik_k10_600s; K=12 failed its 2-min screen), also re-run ->
+        unchanged.
+  R2. "dropped = 0 by construction" in the one-ffmpeg path was wrong. Its output (segment
+      muxer) is constant-rate, so ffmpeg drops frames whose timestamps crowd and duplicates
+      frames into gaps; those counters were discarded. Now kept (edge/plainproc.py,
+      plainstats.py: dropped = ffmpeg drop_frames, dup_frames reported). With them the harness
+      itself produced drops (not pipeline load): 135 in the 2-min 1080p K=9 screen
+      (rv_plain_1080_k9_120s, ~1 s of frames at every lap of each staggered copy's rotated
+      concat list) and 7 in a 10-min K=9 run after fixing that (rv_plain_1080_k9_600s, pub_bkk11
+      looping its .mp4 with an audio track). Fixes: loopinput.py remuxes the rotated list once
+      and loops the file; clipcut.py loops a video-only copy of every looped file. Scratch
+      checks: rotated copy 0 drops across the lap (pub_bkk11, 75 s), video-only copy 0 drops over
+      3 wraps (200 s) vs 2 for the .mp4. The 10-min plain confirmations of the first report did
+      not record drops; their reruns with the counters and both fixes are the ones that count.
+      Reruns (10 min) and screens:
+rv_single_roi_hik_sos2_600s: ROI yolo26s.pt imgsz 640, CPU decode, CQ 30, K=1, 600.3 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+  drops total 0; p95 close->written max 0.1411 s; input lag max 0.57 s; in fps min 24.98; unsmoothed 15; output kbit/s per stream 6072
+  CPU 1.71 % of 80 cores; own VRAM peak 523.9 MiB (torch 192); card 2550.0 -> 3077.0 MiB; other programs 2070-2553 MiB; NVENC own 1, card peak 1
+  detector batch ms p50/p95 44.7214/54.2883 (n=1200, mean size 1.00, overruns 0)
+  nvidia-smi: card MiB mean 2821 max 3077, GPU % mean 14 max 25, NVENC % mean 15 max 23, NVDEC % mean 9 max 15, sessions mean 1 max 1 (n=123 x 5 s)
+rv_roi_1080_k3_600s: ROI yolo26s.pt imgsz 640, CPU decode, CQ 30, K=3, 600.3 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+  drops total 0; p95 close->written max 0.1261 s; input lag max 0.35 s; in fps min 29.98; unsmoothed 62; output kbit/s per stream 1852 1219 2651
+  CPU 3.73 % of 80 cores; own VRAM peak 887.4 MiB (torch 294); card 2550.0 -> 3440.0 MiB; other programs 2069-2553 MiB; NVENC own 3, card peak 3
+  detector batch ms p50/p95 105.9712/162.2065 (n=1200, mean size 3.00, overruns 0)
+  nvidia-smi: card MiB mean 3179 max 3440, GPU % mean 21 max 31, NVENC % mean 19 max 33, NVDEC % mean 7 max 10, sessions mean 3 max 3 (n=122 x 5 s)
+rv_roi_hik_k3_600s: ROI yolo26s.pt imgsz 640, CPU decode, CQ 30, K=3, 600.9 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=False, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=False
+  drops total 15470; p95 close->written max 0.2819 s; input lag max 0.59 s; in fps min 24.98; unsmoothed 430; output kbit/s per stream 5791 7335 6037
+  CPU 10.24 % of 80 cores; own VRAM peak 1032.6 MiB (torch 348); card 2550.0 -> 3589.0 MiB; other programs 2068-2556 MiB; NVENC own 3, card peak 3
+  detector batch ms p50/p95 1147.6801/1302.2868 (n=521, mean size 3.00, overruns 1011)
+  nvidia-smi: card MiB mean 3322 max 3585, GPU % mean 25 max 37, NVENC % mean 20 max 48, NVDEC % mean 6 max 10, sessions mean 3 max 3 (n=122 x 5 s)
+rv2_plain_1080_k9_600s: plain (no detector), CPU decode, CQ 30, K=9, 601.1 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+  drops total 0 (ffmpeg dups 2); p95 close->written max 0.6995 s; input lag max 0.13 s; in fps min 22.22; unsmoothed 0; output kbit/s per stream 3093 3353 4057 3970 4611 3453 3090 3347 4072
+  CPU 4.53 % of 80 cores; own VRAM peak 1313.7 MiB (torch 0); card 2075.0 -> 3863.0 MiB; other programs 1494-2549 MiB; NVENC own 9, card peak 9
+  nvidia-smi: card MiB mean 3599 max 3863, GPU % mean 21 max 33, NVENC % mean 61 max 81, NVDEC % mean 7 max 12, sessions mean 9 max 9 (n=122 x 5 s)
+rv_plain_hik_k8_600s: plain (no detector), CPU decode, CQ 30, K=8, 601.5 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+  drops total 0 (ffmpeg dups 0); p95 close->written max 0.6074 s; input lag max 0.26 s; in fps min 24.99; unsmoothed 0; output kbit/s per stream 5774 6462 5292 5751 6446 5304 5684 6447
+  CPU 7.35 % of 80 cores; own VRAM peak 1410.8 MiB (torch 0); card 2071.0 -> 3962.0 MiB; other programs 2066-2551 MiB; NVENC own 8, card peak 8
+  nvidia-smi: card MiB mean 3683 max 3965, GPU % mean 26 max 39, NVENC % mean 74 max 92, NVDEC % mean 6 max 12, sessions mean 8 max 8 (n=122 x 5 s)
+rv_live_plain_k3_600s: plain (no detector), CPU decode, CQ 30, K=3, 600.6 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+  drops total 0 (ffmpeg dups 8961); p95 close->written max 0.2267 s; input lag max 0.07 s; in fps min 24.89; unsmoothed 0; output kbit/s per stream 41 56 46
+  CPU 0.29 % of 80 cores; own VRAM peak 328.8 MiB (torch 0); card 2554.0 -> 2890.0 MiB; other programs 2074-2561 MiB; NVENC own 3, card peak 3
+  nvidia-smi: card MiB mean 2641 max 2886, GPU % mean 8 max 60, NVENC % mean 2 max 6, NVDEC % mean 8 max 15, sessions mean 3 max 3 (n=122 x 5 s)
+  screens / superseded (the two K=9 FAILS are the harness drops of R2, not load):
+  K=9   FAILS     vram_ok=True  drops 135   p95 0.64 s, lag max 0.10 s, CPU 4.5 %, own VRAM 1314 MiB, NVENC card peak 9  (rv_plain_1080_k9_120s)
+  K=8   real time vram_ok=True  drops 0     p95 0.11 s, lag max 0.00 s, CPU 8.1 %, own VRAM 1411 MiB, NVENC card peak 8  (rv_plain_hik_k8_120s)
+  K=9   FAILS     vram_ok=True  drops 7     p95 0.74 s, lag max 0.55 s, CPU 4.3 %, own VRAM 1314 MiB, NVENC card peak 9  (rv_plain_1080_k9_600s)
+  K=1   real time vram_ok=True  drops 0     p95 0.14 s, lag max 0.00 s, CPU 2.0 %, own VRAM 604 MiB, NVENC card peak 1  (rv_roi1280_hik_k1_120s)
+  K=2   real time vram_ok=True  drops 0     p95 0.15 s, lag max -0.00 s, CPU 4.3 %, own VRAM 998 MiB, NVENC card peak 2  (rv_roi1280_hik_k2_120s)
+rv2_plain_1080_k12_600s: plain (no detector), CPU decode, CQ 30, K=12, 601.4 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=False, vram_ok_gib_reading=False, valid=True, pass=False
+  drops total 0 (ffmpeg dups 2); p95 close->written max 0.6852 s; input lag max 0.22 s; in fps min 22.22; unsmoothed 0; output kbit/s per stream 3093 3353 4058 3970 4610 3453 3090 3341 4071 3970 4606 3451
+  CPU 6.21 % of 80 cores; own VRAM peak 1751.6 MiB (torch 0); card 2075.0 -> 4300.0 MiB; other programs 1724-2571 MiB; NVENC own 12, card peak 12
+  nvidia-smi: card MiB mean 4024 max 4300, GPU % mean 25 max 41, NVENC % mean 71 max 95, NVDEC % mean 6 max 13, sessions mean 12 max 12 (n=122 x 5 s)
+rv2_plain_hik_k10_600s: plain (no detector), CPU decode, CQ 30, K=10, 601.7 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=False, vram_ok_gib_reading=False, valid=True, pass=False
+  drops total 0 (ffmpeg dups 0); p95 close->written max 0.541 s; input lag max 0.27 s; in fps min 24.99; unsmoothed 0; output kbit/s per stream 5774 6462 5292 5751 6447 5304 5685 6445 5282 5779
+  CPU 11.48 % of 80 cores; own VRAM peak 1763.5 MiB (torch 0); card 2071.0 -> 4312.0 MiB; other programs 2066-2548 MiB; NVENC own 10, card peak 10
+  nvidia-smi: card MiB mean 4028 max 4312, GPU % mean 33 max 47, NVENC % mean 83 max 99, NVDEC % mean 6 max 14, sessions mean 10 max 10 (n=122 x 5 s)
+  R3. Live: the NVR sub-streams probe as 25 fps but SEND 20.0 fps (stream copy, 30 s: 599-600
+      packets per channel, pts steps 40 ms and every ~4th 80 ms; scratch). The constant-rate
+      encode pads them to 25 fps with duplicates: dup_frames 2992 / 2978 / 2991 of 14974 / 14908 /
+      14972 frames (rv_live_plain_k3_600s), i.e. 20 %. The "in fps 24.89-25.00" of the live runs
+      is the padded output rate; the real input rate is 19.92-20.00 fps (frames - dups over the
+      span). E1 still passes on the rerun with counters: 0 ffmpeg drops, p95 0.23 s, lag <= 0.07 s.
+      Reconnect (rerun): our cam402 ffmpeg killed at unix 1796178887.857 -> loss recorded at
+      .091 (0.23 s), 1 attempt after 1.0 s, frames back at 1796178890.678 (2.82 s after the kill).
+      Not changed: the encoder still pads live input to the probed 25 fps (wasted dup frames; a
+      passthrough encode needs the SourceClock to use the measured rate) -> open item.
+  R4. Bytes, live vs native: the first table compared OUR CONTAINER rate (Matroska) with the
+      camera's ELEMENTARY payload. Payload (framecrc packet sizes of the stream-copied segment
+      chain) of w2t_live_plain_k3_600s_v2: cam102 36.6, cam402 50.9, cam502 41.1 kbit/s (container
+      41.1 / 55.4 / 45.6; ~4.5 kbit/s = 11-12 % Matroska overhead at these rates). Against the
+      native 88.2 / 29.8 / 25.3 kbit/s (00:01): ours/native = 0.41 / 1.71 / 1.62 (was read as
+      0.47 / 1.86 / 1.80). Direction unchanged. Hikvision: the source cuts' payload is 3146.1 /
+      3146.7 kbit/s (hik_sos1 / hik_sos2, 180 s) and 3146.7 for hik_exit (177.7 s), our plain CQ 30
+      payload 5769.8 / 6457.1 / 5287.7 kbit/s (w2t_confirm_plain_hik_k8_600s_v2, first copy each):
+      plain CQ 30 is 1.68-2.05x the camera's own stream. Report only (q1 sets the operating CQ).
+  R5. Report only, for the "higher-resolution detector" question (NOT an E1 verdict: 2-min
+      screens, and the 1280-px arms were dropped in q3): the rule's pipeline with yolo26s at
+      imgsz 1280 on 2592x1520 kept real time at K=1 (batch p50 49.7 ms, own VRAM 604 MiB,
+      rv_roi1280_hik_k1_120s) and K=2 (batch p50 102.0 ms, 998 MiB, rv_roi1280_hik_k2_120s).
+  R6. Checked and unchanged: every number of the first report's 10-min blocks is reproduced
+      by e1_report.py from its run.json; no camera credential, host, Hikvision file name or
+      frame in tracked files (scan of every changed/untracked file outside data/); every code
+      file <= 100 lines; full test suite passes.
+  Caveats of the review runs: each verdict is one run (no repeats); runs were sequential, but
+  rv_plain_hik_k10_600s's first attempt was overlapped by a 2-stream scratch test and was
+  deleted, not used. The 2-s VRAM sampling can miss short peaks.
+
+PROFILES TIMED
+  plain  = the default profile after week 2 (q1 DROP ROI, q3 DROP): hevc_nvenc CQ 30, 10-s GOP,
+           2-s Matroska segments, no detector, no smoothing. Since 2026-12-02 one ffmpeg per
+           stream (edge/plainproc.py); "relay" = the same encode with raw frames through Python
+           (edge/streams.py), the path of the first screens.
+  roi    = the rule's literal pipeline (one process, one shared batched detector: yolo26s,
+           imgsz 640, every 0.5 s; GPU smoothing; relay). [R1: this is the pipeline the rule's
+           verdicts are about; ROI was dropped in q1 and q3 as a profile, see R1/R5.]
+  Decode: CPU by default (edge.multi_cli); NVDEC runs are marked.
+
+VERDICTS (10-min runs) [first report, plain profile; superseded by R1 / R2]
+  single stream, hik_sos2 first 180 s looped, plain       PASS   w2t_single_plain_hik_sos2_600s_v3
+  max K 1080p (6 public clips mixed), plain, VRAM cap     K = 9  PASS   w2t_confirm_plain_1080_k9_600s
+  max K 2592x1520 (3 Hikvision clips), plain, VRAM cap    K = 8  PASS   w2t_confirm_plain_hik_k8_600s_v2
+  without the 1.5-GB cap (extra information):
+    1080p  K = 12 real time, VRAM 1751.6 MiB > cap; K = 14: 2 of 14 encoders refused (limit 12)
+                                                          w2t_uncapped_plain_1080_k12_600s_v2
+    2592x1520  K = 10 real time, VRAM 1763.5 MiB > cap; K = 12 fails in the screen (NVENC 100 %)
+                                                          w2t_uncapped_plain_hik_k10_600s
+  roi profile (report only): 2592x1520 K = 2 PASS (w2t_confirm_roi_hik_k2_600s); 1080p K = 4
+    FAILS in 10 min (618 drops, w2t_confirm_roi_1080_k4_600s_v2); 1080p K = 2 PASS (w2t_confirm_roi_1080_k2_600s)
+  live NVR sub-streams (HEVC 640x360/480, 25 fps), plain, K = 3 for 10 min with one reconnect:
+    PASS (w2t_live_plain_k3_600s_v2)
+  NVENC sessions: ours = K; the card allowed 12 (13th/14th: "OpenEncodeSessionEx failed:
+    incompatible client key"); no other program held an NVENC session in the passing runs.
+
+SINGLE STREAM (week-1 E1: 0 dropped, p95 close->written <= 2.0 s, CPU <= 60 %, VRAM <= 1 GB)
+  w2t_single_plain_hik_sos2_600s_v3: plain (no detector), CPU decode, CQ 30, K=1, 600.6 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+    drops total 0; p95 close->written max 0.6138 s; input lag max 0.00 s; in fps min 25.00; unsmoothed 0; output kbit/s per stream 6368
+    CPU 0.69 % of 80 cores; own VRAM peak 176.3 MiB (torch 0); card 2543.0 -> 2718.0 MiB; other programs 2059-2542 MiB; NVENC own 1, card peak 1
+    nvidia-smi: card MiB mean 2473 max 2718, GPU % mean 9 max 55, NVENC % mean 16 max 30, NVDEC % mean 8 max 15, sessions mean 1 max 1 (n=121 x 5 s)
+  superseded: w2t_single_plain_hik_sos2_600s (INVALID, fix 3) and _v2 (passed, but beside our own
+  8-stream run, see caveats):
+    K=1   FAILS     vram_ok=True  drops 0     p95 0.10 s, lag max 420.44 s, CPU 1.8 %, own VRAM 176 MiB, NVENC card peak 1  (w2t_single_plain_hik_sos2_600s)
+    K=1   real time vram_ok=True  drops 0     p95 0.62 s, lag max 0.08 s, CPU 0.9 %, own VRAM 176 MiB, NVENC card peak 9  (w2t_single_plain_hik_sos2_600s_v2)
+
+MULTI-STREAM CONFIRMATIONS (600 s)
+  w2t_confirm_plain_1080_k9_600s: plain (no detector), CPU decode, CQ 30, K=9, 601.3 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+    drops total 0; p95 close->written max 0.6932 s; input lag max 0.13 s; in fps min 22.25; unsmoothed 0; output kbit/s per stream 3091 3355 4043 3964 4616 3463 3086 3353 4063
+    CPU 4.47 % of 80 cores; own VRAM peak 1313.7 MiB (torch 0); card 2445.0 -> 3758.0 MiB; other programs 1961-2444 MiB; NVENC own 9, card peak 9
+    nvidia-smi: card MiB mean 3483 max 3758, GPU % mean 20 max 40, NVENC % mean 62 max 83, NVDEC % mean 7 max 10, sessions mean 9 max 9 (n=122 x 5 s)
+  w2t_confirm_plain_hik_k8_600s_v2: plain (no detector), CPU decode, CQ 30, K=8, 601.2 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+    drops total 0; p95 close->written max 0.5757 s; input lag max 0.22 s; in fps min 24.99; unsmoothed 0; output kbit/s per stream 5774 6462 5292 5750 6446 5304 5684 6447
+    CPU 7.49 % of 80 cores; own VRAM peak 1410.8 MiB (torch 0); card 2538.0 -> 3960.0 MiB; other programs 2055-2549 MiB; NVENC own 8, card peak 8
+    nvidia-smi: card MiB mean 3680 max 3960, GPU % mean 27 max 42, NVENC % mean 73 max 100, NVDEC % mean 7 max 12, sessions mean 8 max 8 (n=122 x 5 s)
+  w2t_uncapped_plain_1080_k12_600s_v2: plain (no detector), CPU decode, CQ 30, K=12, 600.8 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=False, vram_ok_gib_reading=False, valid=True, pass=False
+    drops total 0; p95 close->written max 0.7567 s; input lag max 0.20 s; in fps min 22.24; unsmoothed 0; output kbit/s per stream 3092 3355 4043 3962 4612 3464 3086 3353 4062 3987 4611 3448
+    CPU 6.91 % of 80 cores; own VRAM peak 1751.6 MiB (torch 0); card 2550.0 -> 4300.0 MiB; other programs 1617-2548 MiB; NVENC own 12, card peak 12
+    nvidia-smi: card MiB mean 4024 max 4300, GPU % mean 26 max 50, NVENC % mean 70 max 99, NVDEC % mean 6 max 10, sessions mean 12 max 12 (n=122 x 5 s)
+  w2t_uncapped_plain_hik_k10_600s: plain (no detector), CPU decode, CQ 30, K=10, 601.3 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=False, vram_ok_gib_reading=False, valid=True, pass=False
+    drops total 0; p95 close->written max 0.5274 s; input lag max 0.28 s; in fps min 24.99; unsmoothed 0; output kbit/s per stream 5774 6462 5292 5749 6446 5303 5684 6447 5282 5780
+    CPU 11.04 % of 80 cores; own VRAM peak 1763.5 MiB (torch 0); card 2154.0 -> 4391.0 MiB; other programs 2070-2628 MiB; NVENC own 10, card peak 10
+    nvidia-smi: card MiB mean 4077 max 4396, GPU % mean 32 max 49, NVENC % mean 83 max 100, NVDEC % mean 6 max 11, sessions mean 10 max 10 (n=122 x 5 s)
+  w2t_confirm_roi_hik_k2_600s: ROI yolo26s.pt imgsz 640, CPU decode, CQ 30, K=2, 600.2 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+    drops total 0; p95 close->written max 0.1499 s; input lag max 0.57 s; in fps min 24.98; unsmoothed 40; output kbit/s per stream 4764 6097
+    CPU 3.98 % of 80 cores; own VRAM peak 946.2 MiB (torch 438); card 2533.0 -> 3571.0 MiB; other programs 2048-2625 MiB; NVENC own 2, card peak 2
+    detector batch ms p50/p95 101.7124/182.5757 (n=1200, mean size 2.00, overruns 2)
+    nvidia-smi: card MiB mean 3270 max 3571, GPU % mean 22 max 40, NVENC % mean 24 max 42, NVDEC % mean 7 max 11, sessions mean 2 max 2 (n=123 x 5 s)
+  w2t_confirm_roi_1080_k2_600s: ROI yolo26s.pt imgsz 640, CPU decode, CQ 30, K=2, 600.2 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+    drops total 0; p95 close->written max 0.1197 s; input lag max 0.36 s; in fps min 29.98; unsmoothed 34; output kbit/s per stream 1856 1219
+    CPU 1.98 % of 80 cores; own VRAM peak 849.5 MiB (torch 402); card 2554.0 -> 3406.0 MiB; other programs 2070-2556 MiB; NVENC own 2, card peak 2
+    detector batch ms p50/p95 57.0212/69.9107 (n=1200, mean size 2.00, overruns 0)
+    nvidia-smi: card MiB mean 3145 max 3406, GPU % mean 17 max 35, NVENC % mean 14 max 19, NVDEC % mean 8 max 12, sessions mean 2 max 2 (n=123 x 5 s)
+  w2t_confirm_roi_1080_k4_600s_v2: ROI yolo26s.pt imgsz 640, CPU decode, CQ 30, K=4, 600.3 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=False, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=False
+    drops total 618; p95 close->written max 0.1554 s; input lag max 0.40 s; in fps min 29.98; unsmoothed 310; output kbit/s per stream 1763 1204 2589 2739
+    CPU 7.98 % of 80 cores; own VRAM peak 1125.4 MiB (torch 386); card 2071.0 -> 3761.0 MiB; other programs 1898-2636 MiB; NVENC own 4, card peak 4
+    detector batch ms p50/p95 686.5516/861.415 (n=906, mean size 4.00, overruns 599)
+    nvidia-smi: card MiB mean 3495 max 3761, GPU % mean 30 max 44, NVENC % mean 21 max 28, NVDEC % mean 6 max 13, sessions mean 4 max 4 (n=122 x 5 s)
+  invalid or superseded (reasons in WHAT FAILED / CAVEATS):
+    K=8   FAILS     vram_ok=True  drops 0     p95 0.61 s, lag max 30.42 s, CPU 6.4 %, own VRAM 1411 MiB, NVENC card peak 8  (w2t_confirm_plain_hik_k8_600s)
+    K=12  FAILS     vram_ok=False drops 0     p95 70.77 s, lag max 99.61 s, CPU 6.4 %, own VRAM 1752 MiB, NVENC card peak 12  (w2t_uncapped_plain_1080_k12_600s)
+    K=4   FAILS     vram_ok=True  drops 234   p95 0.16 s, lag max 0.38 s, CPU 7.8 %, own VRAM 1125 MiB, NVENC card peak 4  (w2t_confirm_roi_1080_k4_600s)
+
+SCREENS (120 s; real time = valid & 0 drops & p95 <= 2 s & CPU <= 60 %; VRAM flag separate)
+  plain, one ffmpeg per stream, CPU decode, 1080p
+    K=1   real time vram_ok=True  drops 0     p95 0.48 s, lag max -0.00 s, CPU 0.3 %, own VRAM 146 MiB, NVENC card peak 1  (w2t_plainff_cpu_1080_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.49 s, lag max -0.00 s, CPU 0.7 %, own VRAM 292 MiB, NVENC card peak 2  (w2t_plainff_cpu_1080_k2_120s)
+    K=4   real time vram_ok=True  drops 0     p95 0.42 s, lag max 0.00 s, CPU 1.5 %, own VRAM 584 MiB, NVENC card peak 4  (w2t_plainff_cpu_1080_k4_120s)
+    K=6   real time vram_ok=True  drops 0     p95 0.65 s, lag max 0.00 s, CPU 2.2 %, own VRAM 876 MiB, NVENC card peak 6  (w2t_plainff_cpu_1080_k6_120s)
+    K=8   real time vram_ok=True  drops 0     p95 0.64 s, lag max 0.06 s, CPU 3.2 %, own VRAM 1168 MiB, NVENC card peak 8  (w2t_plainff_cpu_1080_k8_120s)
+    K=9   real time vram_ok=True  drops 0     p95 0.65 s, lag max 0.08 s, CPU 4.4 %, own VRAM 1314 MiB, NVENC card peak 9  (w2t_plainff_cpu_1080_k9_120s)
+    K=10  real time vram_ok=False drops 0     p95 0.62 s, lag max 0.06 s, CPU 4.9 %, own VRAM 1460 MiB, NVENC card peak 10  (w2t_plainff_cpu_1080_k10_120s)
+    K=12  real time vram_ok=False drops 0     p95 0.65 s, lag max 0.17 s, CPU 5.7 %, own VRAM 1752 MiB, NVENC card peak 12  (w2t_plainff_cpu_1080_k12_120s)
+    K=14  FAILS     vram_ok=False drops 0     p95 0.62 s, lag max 0.12 s, CPU 6.5 %, own VRAM 1752 MiB, NVENC card peak 12  (w2t_plainff_cpu_1080_k14_120s)
+  plain, one ffmpeg per stream, CPU decode, 2592x1520
+    K=1   real time vram_ok=True  drops 0     p95 0.09 s, lag max 0.00 s, CPU 0.6 %, own VRAM 176 MiB, NVENC card peak 1  (w2t_plainff_cpu_hik_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.09 s, lag max 0.00 s, CPU 1.2 %, own VRAM 353 MiB, NVENC card peak 2  (w2t_plainff_cpu_hik_k2_120s)
+    K=4   real time vram_ok=True  drops 0     p95 0.09 s, lag max -0.00 s, CPU 2.9 %, own VRAM 705 MiB, NVENC card peak 4  (w2t_plainff_cpu_hik_k4_120s)
+    K=6   real time vram_ok=True  drops 0     p95 0.10 s, lag max 0.00 s, CPU 4.7 %, own VRAM 1058 MiB, NVENC card peak 6  (w2t_plainff_cpu_hik_k6_120s)
+    K=8   real time vram_ok=True  drops 0     p95 0.10 s, lag max 0.00 s, CPU 7.6 %, own VRAM 1411 MiB, NVENC card peak 8  (w2t_plainff_cpu_hik_k8_120s)
+    K=10  real time vram_ok=False drops 0     p95 0.11 s, lag max 0.00 s, CPU 11.6 %, own VRAM 1763 MiB, NVENC card peak 10  (w2t_plainff_cpu_hik_k10_120s)
+    K=12  FAILS     vram_ok=False drops 0     p95 4.55 s, lag max 4.66 s, CPU 11.1 %, own VRAM 2116 MiB, NVENC card peak 12  (w2t_plainff_cpu_hik_k12_120s)
+  plain relay (before fix 2), CPU decode, 1080p
+    K=1   real time vram_ok=True  drops 0     p95 0.12 s, lag max 0.37 s, CPU 0.7 %, own VRAM 146 MiB, NVENC card peak 1  (w2t_plain_cpu_1080_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.12 s, lag max 0.37 s, CPU 2.1 %, own VRAM 292 MiB, NVENC card peak 2  (w2t_plain_cpu_1080_k2_120s)
+    K=4   real time vram_ok=True  drops 0     p95 0.13 s, lag max 0.37 s, CPU 4.4 %, own VRAM 584 MiB, NVENC card peak 4  (w2t_plain_cpu_1080_k4_120s)
+    K=6   real time vram_ok=True  drops 0     p95 0.18 s, lag max 0.57 s, CPU 7.9 %, own VRAM 876 MiB, NVENC card peak 6  (w2t_plain_cpu_1080_k6_120s)
+    K=8   FAILS     vram_ok=True  drops 2156  p95 1.38 s, lag max 38.35 s, CPU 10.9 %, own VRAM 1168 MiB, NVENC card peak 8  (w2t_plain_cpu_1080_k8_120s)
+  plain relay (before fix 2), CPU decode, 2592x1520
+    K=1   real time vram_ok=True  drops 0     p95 0.14 s, lag max 0.00 s, CPU 1.5 %, own VRAM 176 MiB, NVENC card peak 1  (w2t_plain_cpu_hik_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.15 s, lag max 0.01 s, CPU 3.1 %, own VRAM 353 MiB, NVENC card peak 2  (w2t_plain_cpu_hik_k2_120s)
+    K=4   real time vram_ok=True  drops 0     p95 0.18 s, lag max 0.01 s, CPU 8.6 %, own VRAM 705 MiB, NVENC card peak 4  (w2t_plain_cpu_hik_k4_120s)
+    K=6   FAILS     vram_ok=True  drops 446   p95 1.45 s, lag max 41.68 s, CPU 13.6 %, own VRAM 1058 MiB, NVENC card peak 6  (w2t_plain_cpu_hik_k6_120s)
+  plain relay, NVDEC (before fix 1), 1080p
+    K=1   real time vram_ok=True  drops 0     p95 0.12 s, lag max -0.06 s, CPU 0.8 %, own VRAM 349 MiB, NVENC card peak 1  (w2t_plain_1080_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.12 s, lag max -0.07 s, CPU 1.5 %, own VRAM 697 MiB, NVENC card peak 2  (w2t_plain_1080_k2_120s)
+    K=4   real time vram_ok=True  drops 0     p95 0.13 s, lag max -0.06 s, CPU 4.3 %, own VRAM 1394 MiB, NVENC card peak 4  (w2t_plain_1080_k4_120s)
+    K=6   FAILS     vram_ok=False drops 1026  p95 1.13 s, lag max 33.62 s, CPU 12.1 %, own VRAM 2092 MiB, NVENC card peak 6  (w2t_plain_1080_k6_120s)
+  plain relay, NVDEC (before fix 1), 2592x1520
+    K=1   real time vram_ok=True  drops 0     p95 0.14 s, lag max 0.00 s, CPU 1.3 %, own VRAM 456 MiB, NVENC card peak 1  (w2t_plain_hik_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.15 s, lag max -0.00 s, CPU 2.8 %, own VRAM 912 MiB, NVENC card peak 2  (w2t_plain_hik_k2_120s)
+    K=4   FAILS     vram_ok=False drops 0     p95 0.94 s, lag max 29.55 s, CPU 12.5 %, own VRAM 1825 MiB, NVENC card peak 4  (w2t_plain_hik_k4_120s)
+  plain relay, NVDEC, 1080p K=6, 60-s diagnosis runs
+    K=6   FAILS     vram_ok=False drops 10    p95 0.81 s, lag max 1.93 s, CPU 12.4 %, own VRAM 2092 MiB, NVENC card peak 6  (w2t_diag_k6)
+    K=6   real time vram_ok=False drops 0     p95 0.21 s, lag max 0.03 s, CPU 10.0 %, own VRAM 2092 MiB, NVENC card peak 6  (w2t_diag_k6b)
+  plain relay, CPU decode, 1080p K=6, 60-s diagnosis run
+    K=6   real time vram_ok=True  drops 0     p95 0.18 s, lag max 0.03 s, CPU 7.3 %, own VRAM 876 MiB, NVENC card peak 6  (w2t_diag_k6cpu)
+  roi (yolo26s 640, relay), CPU decode, 1080p
+    K=1   real time vram_ok=True  drops 0     p95 0.12 s, lag max 0.36 s, CPU 1.2 %, own VRAM 475 MiB, NVENC card peak 1  (w2t_roi_cpu_1080_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.12 s, lag max 0.36 s, CPU 2.5 %, own VRAM 849 MiB, NVENC card peak 2  (w2t_roi_cpu_1080_k2_120s)
+    K=4   real time vram_ok=True  drops 0     p95 0.14 s, lag max 0.37 s, CPU 6.4 %, own VRAM 1125 MiB, NVENC card peak 4  (w2t_roi_cpu_1080_k4_120s)
+    K=6   FAILS     vram_ok=False drops 8366  p95 0.50 s, lag max 0.56 s, CPU 10.8 %, own VRAM 1557 MiB, NVENC card peak 6  (w2t_roi_cpu_1080_k6_120s)
+  roi (yolo26s 640, relay), CPU decode, 2592x1520
+    K=1   real time vram_ok=True  drops 0     p95 0.15 s, lag max 0.00 s, CPU 1.9 %, own VRAM 524 MiB, NVENC card peak 1  (w2t_roi_cpu_hik_k1_120s)
+    K=2   real time vram_ok=True  drops 0     p95 0.15 s, lag max -0.01 s, CPU 3.9 %, own VRAM 946 MiB, NVENC card peak 2  (w2t_roi_cpu_hik_k2_120s)
+    K=4   FAILS     vram_ok=True  drops 4684  p95 0.42 s, lag max 0.05 s, CPU 10.2 %, own VRAM 1319 MiB, NVENC card peak 4  (w2t_roi_cpu_hik_k4_120s)
+  roi failures: the shared detector's batch went from 57 ms p50 (1080p K=2, 10 min) to 1725 ms
+  (1080p K=6) / 1403 ms (2592x1520 K=4), smoothing p95 from ~21 to 80-96 ms per frame:
+  detector, smoothing and K relays compete inside one Python process and one GPU; frames
+  then wait and the queue drops them (w2t_roi_cpu_1080_k6_120s, w2t_roi_cpu_hik_k4_120s).
+
+WHAT FAILED, WHY, AND WHAT WAS CHANGED (both runs reported)
+  1. NVDEC relay (the first default): 1080p K=6 and 2592x1520 K=4 fell behind (input lag 33.6 s /
+     29.6 s, 1026 drops at 1080p; encoder writes p95 ~100 ms) with CPU only 12 %. Raw NVENC
+     capacity was not the limit: 6 bare ffmpeg NVDEC->hevc_nvenc processes coded 428 fps of 1080p
+     (scratch test). Each stream held TWO CUDA contexts (decoder + encoder, 349 / 456 MiB per
+     stream). CPU decode: K=6 1080p 0 drops, 876 MiB (w2t_diag_k6cpu, 60 s) -> CPU decode is now
+     the multi_cli default (--nvdec to opt back in).
+  2. Python relay with CPU decode: 1080p K=8 and 2592x1520 K=6 fell behind together (every
+     encoder write p95 ~125 ms; an estimated 1.0-1.3 GB/s of raw frames in + out of one
+     Python process = frames/s x frame bytes). Bare ffmpeg
+     per stream (-re, CPU decode, hevc_nvenc, segments) kept real time at 12 x 1080p and 8 x
+     2592x1520 (scratch, 60 s each) -> the plain profile now runs one ffmpeg per stream
+     (edge/plainproc.py): max K under the cap 6 (K=7 untested) -> 9 at 1080p and 4 (K=5
+     untested) -> 8 at 2592x1520.
+  3. "First 180 s" by an ffconcat outpoint broke at the loop wrap: the first single-stream run
+     stalled after 180 s for good (4502 frames in 600 s, input lag 420.4 s,
+     w2t_single_plain_hik_sos2_600s, INVALID). Now a stream-copied cut file (edge/clipcut.py).
+  4. hik_exit (178-s .avi) looped inside one ffmpeg died at every wrap (exit code 1):
+     w2t_confirm_plain_hik_k8_600s INVALID (2 of 8 streams ended at ~178 s, lag 30.4 s). Looped
+     .avi exports are now remuxed to .mkv too; rerun _v2 PASS.
+  5. Live: the first live run's close->written read negative (-0.92 to -0.82 s), because an RTSP
+     input's first pts is ~1.08 s and the segment list is in absolute pts
+     (w2t_live_plain_k3_600s: drops/lag/CPU/VRAM valid, latency NOT). Fixed in the measurement
+     (plainproc.PlainWatcher removes the first segment's offset); rerun _v2. A first attempt
+     (setpts filter) changed the encode (30 / 22.25 fps sources re-timed to 25 fps:
+     w2t_uncapped_plain_1080_k12_600s INVALID, lag 99.6 s; _v2 is the rerun) and was reverted.
+     w2t_uncapped_plain_hik_k10_600s also ran with that filter: its sources are 25 fps, frames
+     15014 per stream as in _v2 of K=8, and the per-stream kbit/s of its first 8 streams equal
+     those of w2t_confirm_plain_hik_k8_600s_v2 within 1 kbit/s, so it was kept (not rerun).
+
+LIVE CAMERA (NVR sub-streams 102, 402, 502; main streams are refused while Uniface holds them)
+  w2t_live_plain_k3_600s_v2: plain (no detector), CPU decode, CQ 30, K=3, 600.6 s [E1-length], stop: time limit (--seconds)
+    E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+    drops total 0; p95 close->written max 0.2292 s; input lag max 0.07 s; in fps min 24.88; unsmoothed 0; output kbit/s per stream 41 55 46
+    CPU 0.27 % of 80 cores; own VRAM peak 328.8 MiB (torch 0); card 2071.0 -> 2882.0 MiB; other programs 2069-2658 MiB; NVENC own 3, card peak 3
+    nvidia-smi: card MiB mean 2628 max 2882, GPU % mean 7 max 73, NVENC % mean 2 max 9, NVDEC % mean 7 max 18, sessions mean 3 max 3 (n=122 x 5 s)
+    cam102: 640x480 @ 25.0 fps, frames 14974, in fps 24.997, lag 0.03 s, close->written p50/p95 0.1524/0.1977 s, output 41.1 kbit/s (Matroska), reconnects 0
+    cam402: 640x360 @ 25.0 fps, frames 14908, in fps 24.885, lag 0.07 s, close->written p50/p95 0.1654/0.2181 s, output 55.4 kbit/s (Matroska), reconnects 1
+    cam502: 640x360 @ 25.0 fps, frames 14975, in fps 24.995, lag 0.07 s, close->written p50/p95 0.1891/0.2292 s, output 45.6 kbit/s (Matroska), reconnects 0
+  reconnect: our cam402 ffmpeg killed at unix 1796176049.742 (scripts/w2/kill_reader.py; the NVR
+    untouched) -> loss seen 0.16 s later, 1 attempt after 1.0 s, frames back 2.67 s after the kill;
+    one gap in run.json (stream lost (code 15)); the run went on, the E1 flags above include it.
+  [R4: "ours" below is CONTAINER kbit/s, native is payload; payload comparison in R4.
+   R3: the "in fps ~25" above is the padded output rate; the channels send 20 fps.]
+  native rate (scripts/w2/cam_native_rate.py: -c copy elementary stream, 120 s, at 00:01 and
+  03:55; results/w2/live_native_rate.json and live_native_rate_after.json) vs our plain CQ 30:
+    cam102: native 88.2 kbit/s (2026-12-02 00:01), 84.8 kbit/s (2026-12-02 03:55); ours 41.1 kbit/s
+    cam402: native 29.8 kbit/s (2026-12-02 00:01), 29.3 kbit/s (2026-12-02 03:55); ours 55.4 kbit/s
+    cam502: native 25.3 kbit/s (2026-12-02 00:01), 24.9 kbit/s (2026-12-02 03:55); ours 45.6 kbit/s
+  the first live run (latency invalid, fix 5):
+    K=3   real time vram_ok=True  drops 0     p95 -0.82 s, lag max 0.06 s, CPU 0.3 %, own VRAM 329 MiB, NVENC card peak 3  (w2t_live_plain_k3_600s)
+
+OTHER PROGRAMS ON THE CARD
+  At the start of each of the 9 reported 10-min runs (verdicts above) nvidia-smi listed 11
+  python.exe compute processes (the Uniface services and others; WDDM shows no per-process
+  memory), plus llama-server.exe at 6 of the 9 starts (<run>/compute_apps_start.csv).
+  "Other programs" (card - own) stayed between 1617 and 2658 MiB over those 9 runs (ranges per
+  run above); the card's NVENC session peak equalled our K in all of them. Exception among the
+  superseded runs: w2t_single_plain_hik_sos2_600s_v2 (card peak 9 = OUR overlapping run).
+
+OUTPUT RATE vs THE CAMERA (report only; rules/video_v2.yaml claims need >= 20 % below native)
+  At CQ 30 the plain profile is LARGER than the Hikvision exports' own ~3.15 Mbit/s (rule file):
+  5292-6462 kbit/s per 2592x1520 stream (w2t_confirm_plain_hik_k8_600s_v2, container). CQ 30 is
+  edge.multi_cli's default, not a tuned operating point; the rate/accuracy trade-off is q1's.
+
+CAVEATS / NOT VERIFIED
+  - Overlaps (our own runs or tests at the same time): w2t_single_plain_hik_sos2_600s_v2 ran
+    beside a forgotten 8-stream run (card NVENC peak 9) -> superseded by _v3 (alone). The 1080p
+    K=9 confirmation shared ~3 min with a decode-only CPU test (-re, no GPU);
+    w2t_confirm_roi_1080_k4_600s (v1, 234 drops) shared 10 min with a ~3-core CPU test -> rerun
+    _v2 (alone) also fails, 618 drops. The 2-s VRAM/CPU sampling can miss short peaks.
+  - Close->written in the one-ffmpeg path is measured against the source clock (frame i due at
+    t0 + i/fps, t0 from ffmpeg's 0.1-s progress lines), which includes any lag; on looped files
+    it reads ~0.5-0.7 s (p50 0.56-0.65 s) because -re's initial burst and the loop wrap move
+    the pacing, while the relay measured 0.1-0.2 s. Stricter, not looser; still < 2.0 s.
+  - [corrected, R2] The one-ffmpeg path is NOT drop-free by construction: ffmpeg's constant-rate
+    output drops/duplicates frames; runs before the review did not record those counters.
+  - The NVENC session limit (12) is this driver's; another program's sessions would lower it.
+  - Live: 3 sub-streams only (the NVR's limit for this machine); the camera's frame-rate drift
+    enters input lag; live sidecars do not carry the reconnect gap (run.json does).
+  - Screens are one 2-min run per K; no repeat runs, so borderline K (e.g. NVDEC relay 1080p
+    K=6: one 60-s rerun passed, w2t_diag_k6b) are not characterised statistically.
