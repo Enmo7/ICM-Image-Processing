@@ -1,0 +1,15 @@
+Pilot live check, rules/pilot_v1.yaml report_only; run pilot_live (data/camera/out/pilot_live/run.json, nvsmi.csv); native rates from dev/camera_rates.json, test/camera_rates.json
+
+pilot_live: plain (no detector), CPU decode, CQ 44.0, K=4, 600.5 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=False, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=False
+  drops total 12 (ffmpeg dups 0); p95 close->written max 0.4473 s; input lag max 0.24 s; in fps min 24.99; unsmoothed 0; output kbit/s per stream 305 189 187 278
+  CPU 2.44 % of 80 cores; own VRAM peak 583.9 MiB (torch 0); card 873.0 -> 1455.0 MiB; other programs 871-871 MiB; NVENC own 4, card peak 4
+  nvidia-smi: card MiB mean 1445 max 1455, GPU % mean 9 max 21, NVENC % mean 17 max 35, NVDEC % mean 2 max 3, sessions mean 4 max 4 (n=122 x 5 s)
+
+  live output vs native (kbit/s; live = written segments incl. Matroska, native = camera elementary stream on the recordings, other minutes):
+    cam101: live 305, native 7082, live/native 0.043; frames in/out 14976/14976, dropped 3, in fps 24.99
+    cam201: live 189, native 3541, live/native 0.053; frames in/out 14975/14975, dropped 3, in fps 24.99
+    cam401: live 187, native 6062, live/native 0.031; frames in/out 14975/14975, dropped 3, in fps 24.99
+    cam501: live 278, native 3218, live/native 0.086; frames in/out 14975/14975, dropped 3, in fps 24.99
+    total: live 958, native 19903, live/native 0.048
+  reconnects: {'cam101': 0, 'cam201': 0, 'cam401': 0, 'cam501': 0}; stop: time limit (--seconds)

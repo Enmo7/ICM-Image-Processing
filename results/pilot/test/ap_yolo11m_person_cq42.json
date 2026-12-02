@@ -1,0 +1,74 @@
+{
+ "tag": "yolo11m_person",
+ "cq": 42,
+ "dets": "pilot\\test\\w2_plain\\cq42\\dets_yolo11m_person.json",
+ "n_images": 4800,
+ "n_groups": 80,
+ "draws": 2000,
+ "seed": 0,
+ "labels": {
+  "persons": 3246,
+  "tiny": 0,
+  "small": 0,
+  "medium": 13,
+  "large": 3233
+ },
+ "AP_all": 0.9577528487490018,
+ "AP_all_ci95": [
+  0.9457312603440857,
+  0.9685118459342291
+ ],
+ "AP_all_valid_draws": 2000,
+ "AP_small": NaN,
+ "AP_small_ci95": [
+  NaN,
+  NaN
+ ],
+ "AP_small_valid_draws": 0,
+ "per_camera": {
+  "cam101": {
+   "AP_all": 0.9273555283715302,
+   "AP_small": NaN,
+   "labels": {
+    "persons": 527,
+    "tiny": 0,
+    "small": 0,
+    "medium": 0,
+    "large": 527
+   }
+  },
+  "cam201": {
+   "AP_all": 0.9514418881859396,
+   "AP_small": NaN,
+   "labels": {
+    "persons": 503,
+    "tiny": 0,
+    "small": 0,
+    "medium": 10,
+    "large": 493
+   }
+  },
+  "cam401": {
+   "AP_all": 0.9736428670931688,
+   "AP_small": NaN,
+   "labels": {
+    "persons": 365,
+    "tiny": 0,
+    "small": 0,
+    "medium": 2,
+    "large": 363
+   }
+  },
+  "cam501": {
+   "AP_all": 0.9642432085878733,
+   "AP_small": NaN,
+   "labels": {
+    "persons": 1851,
+    "tiny": 0,
+    "small": 0,
+    "medium": 1,
+    "large": 1850
+   }
+  }
+ }
+}

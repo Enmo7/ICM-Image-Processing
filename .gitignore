@@ -50,3 +50,6 @@ config/*.local.*
 # week 2: per-frame detections and pseudo-labels are ~350 MB; kept local (rebuild: scripts/w2/README.md)
 results/w2/**/dets_*.json
 results/w2/labels/
+# pilot (rules/pilot_v1.yaml): per-frame detections and pseudo-labels stay local, like week 2
+results/pilot/**/dets_*.json
+results/pilot/**/labels/

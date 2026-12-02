@@ -1,0 +1,18 @@
+claim_on_test, rules/pilot_v1.yaml (7ca6697); numbers copied from the files named next to them.
+  chosen CQ 44 (choice.txt); test = segments _04 _05 (minutes 40-60), 8 videos, opened once after choice.txt; plain hevc_nvenc 10-s GOP; 1-min groups, 2000 draws, seed 0
+
+  pooled bytes ratio ours/camera   0.0240 [0.0215, 0.0268]  (test/ratio_cq44.json)
+  per-camera ratio                 cam101 0.0226  cam201 0.0242  cam401 0.0176  cam501 0.0371  (test/ratio_cq44.json)
+  persons AP_all (YOLO11m)         0.9390 [0.9206, 0.9542]  (test/ap_yolo11m_person_cq44.json)
+  persons AP_all (YOLO26m)         0.9313 [0.9043, 0.9532]  (test/ap_yolo26m_person_cq44.json)
+  persons AP_small (YOLO11m)       nan [nan, nan]  (test/ap_yolo11m_person_cq44.json)
+  labels (YOLO11m, test)           3246 persons, 0 small, 0 tiny  (test/ap_yolo11m_person_cq44.json)
+
+  claim_on_test (all must hold):
+    pooled bytes ratio ours/camera <= 0.80 with 95% upper bound < 1.0                        -> met
+    persons AP_all (YOLO11m) >= 0.95 with 95% lower bound >= 0.93                            -> NOT met
+    YOLO26m persons AP_all >= 0.93 (point estimate)                                          -> met
+    if test has >= 50 small-person labels (0): AP_small >= 0.90 (point estimate) -> not applicable -> met
+    ratio < 1.0 on every camera (point estimate)                                             -> met
+
+  RESULT: no claim

@@ -1,0 +1,109 @@
+{
+ "method": "recording remuxed -c copy -f hevc (Annex-B elementary stream), framecrc packet sizes; frames = the frames our encoder coded",
+ "videos": {
+  "cam101_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 536001658,
+   "kbit_s": 7146.688773333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam101_05": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 516161663,
+   "kbit_s": 6882.155506666667,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 227211540,
+   "kbit_s": 3029.4872,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_05": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 307399237,
+   "kbit_s": 4098.656493333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam401_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 381494123,
+   "kbit_s": 5086.5883066666665,
+   "first_is_key": true,
+   "keyframes": 1000,
+   "key_interval_frames": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam401_05": {
+   "frames": 14995,
+   "fps": 25.0,
+   "bytes": 504535431,
+   "kbit_s": 6729.382207402467,
+   "first_is_key": true,
+   "keyframes": 1000,
+   "key_interval_frames": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam501_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 279571820,
+   "kbit_s": 3727.6242666666667,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam501_05": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 258109793,
+   "kbit_s": 3441.463906666667,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  }
+ }
+}

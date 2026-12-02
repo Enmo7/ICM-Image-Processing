@@ -180,3 +180,46 @@ Results: `results/w2/realtime_e1.txt` (the run names in it point to `data/camera
 - `decide.py` and `plot.py` read the curves printouts (`q*_curves_*.txt`) while
   `evaluate_curves.py` is still bootstrapping the report-only bins; once its
   `summary_*.json` exists they read that instead (same numbers, unrounded).
+
+## Pilot v1: plain NVENC vs the camera's own stream (`rules/pilot_v1.yaml`, 7ca6697)
+
+Data: the 4 NVR main streams (cam101/201/401/501, HEVC 1920x1080 25 fps) recorded
+2026-12-02 by stream copy, `data/camera/pilot/main<ch>_<seg>.mkv`, 10-min segments.
+dev = `_00 _01` (minutes 0-20), test = `_04 _05` (minutes 40-60). `W2_SET=pilot` with
+`PILOT_SPLIT=dev|test` switches `sources.py` to `data/pilot/<split>/` and
+`results/pilot/<split>/`; one "video" = one segment (alias `cam101_04`: a 20-min 1080p
+video would hold ~7.5 GB of sampled frames in RAM while judging), bootstrap groups 1 min
+(`GROUP_S`), arm `w2_plain` only, grid CQ 30-44 or `PILOT_CQS`. Statistics: cluster
+bootstrap over 1-min groups within a camera, 2000 draws, seed 0.
+
+```
+W2_SET=pilot PILOT_SPLIT=dev .venv/Scripts/python scripts/w2/pilot_encode.py   # 1. CQ grid
+bash scripts/w2/pilot_eval.sh dev                                              # 2. labels .. AP
+.venv/Scripts/python scripts/w2/pilot_decide.py choose      # 3. results/pilot/choice.txt
+# only now the test segments:
+W2_SET=pilot PILOT_SPLIT=test PILOT_CQS=<c-2>,<c>,<c+2> .venv/Scripts/python scripts/w2/pilot_encode.py
+PILOT_CQS=<c-2>,<c>,<c+2> bash scripts/w2/pilot_eval.sh test
+.venv/Scripts/python scripts/w2/pilot_decide.py claim       # 4. results/pilot/claim.txt
+.venv/Scripts/python scripts/w2/pilot_report.py             # 5. results/pilot/report.txt
+bash scripts/w2/e1_timing.sh pilot_live -- --cams 101 201 401 501 --no-roi --cq <c> --seconds 600
+.venv/Scripts/python scripts/w2/pilot_live.py               # 6. results/pilot/live.txt
+```
+
+| File | Role |
+| --- | --- |
+| `pilot_encode.py` | Waits until a segment is final, writes the alias map, `edge.offline` plain arm, all CQs of a video from one decode |
+| `pilot_eval.sh` | `frames.py`, labels (`make_pseudo_gt.py`, both judges), PNGs deleted after, `judge.py`, `q3_merge.py`, camera bytes, ratios, AP per (judge, CQ) in parallel |
+| `pilot_camera.py` | Camera side: recording remuxed to an elementary HEVC stream, every packet's size and key flag, count = frames we coded (asserted); native keyframe interval and rate |
+| `pilot_bytes.py` | Pure: framecrc key flags, 1-min groups, pooled ratio of sums with a bootstrap over groups, per-camera ratio (tested) |
+| `pilot_ratio.py` | Pooled bytes ratio ours / camera per CQ with its 95% interval, per camera, kbit/s |
+| `pilot_ap.py` | AP_all / AP_small of one (judge, CQ) with 95% intervals, label counts, per-camera AP |
+| `rules_pilot.py`, `pilot_decide.py` | `choose_on_dev` / `claim_on_test` as pure functions (tested); `choice.txt` (+ `choice.json`), `claim.txt` |
+| `pilot_report.py`, `pilot_live.py` | Report only: native rate and keyframe interval, whole curves, per-camera ratio / AP, label counts; the live check's E1 block (`e1_report.py`) and live vs native rate |
+
+Status (2026-12-02): dev chose **CQ 44** (the top of the grid; every CQ had YOLO11m
+AP_all >= 0.95; 0 small-person labels, so the small criterion did not apply;
+`results/pilot/choice.txt`). Test: **no claim** (`results/pilot/claim.txt`): bytes ratio
+0.0240 [0.0215, 0.0268] but YOLO11m AP_all 0.9390 [0.9206, 0.9542] < 0.95. CQ 42 on test
+(0.9578) is report only and cannot replace the pre-registered choice. Live check at
+CQ 44 (`results/pilot/live.txt`): E1 not passed (3 ffmpeg drop_frames per stream,
+p95 0.45 s, CPU 2.4 %). The edge default CQ is unchanged (claim did not hold).

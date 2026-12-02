@@ -20,7 +20,7 @@ from pathlib import Path
 import cv2
 
 from sampling import expected_samples, group_of, sample_indices
-from sources import ALIASES, DATA, ENC, HIK, cut_seconds, source_path
+from sources import ALIASES, DATA, ENC, GROUP_S, HIK, cut_seconds, source_path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from edge.ingest import probe                                   # noqa: E402
@@ -58,7 +58,7 @@ def rows_of(alias, w, h, fps, n):
     idx = sample_indices(n, fps)
     assert len(idx) == expected_samples(n, fps)
     return [{"video": alias, "frame": i, "time_s": round(i / fps, 3),
-             "group": group_of(alias, i, fps), "file": f"frames/{alias}/{alias}_{i:06d}.png",
+             "group": group_of(alias, i, fps, GROUP_S), "file": f"frames/{alias}/{alias}_{i:06d}.png",
              "width": w, "height": h, "fps": fps, "coded_frames": n} for i in idx]
 
 

@@ -47,6 +47,7 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_w2_q3_rules.py` | `scripts/w2/rules_q3.py`: `rules/video_w2_q3.yaml` on made-up numbers (A wins when it passes, Bonferroni levels for B/C, lower BD-rate breaks a B/C tie) |
 | `test_w2_q3_arms.py` | `scripts/w2/q3_arms.py` (arms, detector settings in the argv, done-ness from job logs, units) and `q3_bytes.totals` |
 | `test_w2_prefetch.py` | `scripts/w2/decoded.prefetched`: decode-ahead keeps job order and its look-ahead bound |
+| `test_pilot.py` | `scripts/w2/pilot_bytes.py` (framecrc keyframe flags, 1-min groups within a video, pooled ratio = ratio of sums, bootstrap over groups, per-camera ratio) and `rules_pilot.py` (`rules/pilot_v1.yaml`: highest qualifying dev CQ, small criterion only from 50 labels, each claim check fails alone, NaN never meets) |
 | `test_w2_cover.py` | `scripts/w2/keep_cover.py` geometry: IoU, hit, mean keep over a box |
 | `test_service_gate.py` | `service/gate.py` refuses no-key and oversize POSTs without reading the body; `service/upload.py` refuses PNG bomb headers before decoding, unlisted formats |
 

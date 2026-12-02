@@ -1,0 +1,52 @@
+Pilot report_only, rules/pilot_v1.yaml (7ca6697); numbers copied from the files named (results/pilot/...).
+  ours = plain hevc_nvenc 10-s GOP (edge.offline), bytes = HEVC elementary stream on both sides over the same frames; intervals: 1-min groups, 2000 draws, seed 0
+
+dev:
+  native stream per camera (dev/camera_rates.json):
+    cam101:   7149.3 kbit/s over 1201.0 s; keyframe every 25.0/25 frames (median per segment; min 25, max 25) at 25 fps
+    cam201:   3518.0 kbit/s over 1201.0 s; keyframe every 25.0/25 frames (median per segment; min 25, max 25) at 25 fps
+    cam401:   6216.3 kbit/s over 1200.6 s; keyframe every 15.0/15 frames (median per segment; min 15, max 15) at 25 fps
+    cam501:   2852.6 kbit/s over 1201.1 s; keyframe every 25/25 frames (median per segment; min 2, max 25) at 25 fps
+  curve, pooled (dev/ratio_cq<Q>.json, dev/ap_<tag>_cq<Q>.json):
+    CQ   ratio [95%]                 YOLO11m AP_all [95%]      AP_small [95%]            YOLO26m AP_all [95%]
+    30   0.2984 [0.2612, 0.3338]  0.9902 [0.9862, 0.9940]  nan [nan, nan]  0.9917 [0.9902, 0.9946]
+    32   0.2047 [0.1767, 0.2308]  0.9907 [0.9873, 0.9941]  nan [nan, nan]  0.9901 [0.9886, 0.9934]
+    34   0.1378 [0.1191, 0.1551]  0.9849 [0.9812, 0.9901]  nan [nan, nan]  0.9898 [0.9876, 0.9928]
+    36   0.0682 [0.0618, 0.0742]  0.9858 [0.9813, 0.9904]  nan [nan, nan]  0.9899 [0.9880, 0.9929]
+    38   0.0427 [0.0384, 0.0472]  0.9808 [0.9761, 0.9869]  nan [nan, nan]  0.9858 [0.9819, 0.9891]
+    40   0.0295 [0.0261, 0.0333]  0.9750 [0.9691, 0.9808]  nan [nan, nan]  0.9776 [0.9724, 0.9824]
+    42   0.0225 [0.0196, 0.0256]  0.9689 [0.9606, 0.9784]  nan [nan, nan]  0.9739 [0.9665, 0.9791]
+    44   0.0174 [0.0152, 0.0198]  0.9591 [0.9455, 0.9695]  nan [nan, nan]  0.9631 [0.9505, 0.9723]
+  per camera (ratio ours/camera; AP_all YOLO11m/YOLO26m; AP_small YOLO11m):
+    CQ 30: cam101 ratio 0.484 (3462 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.188 (661 vs 3518 kbit/s), AP_all 0.993/0.989, AP_small nan; cam401 ratio 0.164 (1018 vs 6216 kbit/s), AP_all 0.991/0.991, AP_small nan; cam501 ratio 0.262 (748 vs 2853 kbit/s), AP_all 0.991/0.995, AP_small nan
+    CQ 32: cam101 ratio 0.339 (2426 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.132 (463 vs 3518 kbit/s), AP_all 0.992/0.989, AP_small nan; cam401 ratio 0.098 (612 vs 6216 kbit/s), AP_all 0.990/0.983, AP_small nan; cam501 ratio 0.188 (537 vs 2853 kbit/s), AP_all 0.991/0.994, AP_small nan
+    CQ 34: cam101 ratio 0.223 (1598 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.096 (338 vs 3518 kbit/s), AP_all 0.985/0.989, AP_small nan; cam401 ratio 0.062 (388 vs 6216 kbit/s), AP_all 0.987/0.983, AP_small nan; cam501 ratio 0.138 (395 vs 2853 kbit/s), AP_all 0.989/0.994, AP_small nan
+    CQ 36: cam101 ratio 0.078 (558 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.070 (247 vs 3518 kbit/s), AP_all 0.988/0.989, AP_small nan; cam401 ratio 0.041 (252 vs 6216 kbit/s), AP_all 0.985/0.981, AP_small nan; cam501 ratio 0.101 (288 vs 2853 kbit/s), AP_all 0.987/0.993, AP_small nan
+    CQ 38: cam101 ratio 0.036 (258 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.054 (191 vs 3518 kbit/s), AP_all 0.983/0.979, AP_small nan; cam401 ratio 0.029 (178 vs 6216 kbit/s), AP_all 0.986/0.976, AP_small nan; cam501 ratio 0.075 (215 vs 2853 kbit/s), AP_all 0.979/0.990, AP_small nan
+    CQ 40: cam101 ratio 0.019 (138 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.041 (145 vs 3518 kbit/s), AP_all 0.976/0.971, AP_small nan; cam401 ratio 0.022 (135 vs 6216 kbit/s), AP_all 0.964/0.964, AP_small nan; cam501 ratio 0.058 (164 vs 2853 kbit/s), AP_all 0.977/0.985, AP_small nan
+    CQ 42: cam101 ratio 0.013 (92 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.033 (115 vs 3518 kbit/s), AP_all 0.971/0.967, AP_small nan; cam401 ratio 0.017 (107 vs 6216 kbit/s), AP_all 0.952/0.968, AP_small nan; cam501 ratio 0.046 (130 vs 2853 kbit/s), AP_all 0.974/0.979, AP_small nan
+    CQ 44: cam101 ratio 0.010 (68 vs 7149 kbit/s), AP_all nan/nan, AP_small nan; cam201 ratio 0.025 (89 vs 3518 kbit/s), AP_all 0.955/0.949, AP_small nan; cam401 ratio 0.014 (85 vs 6216 kbit/s), AP_all 0.945/0.948, AP_small nan; cam501 ratio 0.036 (101 vs 2853 kbit/s), AP_all 0.963/0.970, AP_small nan
+  labels per camera (YOLO11m / YOLO26m, conf >= 0.5; persons, small 16-32 px, tiny < 16 px; dev/ap_<tag>_cq44.json):
+    cam101: 0 persons, 0 small, 0 tiny / 0 persons, 0 small, 0 tiny
+    cam201: 646 persons, 0 small, 0 tiny / 655 persons, 0 small, 0 tiny
+    cam401: 255 persons, 0 small, 0 tiny / 258 persons, 0 small, 0 tiny
+    cam501: 2173 persons, 0 small, 0 tiny / 2314 persons, 0 small, 0 tiny
+
+test:
+  native stream per camera (test/camera_rates.json):
+    cam101:   7014.4 kbit/s over 1200.0 s; keyframe every 25/25 frames (median per segment; min 25, max 25) at 25 fps
+    cam201:   3564.1 kbit/s over 1200.0 s; keyframe every 25/25 frames (median per segment; min 25, max 25) at 25 fps
+    cam401:   5907.8 kbit/s over 1199.8 s; keyframe every 15/15 frames (median per segment; min 15, max 15) at 25 fps
+    cam501:   3584.5 kbit/s over 1200.0 s; keyframe every 25/25 frames (median per segment; min 25, max 25) at 25 fps
+  curve, pooled (test/ratio_cq<Q>.json, test/ap_<tag>_cq<Q>.json):
+    CQ   ratio [95%]                 YOLO11m AP_all [95%]      AP_small [95%]            YOLO26m AP_all [95%]
+    42   0.0312 [0.0278, 0.0351]  0.9578 [0.9457, 0.9685]  nan [nan, nan]  0.9486 [0.9265, 0.9669]
+    44   0.0240 [0.0215, 0.0268]  0.9390 [0.9206, 0.9542]  nan [nan, nan]  0.9313 [0.9043, 0.9532]
+  per camera (ratio ours/camera; AP_all YOLO11m/YOLO26m; AP_small YOLO11m):
+    CQ 42: cam101 ratio 0.030 (210 vs 7014 kbit/s), AP_all 0.927/0.940, AP_small nan; cam201 ratio 0.032 (113 vs 3564 kbit/s), AP_all 0.951/0.944, AP_small nan; cam401 ratio 0.022 (132 vs 5908 kbit/s), AP_all 0.974/0.964, AP_small nan; cam501 ratio 0.048 (172 vs 3585 kbit/s), AP_all 0.964/0.952, AP_small nan
+    CQ 44: cam101 ratio 0.023 (158 vs 7014 kbit/s), AP_all 0.892/0.918, AP_small nan; cam201 ratio 0.024 (86 vs 3564 kbit/s), AP_all 0.923/0.936, AP_small nan; cam401 ratio 0.018 (104 vs 5908 kbit/s), AP_all 0.969/0.948, AP_small nan; cam501 ratio 0.037 (133 vs 3585 kbit/s), AP_all 0.949/0.932, AP_small nan
+  labels per camera (YOLO11m / YOLO26m, conf >= 0.5; persons, small 16-32 px, tiny < 16 px; test/ap_<tag>_cq44.json):
+    cam101: 527 persons, 0 small, 0 tiny / 523 persons, 0 small, 0 tiny
+    cam201: 503 persons, 0 small, 0 tiny / 502 persons, 0 small, 0 tiny
+    cam401: 365 persons, 0 small, 0 tiny / 365 persons, 0 small, 0 tiny
+    cam501: 1851 persons, 0 small, 0 tiny / 1903 persons, 0 small, 0 tiny

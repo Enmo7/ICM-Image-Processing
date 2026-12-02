@@ -30,12 +30,35 @@ if os.environ.get("W2_SET") == "holdout":
     DATA, RESULTS = ROOT / "data" / "w2h", ROOT / "results" / "w2" / "holdout"
     MAP_FILE = DATA / "sources.local.json"
     PUBLIC, HIK, ALIASES = [], [], ["cam102", "cam402", "cam502"]
+# bootstrap group length in seconds (sampling.group_of); the pilot uses 1-min groups
+GROUP_S = 10.0
+# W2_SET=pilot: rules/pilot_v1.yaml, the 4 NVR main streams recorded 2026-12-02.
+# PILOT_SPLIT=dev (segments _00 _01 = minutes 0-20) or test (_04 _05 = minutes 40-60).
+# One "video" = one 10-min recording segment, alias cam<ch>_<seg> (e.g. cam101_04):
+# a 20-min 1080p video would hold ~7.5 GB of sampled frames per stream in RAM while
+# judging. The camera of a video is the part before '_' (scripts/w2/pilot_bytes.py).
+# PILOT_CQS="38,40,42" limits the plain grid (test: the chosen CQ and its neighbours).
+PILOT = os.environ.get("W2_SET") == "pilot"
+PILOT_CAMS = ["cam101", "cam201", "cam401", "cam501"]
+PILOT_SEGS = {"dev": ["00", "01"], "test": ["04", "05"]}
+PILOT_GRID = [30, 32, 34, 36, 38, 40, 42, 44]
+if PILOT:
+    SPLIT = os.environ.get("PILOT_SPLIT")
+    if SPLIT not in PILOT_SEGS:
+        raise SystemExit("W2_SET=pilot needs PILOT_SPLIT=dev or PILOT_SPLIT=test")
+    DATA, RESULTS = ROOT / "data" / "pilot" / SPLIT, ROOT / "results" / "pilot" / SPLIT
+    MAP_FILE = DATA / "sources.local.json"
+    PUBLIC, HIK, GROUP_S = [], [], 60.0
+    ALIASES = [f"{c}_{s}" for c in PILOT_CAMS for s in PILOT_SEGS[SPLIT]]
 ENC = DATA / "enc"                          # <alias>/<arm>_<q>.hevc + logs
 
 # the arms and grids of rules/video_w2.yaml (codec name in results/w2 -> offline mode)
 ARMS = {"w2_plain": ("plain", [26, 30, 34, 38, 42, 46, 50]),
         "w2_roi": ("roi", [26, 30, 34, 38, 42]),
         "w2_roi_idle": ("idle", [26, 30, 34, 38, 42])}
+if PILOT:   # plain only (week-2 decision), same codec name and NVENC settings as q1
+    ARMS = {"w2_plain": ("plain", [int(q) for q in os.environ["PILOT_CQS"].split(",")]
+                         if os.environ.get("PILOT_CQS") else PILOT_GRID)}
 
 
 def cut_seconds(alias):
