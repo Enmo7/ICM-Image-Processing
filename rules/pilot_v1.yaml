@@ -1,0 +1,34 @@
+# Pilot v1: the production claim against the camera's own stream. Committed BEFORE the
+# recording starts and before any frame of it is looked at.
+#
+# Data: the 4 NVR main streams (Channels 101/201/401/501, HEVC 1920x1080 25 fps), recorded
+#   2026-12-02 by stream copy (the camera's exact bytes), 60 min each, local only (employees).
+#   dev  = minutes 0-20 of each recording   (choose the setting)
+#   test = minutes 40-60 of each recording  (opened once, after the choice is written down)
+#   This is one pilot HOUR, not pilot days: a claim from it is labelled "pilot hour".
+# Profile: plain hevc_nvenc, 10-s GOP, no detector (week 2 decision), offline deterministic
+#   encode of the recorded frames; CQ grid {30,32,34,36,38,40,42,44}.
+# Judges: YOLO11m (primary), YOLO26m; imgsz 1280; 1 frame per second; pseudo-labels = judge
+#   on the camera's own frames, conf >= 0.5; persons; AP as in week 1/2. "Equal accuracy" is
+#   operational: AP measured against the camera's own frames (which score 1.0 by definition).
+# Bytes: HEVC payload on both sides (camera: the recorded elementary stream).
+# Statistics: cluster bootstrap over 1-min groups within a camera, 2000 draws, seed 0.
+
+choose_on_dev:
+  rule: the highest CQ whose pooled persons AP_all (YOLO11m) >= 0.95 and, if dev has >= 50
+        small-person labels, AP_small >= 0.90; if no CQ qualifies -> no claim, stop
+  write: results/pilot/choice.txt BEFORE any test-segment encode or judge run
+
+claim_on_test (at the chosen CQ, all must hold):
+  - pooled bytes ratio ours/camera <= 0.80 with 95% upper bound < 1.0
+  - persons AP_all (YOLO11m) >= 0.95 with 95% lower bound >= 0.93
+  - YOLO26m persons AP_all >= 0.93 (point estimate)
+  - if test has >= 50 small-person labels: AP_small >= 0.90 (point estimate)
+  - ratio < 1.0 on every camera (point estimate)
+  result: "pilot-hour claim: X% fewer bytes than the camera at AP >= 0.95", else "no claim"
+
+report_only:
+  - the camera's native keyframe interval and bitrate per camera
+  - the whole dev/test curves; per-camera ratio and AP; number of persons, small persons
+  - live check: the chosen profile on the 4 main streams for 10 min (edge.multi_cli, plain):
+    week-1/2 E1 criteria (0 drops, p95 close->written <= 2 s, CPU <= 60%, VRAM)
