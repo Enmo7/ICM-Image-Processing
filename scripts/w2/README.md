@@ -223,3 +223,51 @@ AP_all >= 0.95; 0 small-person labels, so the small criterion did not apply;
 (0.9578) is report only and cannot replace the pre-registered choice. Live check at
 CQ 44 (`results/pilot/live.txt`): E1 not passed (3 ffmpeg drop_frames per stream,
 p95 0.45 s, CPU 2.4 %). The edge default CQ is unchanged (claim did not hold).
+
+## Pilot v2: CQ 40 fixed, a fresh hour (`rules/pilot_v2.yaml`, 377017e)
+
+Data: a NEW stream-copy recording of the same 4 main streams, 2026-12-02 14:07-15:08,
+`data/camera/pilot2/main<ch>_<seg>.mkv`, all six 10-min segments are test (the rule fixes
+CQ 40; no choice on this hour). `PILOT_SPLIT=v2` switches `sources.py` to
+`data/camera/pilot2/` (recordings), `data/pilot2/` (private) and `results/pilot2/test/`;
+everything else as v1 (plain arm, judges, 1-min groups, 2000 draws, seed 0).
+
+```
+W2_SET=pilot PILOT_SPLIT=v2 PILOT_CQS=38,40,42 .venv/Scripts/python scripts/w2/pilot_encode.py
+PILOT_CQS=38,40,42 bash scripts/w2/pilot_eval.sh v2       # labels in parts .. AP
+.venv/Scripts/python scripts/w2/pilot2_decide.py         # results/pilot2/claim.txt
+.venv/Scripts/python scripts/w2/pilot_report.py v2       # results/pilot2/report.txt
+.venv/Scripts/python scripts/w2/pilot2_replay.py --before pilot2_replay_v1code --after pilot2_replay_fixed
+.venv/Scripts/python scripts/w2/pilot2_native.py test    # may the NVR serve 8 connections?
+bash scripts/w2/e1_timing.sh pilot2_live -- --cams 101 201 401 501 --no-roi --cq 40 --seconds 600
+.venv/Scripts/python scripts/w2/pilot2_live.py           # results/pilot2/live.txt
+```
+
+| File | Role |
+| --- | --- |
+| `pilot2_parts.py`, `pilot2_labels.py` | 24 videos' PNGs (~43 GB) do not fit on F:, so manifest first (final ids), then PNGs + both judges' labels one recording segment at a time, PNGs deleted, parts merged (pure merge tested) |
+| `pilot2_decide.py` | The rule's claim at the fixed CQ 40 (`claim_on_test(v2=True)`), every number copied from a named file |
+| `pilot2_payload.py` | HEVC payload (elementary stream bytes, frames) of Matroska files: our live segments joined, or a native copy |
+| `pilot2_replay.py` | Proof of the v1 drop fix: the v1 recordings replayed through the live plain path with v1's code and the fixed code; frames, drops, payload rate vs the offline encode of the same frames, identical leading frames |
+| `pilot2_native.py` | NVR connection test (4 copies, a 5th, then 8) and stream copies of the 4 main streams (same minutes, or before/after) |
+| `pilot2_live.py` | Live verdict: E1 block and live payload vs the native copies |
+| `public_vs_source.py` | Street webcams: plain NVENC vs the source clip (report only, already-seen data) -> `results/w2/public_vs_source.txt` |
+
+Status (2026-12-06): **v1 live drops fixed.** Cause: the NVR stamps its 25-fps streams
+~0.03 % fast (15000 frames span 599.83 s); the plain path's constant-rate output then
+drops one decoded frame every ~140 s. Fix: `edge/plaintime.py` (input `-r fps`, stamps
+regenerated at i / fps). Replay of v1's recordings through the live path
+(`results/pilot2/replay.txt`): v1 code 14997/15000 frames, 3 drops per stream (as v1
+live); fixed 15000/15000, 0 drops, coded frames identical up to v1's first drop. Live CQ 40
+on the 4 main streams (`results/pilot2/live.txt`): **E1 passed** (0 drops, p95 0.13 s, CPU
+2.4 %, own VRAM 584 MiB); live payload / native 0.060-0.062 (native copied before and
+after: the NVR refused 8 connections). v1's live rate being 2-3x the offline rate:
+same encoder settings; the offline BGR round trip codes ~10-16 % fewer bytes than the live
+yuv420p path, Matroska adds ~4.5 kbit/s, the rest is other minutes
+(`results/pilot2/pixel_path.txt`).
+Claim (2026-12-06, `results/pilot2/claim.txt`): **no claim**. CQ 40 over the 60-min hour:
+bytes ratio 0.0564 [0.0518, 0.0612] (every camera < 0.08) but YOLO11m persons AP_all
+0.9304 [0.9215, 0.9390] < 0.95 (YOLO26m 0.9389 >= 0.93 met; 0 small-person labels).
+Report only (`results/pilot2/report.txt`): CQ 38 gives 0.9498 (still just < 0.95) at
+ratio 0.0766; the afternoon hour is busier than v1's morning (19799 person labels;
+cam101 and cam501 lose most, 0.926 / 0.917 at CQ 40). The edge default CQ is unchanged.

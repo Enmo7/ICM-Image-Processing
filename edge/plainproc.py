@@ -1,34 +1,34 @@
 """Plain profile without Python in the frame path: ONE ffmpeg per stream (decode ->
 hevc_nvenc -> 2-s segments), its progress read on stderr, its clock reconstructed.
 
-Why (measured 2026-12-02, results/w2/realtime_e1.txt): in the relay every raw frame
-crosses Python twice; for plain hevc_nvenc that is pure copying, and one process moving
-~1.2 GB/s became the limit (8 x 1080p and 6 x 2592x1520 fell behind, encoder writes p95
-~125 ms) while bare ffmpeg per stream kept real time at 12 x 1080p and 8 x 2592x1520.
-Same decoder input (streamio.resume_cmd) and encoder (encode.encoder_cmd).
-
-What replaces the per-frame timestamps of the relay (SourceClock): ffmpeg prints
-`frame=N` every 0.1 s (-progress pipe:2 -stats_period 0.1). Under -re (or a live
-camera) frame N cannot exist before start + N / fps, so t0 = min over samples of (wall -
-N / fps) estimates the source clock's start; frame i is "due" at t0 + i / fps. segments.SegmentWatcher then measures
-close->written as written - due(last frame of the segment): encoder delay, segment
-split and sidecar, PLUS any lag behind the source clock (a stricter reading than the
-relay's). A slow pipeline shows up as input lag = (last wall - t0) - N / fps, the E1
-validity guard. It is NOT drop-free by construction: the segment muxer makes ffmpeg's
-output constant-rate, so frames whose timestamps crowd are dropped and gaps are filled
-by duplicates; ffmpeg's own drop_frames / dup_frames are kept (review 2026-12-02).
+Why (2026-12-02, results/w2/realtime_e1.txt): the relay moved every raw frame through
+Python twice; one process at ~1.2 GB/s fell behind at 8 x 1080p / 6 x 2592x1520, bare
+ffmpeg per stream kept real time at 12 x 1080p and 8 x 2592x1520. Same decoder input
+(streamio.resume_cmd) and encoder (encode.encoder_cmd).
+What replaces the relay's per-frame timestamps (SourceClock): ffmpeg prints `frame=N`
+every 0.1 s (-progress pipe:2 -stats_period 0.1). Under -re (or a live camera) frame N
+cannot exist before start + N / fps, so t0 = min over samples of (wall - N / fps)
+estimates the source clock's start; frame i is "due" at t0 + i / fps. SegmentWatcher
+then measures close->written as written - due(last frame of the segment): encoder
+delay, split and sidecar, PLUS any lag behind the source clock. A slow pipeline shows
+up as input lag = (last wall - t0) - N / fps, the E1 validity guard. The segment muxer
+makes the output constant-rate, which dropped a frame whenever the camera's (slightly
+fast) stamps crowded (pilot v1: 3 per stream in 10 min), so the decoder input gets
+regenerated stamps i / fps (plaintime.py); ffmpeg's drop/dup counters stay as a check.
 """
 import threading
 import time
 
 from edge.camera import mask
+from edge.plaintime import encoder_fps, regen_input_ts
 from edge.segments import SegmentWatcher
 
 
 def plain_cmd(dec_cmd, enc_cmd, start_number=0):
-    """One ffmpeg: decoder input side (up to -an, without -nostdin so 'q' on stdin ends
-    it cleanly and flushes the last segment) + encoder output side (after pipe:0)."""
-    head = [x for x in dec_cmd[:dec_cmd.index("-an") + 1] if x != "-nostdin"]
+    """One ffmpeg: decoder side up to -an (no -nostdin: 'q' ends it and flushes the last
+    segment; input stamps regenerated at the encoder's -r) + encoder side after pipe:0."""
+    head = regen_input_ts([x for x in dec_cmd[:dec_cmd.index("-an") + 1]
+                           if x != "-nostdin"], encoder_fps(enc_cmd))
     tail = enc_cmd[enc_cmd.index("pipe:0") + 1:]
     j = tail.index("-segment_list")                    # numbering continues after a restart
     tail = tail[:j] + ["-segment_start_number", str(start_number)] + tail[j:]
@@ -87,8 +87,8 @@ class PlainWatcher(SegmentWatcher):
     """Media times from the first frame: a live RTSP input's first pts is not 0 (cam402,
     2026-12-02: ~1.08 s; first segment listed 0-3.08 s, splits at 1.08 + 2k s), so
     close->written read -0.9 s. Offset = first end - seg_s (0 for files), removed from
-    every segment. Not setpts on the picture: behind a filter ffmpeg re-timed 30 fps
-    sources to 25, and with passthrough NVENC coded different bytes (407 vs ~3100 kbit/s)."""
+    every segment (kept: with regenerated stamps it should be 0). Not setpts: behind a
+    filter 30 fps sources were re-timed to 25, and NVENC coded other bytes (407 vs 3100)."""
 
     def __init__(self, *args, seg_s=2.0, **kw):
         super().__init__(*args, **kw)

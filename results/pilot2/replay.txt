@@ -1,0 +1,18 @@
+Replay of v1's recordings through the live plain path (edge.multi_cli --files ... --no-roi --cq 44); before = v1 code (data/camera/out/pilot2_replay_v1code), after = input stamps regenerated (data/camera/out/pilot2_replay_fixed); offline = edge.offline on the same segment (data/pilot/dev/enc/cam<ch>_01/plain_cq44.hevc)
+
+  cam101 (main101_01.mkv, 15000 packets; offline CQ 44 68.2 kbit/s payload over 15000 frames)
+    before: encoded 14997 frames, ffmpeg drop 3 dup 0; payload 79.0 kbit/s (14997 frames; container 83.5); payload live/offline 1.159
+    after : encoded 15000 frames, ffmpeg drop 0 dup 0; payload 78.8 kbit/s (15000 frames; container 83.3); payload live/offline 1.156
+    identical coded frames from the start: 7336 (before 14997, after 15000 frames)
+  cam201 (main201_01.mkv, 15000 packets; offline CQ 44 72.3 kbit/s payload over 15000 frames)
+    before: encoded 14997 frames, ffmpeg drop 3 dup 0; payload 78.2 kbit/s (14997 frames; container 82.7); payload live/offline 1.081
+    after : encoded 15000 frames, ffmpeg drop 0 dup 0; payload 78.2 kbit/s (15000 frames; container 82.7); payload live/offline 1.081
+    identical coded frames from the start: 7378 (before 14997, after 15000 frames)
+  cam401 (main401_01.mkv, 15000 packets; offline CQ 44 67.5 kbit/s payload over 15000 frames)
+    before: encoded 14997 frames, ffmpeg drop 3 dup 0; payload 74.5 kbit/s (14997 frames; container 78.9); payload live/offline 1.104
+    after : encoded 15000 frames, ffmpeg drop 0 dup 0; payload 74.5 kbit/s (15000 frames; container 79.0); payload live/offline 1.105
+    identical coded frames from the start: 7353 (before 14997, after 15000 frames)
+  cam501 (main501_01.mkv, 15000 packets; offline CQ 44 111.1 kbit/s payload over 15000 frames)
+    before: encoded 14997 frames, ffmpeg drop 3 dup 0; payload 126.4 kbit/s (14997 frames; container 130.9); payload live/offline 1.137
+    after : encoded 15000 frames, ffmpeg drop 0 dup 0; payload 126.3 kbit/s (15000 frames; container 130.8); payload live/offline 1.136
+    identical coded frames from the start: 7378 (before 14997, after 15000 frames)

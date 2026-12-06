@@ -4,6 +4,7 @@ NVR main streams, one 10-min recording segment ("video") at a time.
     W2_SET=pilot PILOT_SPLIT=dev .venv/Scripts/python scripts/w2/pilot_encode.py
     W2_SET=pilot PILOT_SPLIT=test PILOT_CQS=38,40,42 .venv/Scripts/python scripts/w2/pilot_encode.py
     ... pilot_encode.py --aliases cam101_00 cam201_00     (only these, e.g. while recording)
+    W2_SET=pilot PILOT_SPLIT=v2 PILOT_CQS=38,40,42 ... pilot_encode.py   (pilot v2: data/camera/pilot2/)
 
 Input: data/camera/pilot/main<ch>_<seg>.mkv, written by stream copy (-f segment, 600 s)
 from the NVR main streams: the camera's exact bytes. A segment is used only once it is
@@ -25,9 +26,9 @@ import sys
 import time
 
 from jobs import done_outputs
-from sources import ALIASES, ARMS, DATA, ENC, MAP_FILE, PILOT, ROOT
+from sources import ALIASES, ARMS, DATA, ENC, MAP_FILE, PILOT, PILOT_REC, ROOT
 
-REC = ROOT / "data" / "camera" / "pilot"
+REC = PILOT_REC                           # data/camera/pilot or pilot2 (v2)
 
 
 def recording(alias):

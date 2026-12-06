@@ -55,10 +55,14 @@ def claim_checks(n):
     ]
 
 
-def claim_on_test(n):
-    """(result text, checks). The result is the rule's sentence or 'no claim'."""
+def claim_on_test(n, v2=False):
+    """(result text, checks). The result is the rule's sentence or 'no claim'.
+    v2: rules/pilot_v2.yaml (377017e), the same five checks, its own sentence."""
     checks = claim_checks(n)
     if all(m for _, m in checks):
         x = (1 - n["ratio"]) * 100
+        if v2:
+            return (f"pilot-hour claim (v2): {x:.1f}% fewer bytes than the camera at "
+                    "persons AP >= 0.95"), checks
         return f"pilot-hour claim: {x:.1f}% fewer bytes than the camera at AP >= 0.95", checks
     return "no claim", checks

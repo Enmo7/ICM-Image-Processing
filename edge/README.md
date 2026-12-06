@@ -35,6 +35,7 @@ frames through Python capped K (below). `edge.multi_cli` decodes on the CPU by d
 | `multi_sources.py` | Stream ids: aliases, files, URLs, `--camera`, `--cams 102 402` (NVR channels via `camera.channel_url`) |
 | `nodetect.py` | Plain profile (`--no-roi`): no detector, no smoother, no torch CUDA context |
 | `plainproc.py`, `plainstream.py`, `plainstats.py` | Plain profile path: ONE ffmpeg per stream (decode -> hevc_nvenc -> segments, no frame through Python), progress -> `SourceClock`, restarts, run.json keys |
+| `plaintime.py` | Plain path input stamps regenerated (`-r fps` before `-i`): the NVR's slightly fast stamps made the constant-rate output drop ~1 frame per 140 s (pilot v1 live: 3 per stream in 10 min); now every decoded frame is coded once |
 | `clipcut.py` | Every looped file loops a video-only stream copy, cut to `--clip-s` (`data/camera/cuts/<alias>_first180s.mkv`, or `<alias>_video.mkv` without a limit): looping the original .mp4 (audio track) dropped a frame at some wraps |
 | `streams.py`, `streamio.py`, `loopinput.py` | One stream's loop; pipe, seek (looped: rotated concat list stream-copied once into a .mkv, then looped), redact |
 | `batchdetect.py` | Shared detector: one batched YOLO call per period; per-stream fail-open views |
@@ -82,9 +83,12 @@ the rate, allowed 12 s in 600 s), `pass` (all and >= 600 s). Shorter runs are sm
 
 Plain path (`plainproc.py`): no frame reaches Python; a slow pipeline shows as `input_lag_s`
 (the `valid` guard). `dropped` = ffmpeg's own `drop_frames` and `dup_frames` = frames it
-repeated: the segment muxer makes the output constant-rate, so it is NOT 0 by construction
-(review 2026-12-02: the NVR sub-streams probe as 25 fps but send 20 fps, so ~20 % of the
-encoded live frames are duplicates; runs before that review did not record these counters).
+repeated: the segment muxer makes the output constant-rate (review 2026-12-02: the NVR
+sub-streams probe as 25 fps but send 20 fps, so ~20 % of the encoded live frames were
+duplicates; runs before that review did not record these counters). Since pilot v2
+(`plaintime.py`) the decoder input is re-stamped at i / fps, so both stay 0 by construction
+and they remain only as a check; a source sending fewer frames than it probes as now
+shows as a growing `input_lag_s` (run invalid) instead of duplicates.
 close->written is measured against
 the source clock (frame i due at t0 + i/fps, t0 from ffmpeg's 0.1-s progress lines), which is
 stricter than the relay's push time (~0.5-0.7 s on looped files vs 0.1-0.2 s); smoothing,

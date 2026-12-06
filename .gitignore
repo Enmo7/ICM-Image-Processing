@@ -53,3 +53,5 @@ results/w2/labels/
 # pilot (rules/pilot_v1.yaml): per-frame detections and pseudo-labels stay local, like week 2
 results/pilot/**/dets_*.json
 results/pilot/**/labels/
+results/pilot2/**/dets_*.json
+results/pilot2/**/labels/

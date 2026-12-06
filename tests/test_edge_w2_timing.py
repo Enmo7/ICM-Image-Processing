@@ -58,10 +58,10 @@ def test_screen_args_and_verdict():
 def test_plain_cmd_joins_decoder_and_encoder_sides():
     from edge.plainproc import plain_cmd
     dec = ["ff", "-nostdin", "-re", "-i", "in.mp4", "-an", "-f", "rawvideo", "pipe:1"]
-    enc = ["ff", "-f", "rawvideo", "-i", "pipe:0", "-c:v", "hevc_nvenc", "-f", "segment",
-           "-segment_list", "pipe:1", "seg_%05d.mkv"]
-    got = plain_cmd(dec, enc, 7)
-    assert got[:5] == ["ff", "-re", "-i", "in.mp4", "-an"] and "-nostdin" not in got
+    enc = ["ff", "-f", "rawvideo", "-r", "25", "-i", "pipe:0", "-c:v", "hevc_nvenc", "-f",
+           "segment", "-segment_list", "pipe:1", "seg_%05d.mkv"]
+    got = plain_cmd(dec, enc, 7)                       # input stamps regenerated at -r 25
+    assert got[:7] == ["ff", "-re", "-r", "25", "-i", "in.mp4", "-an"] and "-nostdin" not in got
     assert "rawvideo" not in got and "pipe:0" not in got and got[-1] == "seg_%05d.mkv"
     assert got[got.index("-segment_start_number") + 1] == "7"
     assert got.index("-progress") < got.index("-c:v") and "-vf" not in got   # same encode

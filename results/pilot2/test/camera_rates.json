@@ -1,0 +1,317 @@
+{
+ "method": "recording remuxed -c copy -f hevc (Annex-B elementary stream), framecrc packet sizes; frames = the frames our encoder coded",
+ "videos": {
+  "cam101_00": {
+   "frames": 15027,
+   "fps": 25.0,
+   "bytes": 537192002,
+   "kbit_s": 7149.690583616157,
+   "first_is_key": true,
+   "keyframes": 602,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 2,
+    "max": 25
+   }
+  },
+  "cam101_01": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 536417854,
+   "kbit_s": 7152.2380533333335,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam101_02": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 535980697,
+   "kbit_s": 7146.409293333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam101_03": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 536312668,
+   "kbit_s": 7150.835573333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam101_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 536292853,
+   "kbit_s": 7150.571373333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam101_05": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 536293272,
+   "kbit_s": 7150.57696,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_00": {
+   "frames": 15027,
+   "fps": 25.0,
+   "bytes": 327107471,
+   "kbit_s": 4353.596473015238,
+   "first_is_key": true,
+   "keyframes": 602,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 2,
+    "max": 25
+   }
+  },
+  "cam201_01": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 336889884,
+   "kbit_s": 4491.86512,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_02": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 326761339,
+   "kbit_s": 4356.817853333334,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_03": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 342477245,
+   "kbit_s": 4566.363266666666,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 409767323,
+   "kbit_s": 5463.564306666666,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam201_05": {
+   "frames": 14998,
+   "fps": 25.0,
+   "bytes": 281756477,
+   "kbit_s": 3757.2539938658488,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam401_00": {
+   "frames": 15015,
+   "fps": 25.0,
+   "bytes": 395430789,
+   "kbit_s": 5267.143376623376,
+   "first_is_key": true,
+   "keyframes": 1001,
+   "key_interval_frames": {
+    "median": 15.0,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam401_01": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 420201869,
+   "kbit_s": 5602.691586666667,
+   "first_is_key": true,
+   "keyframes": 1000,
+   "key_interval_frames": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam401_02": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 406592798,
+   "kbit_s": 5421.237306666667,
+   "first_is_key": true,
+   "keyframes": 1000,
+   "key_interval_frames": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam401_03": {
+   "frames": 15015,
+   "fps": 25.0,
+   "bytes": 456972778,
+   "kbit_s": 6086.88348984349,
+   "first_is_key": true,
+   "keyframes": 1001,
+   "key_interval_frames": {
+    "median": 15.0,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam401_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 341527278,
+   "kbit_s": 4553.69704,
+   "first_is_key": true,
+   "keyframes": 1000,
+   "key_interval_frames": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam401_05": {
+   "frames": 14995,
+   "fps": 25.0,
+   "bytes": 308390486,
+   "kbit_s": 4113.244228076026,
+   "first_is_key": true,
+   "keyframes": 1000,
+   "key_interval_frames": {
+    "median": 15,
+    "min": 15,
+    "max": 15
+   }
+  },
+  "cam501_00": {
+   "frames": 15025,
+   "fps": 25.0,
+   "bytes": 185237910,
+   "kbit_s": 2465.7292512479203,
+   "first_is_key": true,
+   "keyframes": 601,
+   "key_interval_frames": {
+    "median": 25.0,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam501_01": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 231010129,
+   "kbit_s": 3080.1350533333334,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam501_02": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 496089381,
+   "kbit_s": 6614.52508,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam501_03": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 293397751,
+   "kbit_s": 3911.970013333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam501_04": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 254325561,
+   "kbit_s": 3391.0074799999998,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  },
+  "cam501_05": {
+   "frames": 15000,
+   "fps": 25.0,
+   "bytes": 346107283,
+   "kbit_s": 4614.763773333333,
+   "first_is_key": true,
+   "keyframes": 600,
+   "key_interval_frames": {
+    "median": 25,
+    "min": 25,
+    "max": 25
+   }
+  }
+ }
+}

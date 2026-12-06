@@ -1,0 +1,34 @@
+Why v1's live rate was 2-3x the offline rate at the same CQ (results/pilot/live.txt vs report.txt)
+measured 2026-12-02 on the first 60 s (1500 frames) of data/camera/pilot/main101_01.mkv,
+CQ 44, identical encoder arguments in every row (edge/encode.nvenc_args: hevc_nvenc -preset p5
+-tune hq -rc vbr -cq 44.0 -b:v 0 -g 250 -keyint_min 250 -no-scenecut 1 -bf 0 -pix_fmt yuv420p),
+elementary .hevc output (no container); outputs were scratch files, sizes and md5 copied here.
+
+  picture path into hevc_nvenc                                   bytes    kbit/s  md5 (first 8)
+  a  NVDEC -> bgr24 pipe -> yuv420p  (edge.offline, the claim)   499330   66.6    e9b380af
+  b  CPU   -> bgr24 pipe -> yuv420p                              501422   66.9    315facfc
+  c  NVDEC -> yuv420p pipe                                       586422   78.2    4b540889
+  d  CPU   -> yuv420p pipe                                       586422   78.2    4b540889
+  e  one ffmpeg, CPU decode, input -r 25 (plain path, fixed)     586446   78.2    8b605534
+  f  one ffmpeg, CPU decode, no input -r (plain path, v1)        586446   78.2    8b605534
+  g  one ffmpeg, CPU decode, -fps_mode passthrough               586446   78.2    8b605534
+
+Reading:
+  - The encoders do NOT differ in settings (same nvenc_args in edge.offline and plainproc).
+  - The decoder does not matter (c = d bit-exact; a vs b +0.4 %). The input -r fix and passthrough
+    do not change a byte (e = f = g); c/d vs e differ by 24 bytes of stream headers only.
+  - The picture does: edge.offline converts every decoded frame to BGR (for the detector /
+    smoother of the ROI arms) and the encoder converts it back to yuv420p. That round trip
+    (full-range yuvj420p -> bgr24 -> limited yuv420p, chroma resampled twice) costs ~15 % fewer
+    bytes at CQ 44 than the live path, which hands the decoded yuv420p straight to NVENC.
+    Whole 10-min segments (results/pilot2/replay.txt, payload, same frames): live path
+    / offline = 1.08-1.16 per camera.
+  - Matroska 2-s segments add ~4.5 kbit/s per stream at these rates (replay.txt: container vs
+    payload, +3.5 % .. +5.7 %).
+  - The rest of v1's 2-3x is different minutes: v1's live run came after the recording, and our
+    offline rate at one CQ already varies ~2x between v1's minutes (results/pilot/report.txt,
+    CQ 44 cam101: dev 68 kbit/s, test 158 kbit/s).
+  Not changed: the offline encoder of record (the rule says "everything else exactly as v1",
+  and v1's numbers were made with the BGR path). The live check therefore reports the live
+  path's own payload against the camera (results/pilot2/live.txt), and the claim's ratio
+  (offline) should be read as ~10-16 % lower than what the live path writes for the same frames.

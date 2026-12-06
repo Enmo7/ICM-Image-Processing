@@ -1,0 +1,27 @@
+Question (user, 2026-12-02): on real street cameras with small, far people, does plain
+re-encoding save bits, and does it hurt small objects? This reads numbers that week 2
+already computed (results/w2/per_video_rates.txt: plain CQ rates and persons AP_all per
+video, YOLO11m; q1_curves_yolo11m_person.txt: pooled AP per size bin) plus each source
+clip's video bitrate (stream copy, measured 2026-12-02, typed in below from that run).
+It is NOT a pre-registered test: these videos were already seen in week 2, and the
+source is a YouTube re-upload (H.264), not the camera's own stream. Pseudo-labels are
+YOLO11m on the source frames, so the source scores AP 1.0 by definition. 
+
+video             source   CQ26: ratio AP   CQ30: ratio AP   CQ34: ratio AP   CQ38: ratio AP
+pub_bkk11           3037    1.52 0.958    1.00 0.937    0.66 0.903    0.42 0.864
+pub_bkk19           4098    1.21 0.939    0.79 0.900    0.50 0.833    0.31 0.757
+pub_dvo_market      4845    1.23 0.974    0.82 0.953    0.50 0.927    0.30 0.888
+pub_dvo_barber      3830    1.53 0.972    1.00 0.952    0.64 0.927    0.39 0.885
+pub_dvo_fbangoy     4697    1.50 0.974    0.97 0.956    0.63 0.930    0.37 0.890
+pub_hermanus        3252    1.55 0.926    1.05 0.882    0.65 0.826    0.37 0.745
+pub_reus            1610    0.48 0.843    0.25 0.766    0.14 0.660    0.09 0.385
+
+Pooled over the 10 week-2 videos, plain arm, YOLO11m AP by size (q1_curves_yolo11m_person.txt):
+  setting                  bpp         all       tiny      small coco_small     medium      large
+  w2_plain/cq42          0.014      0.878       n/a       0.572      0.571      0.742      0.928
+  w2_plain/cq38          0.023      0.918       n/a       0.672      0.670      0.820      0.952
+  w2_plain/cq34          0.037      0.946       n/a       0.796      0.796      0.880      0.968
+  w2_plain/cq30          0.058      0.963       n/a       0.881      0.881      0.922      0.978
+  w2_plain/cq26          0.090      0.975       n/a       0.923      0.922      0.952      0.983
+
+ratio = our kbit/s / the source's; AP_all per video vs the source's labels.

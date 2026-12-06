@@ -1,0 +1,16 @@
+Pilot v2 live check, rules/pilot_v2.yaml (377017e) live block; run pilot2_live (data/camera/out/pilot2_live/run.json, nvsmi.csv, segments); native = the camera's stream copied from the NVR (data/camera/pilot2_native/main<ch>_<when>.mkv)
+  note: the NVR did not accept 8 connections (pilot2_native.py test, 2026-12-02 15:08: a 5th connection to 101 was accepted, of 3 more to 201/401/501 two were refused with RTSP 500, data/pilot2/live_steps.txt), so the camera's rate could not be measured over the same minutes; it was copied right BEFORE (15:08:15-15:10:15) and right AFTER (15:20:25-15:22:25) the live run (15:10:15-15:20:20)
+
+pilot2_live: plain (no detector), CPU decode, CQ 40.0, K=4, 600.6 s [E1-length], stop: time limit (--seconds)
+  E1: zero_drops=True, p95_close_ok=True, cpu_ok=True, vram_ok=True, vram_ok_gib_reading=True, valid=True, pass=True
+  drops total 0 (ffmpeg dups 0); p95 close->written max 0.1317 s; input lag max 0.11 s; in fps min 24.99; unsmoothed 0; output kbit/s per stream 307 199 216 373
+  CPU 2.37 % of 80 cores; own VRAM peak 583.9 MiB (torch 0); card 863.0 -> 1546.0 MiB; other programs 861-962 MiB; NVENC own 4, card peak 4
+  nvidia-smi: card MiB mean 1443 max 1522, GPU % mean 10 max 18, NVENC % mean 18 max 55, NVDEC % mean 2 max 3, sessions mean 4 max 4 (n=122 x 5 s)
+
+  live payload vs native (kbit/s of HEVC elementary stream over each side's own frames, frames / 25 fps; container = written .mkv incl. Matroska):
+    cam101: live 302 payload (307 container, 14980 frames, 300 segments, dropped 0, dup 0); native[after] 7177 (3002 frames), live/native 0.042; native[before] 7147 (3000 frames), live/native 0.042
+    cam201: live 195 payload (199 container, 14980 frames, 300 segments, dropped 0, dup 0); native[after] 4557 (3000 frames), live/native 0.043; native[before] 3680 (3000 frames), live/native 0.053
+    cam401: live 211 payload (216 container, 14981 frames, 300 segments, dropped 0, dup 0); native[after] 3248 (3000 frames), live/native 0.065; native[before] 3224 (3002 frames), live/native 0.066
+    cam501: live 369 payload (373 container, 14980 frames, 300 segments, dropped 0, dup 0); native[after] 2364 (3000 frames), live/native 0.156; native[before] 3814 (3000 frames), live/native 0.097
+    total (sum of streams): live 1077, after 17345, before 17865; live/native[after] 0.062; live/native[before] 0.060
+  reconnects: {'cam101': 0, 'cam201': 0, 'cam401': 0, 'cam501': 0}; stop: time limit (--seconds)

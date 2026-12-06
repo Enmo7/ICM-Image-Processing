@@ -38,15 +38,22 @@ GROUP_S = 10.0
 # a 20-min 1080p video would hold ~7.5 GB of sampled frames per stream in RAM while
 # judging. The camera of a video is the part before '_' (scripts/w2/pilot_bytes.py).
 # PILOT_CQS="38,40,42" limits the plain grid (test: the chosen CQ and its neighbours).
+# PILOT_SPLIT=v2: rules/pilot_v2.yaml (377017e), a NEW hour data/camera/pilot2/, all six
+# segments are test (CQ fixed in the rule); data/pilot2/, results/pilot2/test/.
 PILOT = os.environ.get("W2_SET") == "pilot"
 PILOT_CAMS = ["cam101", "cam201", "cam401", "cam501"]
-PILOT_SEGS = {"dev": ["00", "01"], "test": ["04", "05"]}
+PILOT_SEGS = {"dev": ["00", "01"], "test": ["04", "05"],
+              "v2": ["00", "01", "02", "03", "04", "05"]}
 PILOT_GRID = [30, 32, 34, 36, 38, 40, 42, 44]
+PILOT_REC = ROOT / "data" / "camera" / "pilot"     # the recordings (stream copy)
 if PILOT:
     SPLIT = os.environ.get("PILOT_SPLIT")
     if SPLIT not in PILOT_SEGS:
-        raise SystemExit("W2_SET=pilot needs PILOT_SPLIT=dev or PILOT_SPLIT=test")
+        raise SystemExit("W2_SET=pilot needs PILOT_SPLIT=dev, test or v2")
     DATA, RESULTS = ROOT / "data" / "pilot" / SPLIT, ROOT / "results" / "pilot" / SPLIT
+    if SPLIT == "v2":
+        DATA, RESULTS = ROOT / "data" / "pilot2", ROOT / "results" / "pilot2" / "test"
+        PILOT_REC = ROOT / "data" / "camera" / "pilot2"
     MAP_FILE = DATA / "sources.local.json"
     PUBLIC, HIK, GROUP_S = [], [], 60.0
     ALIASES = [f"{c}_{s}" for c in PILOT_CAMS for s in PILOT_SEGS[SPLIT]]

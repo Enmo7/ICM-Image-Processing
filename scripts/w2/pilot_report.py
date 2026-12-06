@@ -1,6 +1,7 @@
 """Pilot report_only (rules/pilot_v1.yaml), every number copied from a named file.
 
     .venv/Scripts/python scripts/w2/pilot_report.py      # -> results/pilot/report.txt
+    .venv/Scripts/python scripts/w2/pilot_report.py v2   # -> results/pilot2/report.txt
 
 Per split that has results (dev, test): the camera's native keyframe interval and
 bitrate per camera (camera_rates.json, pilot_camera.py); the whole curve = every coded
@@ -9,9 +10,12 @@ per-camera ratio and AP at every CQ; person / small-person label counts per came
 The camera's own frames are the reference (AP 1.0 by definition, ratio 1.0).
 """
 import json
+import sys
 from pathlib import Path
 
-R = Path(__file__).resolve().parents[2] / "results" / "pilot"
+V2 = sys.argv[1:] == ["v2"]       # rules/pilot_v2.yaml: one split, all 60 min are test
+R = Path(__file__).resolve().parents[2] / "results" / ("pilot2" if V2 else "pilot")
+RULE = "rules/pilot_v2.yaml (377017e)" if V2 else "rules/pilot_v1.yaml (7ca6697)"
 TAGS = ["yolo11m_person", "yolo26m_person"]
 
 
@@ -63,8 +67,8 @@ def curve(split):
 
 
 def main():
-    lines = ["Pilot report_only, rules/pilot_v1.yaml (7ca6697); numbers copied from the "
-             "files named (results/pilot/...).",
+    lines = [f"Pilot report_only, {RULE}; numbers copied from the "
+             f"files named (results/{R.name}/...).",
              "  ours = plain hevc_nvenc 10-s GOP (edge.offline), bytes = HEVC elementary "
              "stream on both sides over the same frames; intervals: 1-min groups, 2000 "
              "draws, seed 0", ""]
