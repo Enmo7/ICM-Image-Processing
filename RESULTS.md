@@ -1067,3 +1067,24 @@ Against the site camera's own stream (3146 kbit/s, report only): plain CQ 38 = 2
 kbit/s (-9 to -25%) at persons AP 0.952-0.973 of the source; CQ 42 = 1488-1751 kbit/s
 (-44 to -53%) at 0.928-0.955; CQ 30 is 1.68-2.05x the native rate. The pilot-day claim of
 the rules (>= 20% fewer bytes at equal AP on test days) is not made yet.
+
+## 2026-12-06 — Pilot hours: plain NVENC vs the camera's own stream (4 NVR main streams)
+
+Rules `rules/pilot_v1.yaml` (7ca6697) and `rules/pilot_v2.yaml` (377017e), committed before
+each recording. Bytes = HEVC payload on both sides over the same frames; AP = persons vs the
+judge's labels on the camera's own frames; 1-min cluster bootstrap, 2000 draws, seed 0.
+
+- Hour 1 (`results/pilot/`): CQ 44 chosen on minutes 0-20 (AP 0.959); test minutes 40-60:
+  bytes ratio 0.024 [0.022, 0.027], YOLO11m AP 0.939 [0.921, 0.954] < 0.95 -> **no claim**.
+  Live: 3 drops per stream (E1 failed).
+- Hour 2 (`results/pilot2/`): CQ 40 fixed in advance, all 60 min test: bytes ratio
+  **0.056 [0.052, 0.061]** (per camera 0.031-0.075), YOLO11m AP **0.930** [0.922, 0.939],
+  YOLO26m 0.939 -> **no claim**. Report only: CQ 38 ratio 0.077 at AP 0.950; CQ 42 0.043 at
+  0.919. About twice as many persons per minute as hour 1. 0 small persons in either hour.
+- Live drop fix: the NVR stamps 25 fps about 0.03% fast; the constant-rate segment writer
+  dropped one frame per ~3500. Input frames are now re-stamped at i/fps
+  (`edge/plaintime.py`); replay 15000/15000 frames, encoded bytes unchanged. Hour-2 live,
+  CQ 40, 4 streams, 10 min: E1 pass, 0 drops, p95 0.13 s, CPU 2.4%, 584 MiB; payload
+  1077 kbit/s vs 17345-17865 kbit/s from the cameras in adjacent minutes (0.060-0.062).
+- Street webcams vs their YouTube source (`results/w2/public_vs_source.txt`, report only):
+  no saving at AP >= 0.95 (the source is already re-encoded); small persons lose first.
