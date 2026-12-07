@@ -50,6 +50,7 @@ No weights, GPU or private frames are needed; CI runs them on Linux (`.github/`)
 | `test_pilot.py` | `scripts/w2/pilot_bytes.py` (framecrc keyframe flags, 1-min groups within a video, pooled ratio = ratio of sums, bootstrap over groups, per-camera ratio) and `rules_pilot.py` (`rules/pilot_v1.yaml`: highest qualifying dev CQ, small criterion only from 50 labels, each claim check fails alone, NaN never meets) |
 | `test_pilot2.py` | `rules_pilot.claim_on_test(v2=True)` (`rules/pilot_v2.yaml` sentence, same five checks) and `scripts/w2/pilot2_parts.py` (labels in parts per recording segment; merge keeps image ids, renumbers boxes, refuses mixed settings or overlapping images) |
 | `test_edge_plaintime.py` | `edge/plaintime.py`: `-r fps` lands before the last `-i`; real ffmpeg (CPU, mpeg4 for hevc_nvenc) on a 4000-frame clip stamped 39.95 ms apart: v1's plain command drops frames, the fixed one codes all 4000 with `drop_frames` 0 |
+| `test_edge_files_cli.py` | `edge/files_cli.py`: folder expansion; the encoder command uses the engine settings (hevc_nvenc, CQ, 10-s GOP) |
 | `test_w2_cover.py` | `scripts/w2/keep_cover.py` geometry: IoU, hit, mean keep over a box |
 | `test_service_gate.py` | `service/gate.py` refuses no-key and oversize POSTs without reading the body; `service/upload.py` refuses PNG bomb headers before decoding, unlisted formats |
 

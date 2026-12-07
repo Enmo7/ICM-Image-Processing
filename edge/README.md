@@ -42,6 +42,7 @@ frames through Python capped K (below). `edge.multi_cli` decodes on the CPU by d
 | `reconnect.py`, `resilient.py`, `killtest.py`, `breakers.py` | Backoff, retry, one gap per outage, stall watchdog; real kill tests |
 | `multi_metrics.py`, `multi_report.py`, `nvenc_count.py` | Per-stream + aggregate run.json, E1 flags, text, NVENC sessions |
 | `offline.py`, `offline_cli.py`, `offline_io.py`, `offline_multi.py` | Offline deterministic mode for rate-accuracy curves (below) |
+| `files_cli.py` | Your own video files, compressed fast with the same NVENC settings (`python -m edge.files_cli FOLDER --cq 38`); size before/after |
 | `idle.py` | Idle gate: no person for >= 2 s of media -> background x16 instead of x8 |
 
 ## Offline deterministic mode (week 2 curves, `scripts/w2/`)

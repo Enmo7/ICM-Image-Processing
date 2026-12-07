@@ -14,8 +14,8 @@ detector-guided smoothing costs more bits than it saves.
 
 ## 2. Setup (once)
 
-1. NVIDIA GPU with NVENC (tested on an RTX 5060 8 GB) and an `ffmpeg` on PATH built with
-   `hevc_nvenc`. Check: `ffmpeg -hide_banner -encoders | findstr nvenc`.
+1. NVIDIA GPU with NVENC (tested on an RTX 5060 8 GB). ffmpeg comes with the Python env
+   (`imageio-ffmpeg`); nothing else to install.
 2. Python env: `python -m venv .venv` then `.venv/Scripts/pip install -r requirements.txt`.
 3. Camera address, local only (gitignored), in `config/camera.local.env`:
    `ICM_CAMERA_URL=rtsp://USER:PASSWORD@NVR_IP:554/Streaming/Channels/101`
@@ -23,6 +23,10 @@ detector-guided smoothing costs more bits than it saves.
    in logs or outputs (`edge/camera.py mask()`).
 
 ## 3. Run
+
+**Your own video files, fast** (whole files, ~15x real time for 1080p; one `.mp4` each):
+`.venv/Scripts/python -m edge.files_cli MY_FOLDER_OR_FILES --cq 38 --out data/compressed`
+It prints size before/after per file. **Live cameras** (or files paced like a camera):
 
 ```
 # 4 main streams, live, until Ctrl-C (Ctrl-C flushes every encoder cleanly)

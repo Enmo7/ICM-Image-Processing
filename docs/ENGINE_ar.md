@@ -16,14 +16,18 @@
 
 ## 2. التجهيز (مرة واحدة)
 
-1. كارت NVIDIA فيه NVENC، وبرنامج `ffmpeg` متسطّب ويدعم `hevc_nvenc`.
-   للتأكد: `ffmpeg -hide_banner -encoders | findstr nvenc`
+1. كارت NVIDIA فيه NVENC. برنامج ffmpeg بييجي مع بيئة البايثون، مش محتاج تسطّب حاجة.
 2. بيئة بايثون: `python -m venv .venv` وبعدها `.venv/Scripts/pip install -r requirements.txt`
 3. عنوان الكاميرا يتكتب في `config/camera.local.env` (الملف ده مش بيترفع على GitHub):
    `ICM_CAMERA_URL=rtsp://USER:PASSWORD@NVR_IP:554/Streaming/Channels/101`
    باقي الكاميرات بتتعرف منه لوحدها (`--cams 201 401 501`)، والباسورد عمره ما بيظهر في أي ملف.
 
 ## 3. التشغيل
+
+**على فيديوهات إنت بتديهاله (بسرعة):** حط الفيديوهات في فولدر واكتب:
+`.venv/Scripts/python -m edge.files_cli MY_FOLDER --cq 38 --out data/compressed`
+بيضغط الملف كله مرة واحدة (الدقيقة 1080p في حوالي 4 ثواني)، ويطلع لكل فيديو `.mp4`، ويطبعلك
+الحجم قبل وبعد. **على الكاميرات لايف:**
 
 ```
 # الـ 4 كاميرات، شغال لحد ما تدوس Ctrl-C (بيقفل كل حاجة صح ومن غير ما يبوظ آخر قطعة)
