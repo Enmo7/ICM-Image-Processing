@@ -11,6 +11,8 @@ subset of **COCO val2017**. Small-object stress tests on top of that: 60 **VisDr
 images (zero-shot, nothing trained on them) and the project's own **site videos**
 (pseudo-labelled, local only, never published).
 
+**Run the engine:** `docs/ENGINE.md` (Arabic: `docs/ENGINE_ar.md`).
+
 **Main findings** (details in `RESULTS.md`, write-up in `m3_final.tex`): fine-tuning a
 learned codec against the frozen detector saves 33.6% of the bits of the same codec
 trained for pixels at equal AP; five ways to favour small objects (size weight on the
