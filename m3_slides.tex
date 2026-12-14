@@ -1,4 +1,5 @@
-% Final talk, 8-10 minutes, about 1 minute per slide. Compile on Overleaf (pdfLaTeX).
+% Final talk, 8-10 minutes, about 45 s per slide. Compile on Overleaf (pdfLaTeX) with the
+% figures/ folder. Every number here is copied from m3_final.tex (same tables, same sources).
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{default}
 \usecolortheme{dove}
@@ -7,8 +8,8 @@
 \usepackage{booktabs}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 
-\title{Size-Aware Image Coding for Machines}
-\subtitle{What keeps small objects detectable at low bitrates, and what does not}
+\title{Where the Bits Go When a Detector Is the Viewer}
+\subtitle{Pre-registered tests on small objects, still images and fixed cameras}
 \author{\todo{Student A} \and \todo{Student B}}
 \institute{CSE 681 --- Digital Image \& Video Processing --- Project 8}
 \date{\todo{Date}}
@@ -16,35 +17,30 @@
 \begin{document}
 \frame{\titlepage}
 
-\begin{frame}{The problem}
+% ---------------------------------------------------------------- the question
+\begin{frame}{The question}
 \begin{itemize}
-  \item Many images are read only by a detector, after crossing a limited link.
-  \item Human-oriented codecs blur fine detail at low rate: \textbf{small objects go first}.
-  \item Question: with the detector \textbf{frozen}, how many bits can a codec save at
-        equal AP, \emph{per object size}?
-  \item Data: 500 COCO val2017 images, seed 0, split 300/100/100; learned codecs scored on
-        the 100 test images (170 tiny, 199 small objects).
+  \item More and more images and video are read by a detector, not by a person.
+  \item Human-oriented codecs blur fine detail first: \textbf{small objects go first}.
+  \item With the detector \textbf{frozen}: how many bits can go at equal AP, per object size?
+  \item Two settings:
+  \begin{itemize}
+    \item still images: 500 COCO val2017 images (seed 0, split 300/100/100) + VisDrone;
+    \item video: 10 public and site cameras, then two recorded hours of 4 site cameras.
+  \end{itemize}
+  \item Every decision followed a rule \textbf{committed before} the runs it judged;
+        a second detector (YOLO26m) never used for tuning; bootstrap 95\% intervals.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Pipeline and protocol}
-\begin{itemize}
-  \item \texttt{cheng2020-attn} $\rightarrow$ real entropy coder (bits = bytes)
-        $\rightarrow$ decoder $\rightarrow$ frozen YOLO11m (YOLO26m as an unseen check).
-  \item Fine-tune: $\mathcal{L} = R + \lambda_d D + \lambda_t\,\ell_{\text{det}}$; detector
-        weights checked at every validation.
-  \item BD-rate per size bin with a paired bootstrap 95\% interval.
-  \item After the first test run: every new idea decided on \textbf{val}, with a rule
-        \textbf{committed before} its runs.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Result 1: training for the detector works}
+% ---------------------------------------------------------------- still images
+\begin{frame}{Still images: training the codec for the detector works}
 \centering
 \includegraphics[width=\linewidth]{figures/m3_curves.png}
 \begin{itemize}
-  \item $-33.6\%$ bits vs the same codec trained for MSE, $-53.6\%$ vs x265 (YOLO11m).
-  \item Holds with unseen YOLO26m ($-19.4\%$); a \textbf{low-rate} effect, gone near 0.7 bpp.
+  \item \texttt{cheng2020-attn} fine-tuned against frozen YOLO11m: $-33.6\%$ bits vs the
+        same codec trained for MSE [$-45.8$, $-17.7$], $-53.6\%$ vs x265.
+  \item Unseen YOLO26m agrees ($-19.4\%$). A \textbf{low-rate} effect: gone near 0.7 bpp.
 \end{itemize}
 \end{frame}
 
@@ -61,84 +57,126 @@ Idea & What it changes & Result (val, rule fixed first) \\
 (e) \textbf{new}: detector-checked level & per-image level & \textbf{$+33$ to $+70\%$ bits} \\
 \bottomrule
 \end{tabular}
-\vspace{1em}
+\vspace{0.8em}
 \begin{itemize}
-  \item Iino et al.\ reproduced at q1--q6: $-19.3\%$ vs MSE, but $+15.2\%$ vs our plain
-        fine-tuning; their 27.7\% gain not reproduced.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{The new idea: let the encoder ask the detector}
-\centering
-\includegraphics[width=0.9\linewidth]{figures/m3_method.png}
-\begin{itemize}
-  \item No training. Each image gets the lowest level the detector still agrees with.
-  \item Fails: confident boxes flicker even at q6; the six levels are not monotone
-        (q3 beats q4, q5 on val); box agreement $\neq$ dataset AP.
-  \item Still: the detector is a better guide than PSNR ($+33\%$ vs $+120\%$).
+  \item Seed noise of the score: SD 0.011, so ``no gain'' = no gain above noise.
+  \item (e) still beats a PSNR target ($+120\%$): the detector is the better guide, but
+        its confident boxes flicker and the six levels are not monotone.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Why: where the bits go}
 \begin{itemize}
-  \item Bits of each latent cell spread over its pixels; each pixel to the smallest box.
-  \item Tiny + small boxes: 0.4\% of pixels, about 2.5$\times$ their share,
-        \textbf{under 1\% of all bits}: cheap to serve.
-  \item Size weight: density change $-0.00$ [$-0.03$, $+0.02$]; its extra bits go by area
-        to background and large objects.
-  \item q4 $\rightarrow$ q6: 60\% of the added bits go to background, $<1\%$ to small objects.
-  \item \textbf{The budget is not the limit; no loss we tried sends bits to small objects.}
+  \item Bits of each latent cell spread over its pixels; each pixel goes to the smallest box.
+  \item Tiny + small objects: \textbf{0.4\% of the pixels, 0.8--1.0\% of the bits}.
+        Doubling their bits would add about 1\% to the rate.
+  \item Fine-tuning cuts q3 from 0.317 to 0.218 bpp; \textbf{62\% of the cut is background}.
+  \item The size weight moves nothing towards tiny boxes (density change $-0.00$
+        [$-0.03$, $+0.02$]).
+  \item \textbf{The budget is not the limit: no loss we tried sends bits to small objects.}
 \end{itemize}
 \end{frame}
 
-\begin{frame}{How sure are we? Seeds and budget}
+% ---------------------------------------------------------------- fixed cameras
+\begin{frame}{Fixed cameras: steering bits towards people (ROI)}
 \begin{itemize}
-  \item Three seeds of the control: score SD \textbf{0.011}, larger than the 0.010 margin
-        of our earlier rules. ``No gain'' = no gain above noise.
-  \item 3$\times$ the steps: 9\% fewer bits at the same AP, no help for small objects;
-        Iino still ties.
-  \item Test intervals resample images, not seeds: $-33.6\%$ is a one-seed number.
+  \item Idea: blur everything outside the persons a detector finds, then plain NVENC.
+  \item \textbf{640-px detector}: $+147.2\%$ bits at equal person AP; small persons
+        $+541.8\%$. It framed only 35.6\% of the small persons; a blurred one was found
+        again 9.3\% of the time.
+  \item \textbf{1280-px detector}: covers 94.8--99.3\% of small persons; best arm saves
+        8.1\%, but small persons still need $+14$ to $+24\%$, site cameras $+16$ to
+        $+24\%$. No arm met the rule.
+  \item Decision by the rule: \textbf{ROI dropped}. Edge profile = plain
+        \texttt{hevc\_nvenc}, constant quality (CQ), 10-s keyframe interval, no detector.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Stress test: VisDrone, zero-shot}
-\begin{itemize}
-  \item 60 drone images, 4,038 objects, 67\% tiny or small; nothing trained on them.
-  \item Learned codecs vs x265: about \textbf{a third fewer bits} (YOLO11m $-31$ / $-34\%$, YOLO26m $-34$ / $-30\%$).
-  \item Fine-tuned vs MSE: gain mostly gone ($-4.4\%$, $+6.4\%$, intervals cross zero);
-        small objects with YOLO11m keep $-17.4\%$ [$-37.5$, $-3.3$].
-  \item The COCO detector itself is weak here (tiny AP 0.048 uncompressed).
+\begin{frame}{Fixed cameras: against the camera's own stream}
+\centering
+\includegraphics[width=0.62\linewidth]{figures/m3_pilot.png}
+\begin{itemize}\small
+  \item The cameras send 4.0--7.2 Mbit/s with a keyframe every 0.6--1.0 s, whatever the scene.
+  \item Hour 2, CQ 40 (fixed in advance): \textbf{5.6\% of the camera's bytes}
+        [5.2, 6.1], but person AP \textbf{0.930 $<$ 0.95} $\Rightarrow$ \textbf{no claim}
+        (hour 1: 2.4\%, AP 0.939, also no claim).
 \end{itemize}
 \end{frame}
 
-\begin{frame}{From research code to a service}
+\begin{frame}{Why the saving is so large, and why it is not claimed}
 \begin{itemize}
-  \item \texttt{.icm} file: 19-byte versioned header, validated before decoding.
-  \item Deployed decoder tested \textbf{bit-identical} to the measured one.
-  \item CLI + HTTP service: API key (constant-time), upload and size caps, bounded
-        concurrency, nothing written to disk; Dockerfile (non-root, weight checksums).
-  \item Honest limit: seconds per image on CPU; a research codec, not real-time.
+  \item The camera pays a near-constant rate and a keyframe per second for scenes that
+        barely change. Our encoder holds quality, not rate: a still corridor costs almost nothing.
+  \item None of this needs the encoder to know a detector will watch.
+  \item A fixed CQ is \textbf{not a fixed operating point}: hour 2 had about twice the people
+        per minute and needed 1.9$\times$ the bytes share at the same CQ.
+  \item Per camera at CQ 40: AP 0.917--0.974; the busiest cameras scored lowest.
+  \item Neither hour had a single small person in view. On the ten week-2 videos, small
+        persons suffered first: AP 0.881 at CQ 30 and 0.672 at CQ 38 (all persons: 0.963, 0.918).
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Limitations and next steps}
+\begin{frame}{Real time on one shared GPU}
 \begin{itemize}
-  \item One seed per test curve; 100 test images; 6000 training steps on a shared 8 GB GPU.
-  \item One training detector (YOLO11m at 640 px, which already shrinks tiny objects).
-  \item Next: a task weight that grows with the rate; an explicit spatial bit map in the
-        codec driven by predicted boxes; several seeds per point.
+  \item One ffmpeg + NVENC per camera; 2-s segments with a JSON sidecar; RTSP reconnect.
+  \item Criteria: 0 dropped frames, segment latency p95 $\le$ 2 s, CPU $\le$ 60\%,
+        GPU memory $\le$ 1.5 GB.
+  \item Plain profile: \textbf{9 streams at 1080p or 8 at 2592$\times$1520} within 1.4 GB,
+        0 drops, p95 0.54--0.70 s, CPU $<$ 8\%. The ROI profile: 3 and 2.
+  \item The pilot found a hidden fault: the NVR's clock runs 0.03\% fast, so 3 frames
+        dropped per 10 min. Fix: re-stamp each frame at $i/25$ s.
+  \item Live hour 2, 4 cameras: \textbf{0 drops in 59,921 frames}, p95 0.13 s, CPU 2.4\%,
+        584 MiB; 1077 kbit/s against 17,345--17,865 kbit/s from the cameras (ratio 0.06).
 \end{itemize}
-\vspace{1em}
-\centering\textbf{Take-away:} train the codec for the detector; making it favour small
-objects needs more than a loss weight.
 \end{frame}
 
-\begin{frame}{Demo (under 5 minutes)}
+% ---------------------------------------------------------------- checks
+\begin{frame}{Stress tests}
 \begin{itemize}
-  \item \texttt{python scripts/demo/demo.py photo.jpg --detector yolo11m.pt}
-  \item Shows: original boxes, fixed level, detector-checked level; bytes, bpp, boxes found.
-  \item \texttt{icm\_cli.py encode / decode} and the HTTP service live.
+  \item \textbf{VisDrone, zero-shot} (60 images, 67\% tiny or small): learned codecs
+        still need about a third fewer bits than x265; the COCO fine-tuning gain mostly
+        does not transfer ($-4.4\%$, $+6.4\%$, intervals cross zero).
+  \item \textbf{Public street webcams} (already re-encoded YouTube H.264): plain
+        re-encoding saves little; 3 of 7 reached AP 0.95 at CQ 30 with 0.82--1.00$\times$
+        the source rate, 3 never did.
+  \item \textbf{Seeds}: three seeds of the still-image control, SD 0.011, larger than the
+        0.010 margin of our first rules; $-33.6\%$ is a one-seed number.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and take-away}
+\begin{itemize}\small
+  \item One seed per test curve; 100 COCO test images (170 tiny, 199 small objects).
+  \item Video AP = agreement with the detector on the source, not true presence.
+  \item Pilot: two daytime hours, one site, four cameras, no small persons in view.
+  \item Next: choose CQ from more than one hour, or adapt it per camera to a running
+        estimate of detector agreement --- each needs a fresh pre-registered test.
+\end{itemize}
+\vspace{0.6em}
+\centering
+\textbf{The bits that can go are mostly bits nobody needed: background in a still image,
+a fixed rate and a keyframe per second in a camera. Small objects cost under 1\% of the
+bits; nothing we tried protected them better than a few more bits everywhere.}
+\end{frame}
+
+% ---------------------------------------------------------------- demo
+\begin{frame}[fragile]{Demo (under 5 minutes)}
+\footnotesize
+\begin{enumerate}
+  \item Still image: original vs fixed level vs detector-checked level, with boxes.
+\begin{verbatim}
+python scripts/demo/demo.py photo.jpg --detector yolo11m.pt
+python scripts/demo/icm_cli.py encode photo.jpg a.icm --quality 2
+\end{verbatim}
+  \item Video: compress a public street clip with the edge settings, before/after table.
+\begin{verbatim}
+python -m edge.files_cli data/compare_w2/pub_bkk11 --cq 38
+\end{verbatim}
+  \item Live engine (site cameras, shown only on the local screen):
+\begin{verbatim}
+python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --name demo
+\end{verbatim}
+\end{enumerate}
 \end{frame}
 
 \end{document}

@@ -18,9 +18,12 @@ Defaults match edge.run (cli.py): CQ 30, 10-s GOP, 2-s Matroska segments, shrink
 boxes older than 2 s -> sharp; detector = pick_weights() (yolo26s first), fp16, 640 px;
 raw frames travel as yuv420p (half of BGR's bytes);
 --vram-gib 1.5 caps torch for the whole process (raise it only for a "no cap" max K).
+--keep-hours 72 / --max-gb 100: a thread deletes the oldest finished segments (retention.py).
 """
 import argparse
+from pathlib import Path
 
+from edge import retention
 from edge.cli import ROOT_OUT
 from edge.multi import run
 from edge.multi_sources import ALIASES, sources, unique  # noqa: F401 (re-exported)
@@ -62,6 +65,10 @@ def parse(argv=None):
     ap.add_argument("--stall-s", type=float, default=30.0, help="silent input -> reconnect")
     ap.add_argument("--reconnect-files", action="store_true",
                     help="restart a FILE decoder that died (test of the reconnect path)")
+    ap.add_argument("--keep-hours", type=float, default=None,
+                    help="delete finished segments older than this (edge/retention.py)")
+    ap.add_argument("--max-gb", type=float, default=None,
+                    help="and keep this run's finished segments under this many GB")
     for k, v in (("margin-frac", 0.15), ("margin-px", 8.0), ("head-frac", 0.30),
                  ("large-frac", 0.40), ("body-keep", 0.5)):         # boxes.keep_map
         ap.add_argument(f"--{k}", type=float, default=v)
@@ -78,6 +85,7 @@ def parse(argv=None):
 
 def main(argv=None):
     a = parse(argv)
+    retention.start(Path(a.out) / a.name, a.keep_hours, a.max_gb)   # off unless one is given
     run(a, sources(a))
 
 

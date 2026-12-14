@@ -241,6 +241,7 @@ PILOT_CQS=38,40,42 bash scripts/w2/pilot_eval.sh v2       # labels in parts .. A
 .venv/Scripts/python scripts/w2/pilot2_native.py test    # may the NVR serve 8 connections?
 bash scripts/w2/e1_timing.sh pilot2_live -- --cams 101 201 401 501 --no-roi --cq 40 --seconds 600
 .venv/Scripts/python scripts/w2/pilot2_live.py           # results/pilot2/live.txt
+.venv/Scripts/python scripts/w2/pilot_plot.py           # figures/m3_pilot.png (talk slides)
 ```
 
 | File | Role |

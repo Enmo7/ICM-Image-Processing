@@ -31,7 +31,7 @@
 
 ```
 # الـ 4 كاميرات، شغال لحد ما تدوس Ctrl-C (بيقفل كل حاجة صح ومن غير ما يبوظ آخر قطعة)
-.venv/Scripts/python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --name site
+.venv/Scripts/python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --keep-hours 72 --name site
 # نفس الكلام لمدة 10 دقايق بس، وبعدها يكتب تقرير run.json (كفحص إن كل حاجة تمام)
 .venv/Scripts/python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --seconds 600 --name check
 # على ملفات فيديو عندك بنفس سرعتها الطبيعية (للتجربة)
@@ -66,7 +66,15 @@ data/camera/out/<name>/
   <stream>/seg_00000.json   بيتكتب بعد ما القطعة تتقفل: وقت البداية والنهاية، الوقت الحقيقي unix_s، الحجم
 ```
 - **المساحة:** الـ 4 كاميرات على CQ 40 بياخدوا حوالي 12 جيجا في اليوم.
-- **المحرك مش بيمسح حاجة قديمة.** لازم تعمل حاجة تمسح القطع الأقدم من عدد أيام معيّن.
+- **المسح التلقائي:** زوّد `--keep-hours 72` (يمسح القطع اللي عدّى عليها أكتر من 3 أيام) و/أو
+  `--max-gb 100` (ميخلّيش التشغيل يعدّي 100 جيجا) على أمر التشغيل. بيبص كل 10 دقايق. مش بيمسح
+  غير `seg_*.mkv` والـ `.json` بتاعها، ومش بيلمس القطعة اللي لسه بتتكتب ولا آخر قطعة لكل كاميرا.
+  لو التشغيل شغّال من غيرهم، أو عايز تشغّله من Task Scheduler:
+```
+.venv/Scripts/python -m edge.retention_cli data/camera/out/site --keep-hours 72 --dry-run
+.venv/Scripts/python -m edge.retention_cli data/camera/out/site --keep-hours 72 --every-min 10
+```
+  (`--dry-run` بيوريك هيمسح إيه من غير ما يمسح.)
 
 ## 6. أربطه بمشروع تاني إزاي؟
 

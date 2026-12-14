@@ -30,7 +30,7 @@ It prints size before/after per file. **Live cameras** (or files paced like a ca
 
 ```
 # 4 main streams, live, until Ctrl-C (Ctrl-C flushes every encoder cleanly)
-.venv/Scripts/python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --name site
+.venv/Scripts/python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --keep-hours 72 --name site
 # same, 10 minutes, then stop and write run.json (useful as a health check)
 .venv/Scripts/python -m edge.multi_cli --no-roi --cams 101 201 401 501 --cq 38 --seconds 600 --name check
 # local files at real speed (tests, demos)
@@ -67,7 +67,15 @@ data/camera/out/<name>/
   <stream>/run.json         per stream: frames in/out, dropped, input_lag_s, kbit/s
 ```
 Disk: 4 site cameras at CQ 40 wrote about 1.1 Mbit/s in total, about 12 GB per day.
-**The engine deletes nothing**: add a retention job (e.g. delete segments older than N days).
+**Old segments are kept unless you say otherwise.** Add `--keep-hours 72` (delete finished
+segments older than 3 days) and/or `--max-gb 100` (keep the run under 100 GB) to the live
+command; a thread checks every 10 minutes. Only `seg_*.mkv/.ts` with their `.json` are
+deleted, never the segment being written nor the newest one of a camera. For a run started
+without them, or from a scheduled task:
+```
+.venv/Scripts/python -m edge.retention_cli data/camera/out/site --keep-hours 72 --dry-run
+.venv/Scripts/python -m edge.retention_cli data/camera/out/site --keep-hours 72 --every-min 10
+```
 
 ## 6. Connecting it to another project
 
