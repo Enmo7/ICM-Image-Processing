@@ -17,6 +17,7 @@
 \usepackage{url}        % \path for file names that may break at _ and /
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{hyperref}
+\usepackage{fontawesome5} % GitHub icon under the title
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -31,7 +32,8 @@ Pre-Registered Tests on Small Objects, Still Images and Fixed Cameras}
   \todo{Student A Full Name} \and
   \todo{Student B Full Name}
 }
-\date{CSE 681 --- Digital Image \& Video Processing, Final Report (Milestone 3) --- \todo{Date}}
+\date{CSE 681 --- Digital Image \& Video Processing, Final Report (Milestone 3) --- \todo{Date} \\[6pt]
+  \href{https://github.com/Enmo7/ICM-Image-Processing}{\faGithub~\texttt{github.com/Enmo7/ICM-Image-Processing}}}
 
 \begin{document}
 \maketitle
@@ -817,7 +819,8 @@ P.~Zhu, L.~Wen, D.~Du, X.~Bian, H.~Fan, Q.~Hu, and H.~Ling.
 \appendix
 \section{Reproducibility and the production codec}
 \label{sec:appendix}
-Every number comes from a script in the repository, and each result folder holds a
+Every number comes from a script in the repository
+(\url{https://github.com/Enmo7/ICM-Image-Processing}), and each result folder holds a
 provenance record (commit, settings, weight hashes). The decision rule of every study is
 in the header of its run script or in \path{rules/}, committed before the runs.
 The still-image codec ships as a versioned \texttt{.icm} file format whose header is
